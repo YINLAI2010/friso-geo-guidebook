@@ -1505,25 +1505,94 @@
       `).join('');
     }
 
+    const COUNTUP_SELECTOR = '[data-countup], .kpi-num, .stat-value, .text-3xl, .text-4xl, .text-5xl, .text-6xl';
+    const COUNTUP_RE = /^((?:~|\+|HK\$|N\s*=\s*)?)(\d[\d,]*(?:\.\d+)?)(\s*(?:%|K|M|x|\+|kw|Topics|Prompts))?$/;
+
+    function parseCountUpTarget(el) {
+      if (el.dataset.countParsed === 'true') return el.dataset.countSkip !== 'true';
+      el.dataset.countParsed = 'true';
+      if (el.children.length > 0 || el.closest('.slide-footer, table, .chapter-num')) {
+        el.dataset.countSkip = 'true';
+        return false;
+      }
+      const raw = el.textContent.trim();
+      if (/^0\d+$/.test(raw)) {
+        el.dataset.countSkip = 'true';
+        return false;
+      }
+      const m = raw.match(COUNTUP_RE);
+      if (!m) {
+        el.dataset.countSkip = 'true';
+        return false;
+      }
+      const prefix = m[1] || '';
+      const numStr = m[2];
+      const suffix = m[3] || '';
+      const target = parseFloat(numStr.replace(/,/g, ''));
+      if (isNaN(target)) {
+        el.dataset.countSkip = 'true';
+        return false;
+      }
+      const decMatch = numStr.match(/\.(\d+)/);
+      el.dataset.countOriginal = raw;
+      el.dataset.countPrefix = prefix;
+      el.dataset.countTarget = String(target);
+      el.dataset.countDecimals = decMatch ? String(decMatch[1].length) : '0';
+      el.dataset.countComma = numStr.includes(',') ? 'true' : 'false';
+      el.dataset.countSuffix = suffix;
+      return true;
+    }
+
     function animateCountUps(container) {
-      container.querySelectorAll('[data-countup]').forEach(el => {
-        const target = parseFloat(el.dataset.countup);
-        const suffix = el.dataset.suffix || '';
-        const isDecimal = el.dataset.countup.includes('.');
-        const duration = 700;
-        const start = performance.now();
-        function tick(now) {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const val = target * eased;
-          el.textContent = isDecimal
-            ? val.toFixed(1) + suffix
-            : Math.round(val).toLocaleString('en-US') + suffix;
-          if (p < 1) requestAnimationFrame(tick);
+      if (!container) return;
+      const duration = 850;
+      container.querySelectorAll(COUNTUP_SELECTOR).forEach(el => {
+        if (!parseCountUpTarget(el)) return;
+        if (el._countRafId) {
+          cancelAnimationFrame(el._countRafId);
+          el._countRafId = null;
         }
-        requestAnimationFrame(tick);
+        const prefix = el.dataset.countPrefix || '';
+        const target = parseFloat(el.dataset.countTarget);
+        const decimals = parseInt(el.dataset.countDecimals || '0', 10);
+        const useComma = el.dataset.countComma === 'true';
+        const suffix = el.dataset.countSuffix || '';
+        const start = performance.now();
+
+        function tick(now) {
+          const t = Math.min((now - start) / duration, 1);
+          if (t >= 1) {
+            el.textContent = el.dataset.countOriginal;
+            el._countRafId = null;
+            return;
+          }
+          const eased = 1 - Math.pow(1 - t, 4);
+          const val = target * eased;
+          let formatted = decimals > 0
+            ? val.toFixed(decimals)
+            : String(Math.round(val));
+          if (useComma) {
+            const parts = formatted.split('.');
+            parts[0] = Number(parts[0]).toLocaleString('en-US');
+            formatted = parts.join('.');
+          }
+          el.textContent = prefix + formatted + suffix;
+          el._countRafId = requestAnimationFrame(tick);
+        }
+        el._countRafId = requestAnimationFrame(tick);
       });
     }
+
+    function snapAllCountersToOriginal() {
+      document.querySelectorAll('[data-count-original]').forEach(el => {
+        if (el._countRafId) {
+          cancelAnimationFrame(el._countRafId);
+          el._countRafId = null;
+        }
+        el.textContent = el.dataset.countOriginal;
+      });
+    }
+    window.addEventListener('beforeprint', snapAllCountersToOriginal);
 
     function animateBars(container) {
       // Horizontal bars (Slides 12 & 24)
