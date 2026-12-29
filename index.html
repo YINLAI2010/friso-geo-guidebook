@@ -1409,8 +1409,8 @@
       animateCountUps(slides[current]);
       animateBars(slides[current]);
       if (slides[current].dataset.slide === '6') { runGeminiLoop(); } else { clearGemTimers(); }
-      if (slides[current].dataset.slide === '15') { animateSlide15BubblesOnce(slides[current]); }
-      if (slides[current].dataset.slide === '23') { animateSlide23MessagesOnce(slides[current]); }
+      if (slides[current].dataset.slide === '15') { animateSlide15Bubbles(slides[current]); } else { clearS15Timers(); }
+      if (slides[current].dataset.slide === '23') { animateSlide23Messages(slides[current]); } else { clearS23Timers(); }
       buildDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1554,38 +1554,54 @@
       gemTimers.push(setTimeout(runGeminiLoop, 7300));
     }
 
-    function animateSlide15BubblesOnce(slideEl) {
-      if (!slideEl || slideEl.dataset.bubbleAnimated === 'true') return;
-      // Select each brand bubble wrapper inside Slide 15's quadrant chart
+    let s15Timers = [];
+    let s23Timers = [];
+
+    function clearS15Timers() {
+      s15Timers.forEach(t => clearTimeout(t));
+      s15Timers = [];
+    }
+    function clearS23Timers() {
+      s23Timers.forEach(t => clearTimeout(t));
+      s23Timers = [];
+    }
+
+    function animateSlide15Bubbles(slideEl) {
+      if (!slideEl) return;
+      clearS15Timers();
       const chartArea = slideEl.querySelector('.relative');
       if (!chartArea) return;
       const items = Array.from(chartArea.children).filter(el => el.textContent && el.textContent.match(/\(\d+\)/));
       if (!items.length) return;
-
-      slideEl.dataset.bubbleAnimated = 'true';
-      // Sort descending by the first numeric hit count found in text (largest first)
       items.sort((a, b) => {
         const na = parseInt((a.textContent.match(/\((\d+)\)/) || [0, 0])[1], 10);
         const nb = parseInt((b.textContent.match(/\((\d+)\)/) || [0, 0])[1], 10);
         return nb - na;
       });
-
-      items.forEach(el => el.classList.add('bubble-item'));
+      items.forEach(el => {
+        el.classList.add('bubble-item');
+        el.classList.remove('bubble-visible');
+      });
       requestAnimationFrame(() => {
-        items.forEach((el, idx) => {
-          setTimeout(() => el.classList.add('bubble-visible'), idx * 320);
+        requestAnimationFrame(() => {
+          items.forEach((el, idx) => {
+            s15Timers.push(setTimeout(() => el.classList.add('bubble-visible'), 120 + idx * 320));
+          });
         });
       });
     }
 
-    function animateSlide23MessagesOnce(slideEl) {
-      if (!slideEl || slideEl.dataset.s23Animated === 'true') return;
+    function animateSlide23Messages(slideEl) {
+      if (!slideEl) return;
+      clearS23Timers();
       const msgs = Array.from(slideEl.querySelectorAll('.s23-msg'));
       if (!msgs.length) return;
-      slideEl.dataset.s23Animated = 'true';
+      msgs.forEach(el => el.classList.remove('s23-visible'));
       requestAnimationFrame(() => {
-        msgs.forEach((el, idx) => {
-          setTimeout(() => el.classList.add('s23-visible'), 250 + idx * 650);
+        requestAnimationFrame(() => {
+          msgs.forEach((el, idx) => {
+            s23Timers.push(setTimeout(() => el.classList.add('s23-visible'), 250 + idx * 650));
+          });
         });
       });
     }
