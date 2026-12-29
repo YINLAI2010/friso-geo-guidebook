@@ -57,6 +57,11 @@
     .slide.active {
       display: flex;
     }
+    /* Vertically center main content while keeping footer at bottom */
+    .slide > div:not(.slide-footer) {
+      margin-top: auto;
+      margin-bottom: auto;
+    }
 
     @keyframes slideFadeIn {
       from { opacity: 0; transform: translateY(12px); }
