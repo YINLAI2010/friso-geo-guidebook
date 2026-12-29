@@ -1229,28 +1229,54 @@
       <!-- SLIDE 22: DEMO 5A -->
       <section class="slide" data-slide="25" data-title="Demo 5A: Owned Media">
         <div>
-          <div class="eyebrow">CH 05 | DEMO 5A: OWNED MEDIA</div>
-          <h2 class="slide-title">KEEP THE BRAND STORY, ADD AN AI FACT BOX</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
-              <div class="text-xs font-extrabold uppercase text-gray-500 mb-3">Before: Existing friso.com.hk Page</div>
-              <div class="p-5 rounded-xl bg-white border border-gray-200 space-y-2 text-sm">
-                <div class="font-bold text-gray-900">[Hero Visual &amp; Spokesperson]</div>
-                <p class="text-gray-600 text-xs">“Antibody Vulnerability Period” | “Born to be Signature” · Fala Chen Emotional Storytelling · SMART IMMU™ Lifestyle Visuals · Heritage Video</p>
+          <div class="eyebrow">CH 05 | DEMO 5A: OWNED MEDIA (FRISO.COM.HK/FRISO-SIGNATURE)</div>
+          <h2 class="slide-title">KEEP THE BRAND STORY, ADD A MACHINE-READABLE JSON-LD LAYER</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4 items-stretch">
+            <!-- Left: Before — Current Live Page -->
+            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-black uppercase tracking-wider mb-3">BEFORE · CURRENT BRAND STORYTELLING</span>
+                <div class="p-4 rounded-xl bg-white border border-gray-200 space-y-2.5 text-xs">
+                  <div>
+                    <div class="text-[10px] font-bold text-gray-400 uppercase">Live Page Excerpts (friso.com.hk/friso-signature)</div>
+                    <div class="font-extrabold text-gray-900 text-sm mt-0.5">你知道寶寶會面臨「抗體脆弱期」嗎？</div>
+                    <div class="font-bold text-[#E1251B] text-xs mt-0.5">天生突破注定出眾 — Born to be Signature</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-700">
+                    <div class="p-2 rounded bg-gray-50"><strong>Dutch Own Farms:</strong> 150 yrs heritage</div>
+                    <div class="p-2 rounded bg-gray-50"><strong>Freshness:</strong> 2-hour direct milk delivery</div>
+                    <div class="p-2 rounded bg-gray-50"><strong>Formula:</strong> SMART IMMU™ (IgG + Lactoferrin + HMO/GOS)</div>
+                    <div class="p-2 rounded bg-gray-50"><strong>Trust &amp; Voice:</strong> TrackEasy + celebrity endorsement</div>
+                  </div>
+                </div>
               </div>
-              <div class="mt-4 inline-block px-3 py-1 rounded bg-gray-200 text-xs font-bold">Human Love: High | AI Readability: Low</div>
+              <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-gray-800 leading-relaxed">
+                <strong class="text-amber-900">AI Friction:</strong> Key proof (e.g., ~190mg active IgG / 100g in Stage 3) is buried in fine-print footnotes; storytelling blocks mix brand mood with specs.
+              </div>
             </div>
-            <div class="p-6 rounded-2xl border-2 border-[#E1251B] bg-white">
-              <div class="text-xs font-extrabold uppercase text-[#E1251B] mb-3">After: Keep Brand Story + AI Fact Sheet Box</div>
-              <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs mb-3">[PRESERVED] Fala Chen Hero Visual &amp; Brand Story (100% unchanged)</div>
-              <div class="p-4 rounded-xl bg-gray-900 text-gray-100 text-xs space-y-1.5 font-mono-code">
-                <div>• Active IgG: ~190mg/100g (Stage 3)</div>
-                <div>• Milk Source: 2-hr Dutch own-farm delivery</div>
-                <div>• Process: Patented low-temp filtration</div>
-                <div>• Traceability: TrackEasy farm-to-tin</div>
-                <div>• Clean Label: No added sucrose or vanilla</div>
+
+            <!-- Right: After — Machine-Readable JSON-LD Demo -->
+            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-white flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-black uppercase tracking-wider mb-3">AFTER · KEEP STORY + ADD JSON-LD LAYER</span>
+                <pre class="p-4 rounded-xl bg-gray-900 text-gray-100 text-[10.5px] leading-relaxed font-mono-code overflow-x-auto"><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "FRISO® SIGNATURE™ 3號 (1–3歲)",
+  "brand": { "@type": "Brand", "name": "FRISO® / 荷蘭美素佳兒®" },
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Active Natural IgG", "value": "~190mg / 100g" },
+    { "@type": "PropertyValue", "name": "Origin", "value": "Dutch own farms, 2-hour direct" },
+    { "@type": "PropertyValue", "name": "Free From", "value": "Sucrose &amp; Vanilla Flavour" },
+    { "@type": "PropertyValue", "name": "Traceability", "value": "TrackEasy" }
+  ]
+}
+&lt;/script&gt;</code></pre>
               </div>
-              <div class="mt-4 inline-block px-3 py-1 rounded bg-[#E1251B] text-white text-xs font-bold">Human Love: High | AI Readability: High</div>
+              <div class="mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-[11px] text-gray-900 font-semibold leading-relaxed">
+                Same brand voice for parents — zero-ambiguity structured facts for AI engines.
+              </div>
             </div>
           </div>
         </div>
