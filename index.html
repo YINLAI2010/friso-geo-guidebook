@@ -187,6 +187,24 @@
       #gemTypingWrap, #gemCursor { display: none !important; }
     }
 
+    /* Slide 15 Bubble Chart One-Time Fade-In (Largest -> Smallest) */
+    .bubble-item {
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bubble-item.bubble-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @media print {
+      .bubble-item {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        transition: none !important;
+      }
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
@@ -1356,6 +1374,7 @@
       animateCountUps(slides[current]);
       animateBars(slides[current]);
       if (slides[current].dataset.slide === '6') { runGeminiLoop(); } else { clearGemTimers(); }
+      if (slides[current].dataset.slide === '15') { animateSlide15BubblesOnce(slides[current]); }
       buildDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1497,6 +1516,30 @@
 
       // Phase 5: Restart loop
       gemTimers.push(setTimeout(runGeminiLoop, 7300));
+    }
+
+    function animateSlide15BubblesOnce(slideEl) {
+      if (!slideEl || slideEl.dataset.bubbleAnimated === 'true') return;
+      // Select each brand bubble wrapper inside Slide 15's quadrant chart
+      const chartArea = slideEl.querySelector('.relative');
+      if (!chartArea) return;
+      const items = Array.from(chartArea.children).filter(el => el.textContent && el.textContent.match(/\(\d+\)/));
+      if (!items.length) return;
+
+      slideEl.dataset.bubbleAnimated = 'true';
+      // Sort descending by the first numeric hit count found in text (largest first)
+      items.sort((a, b) => {
+        const na = parseInt((a.textContent.match(/\((\d+)\)/) || [0, 0])[1], 10);
+        const nb = parseInt((b.textContent.match(/\((\d+)\)/) || [0, 0])[1], 10);
+        return nb - na;
+      });
+
+      items.forEach(el => el.classList.add('bubble-item'));
+      requestAnimationFrame(() => {
+        items.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('bubble-visible'), idx * 320);
+        });
+      });
     }
 
     // Initialize
