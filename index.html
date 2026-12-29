@@ -644,67 +644,65 @@
       <section class="slide" data-slide="9" data-title="HK Data Hygiene">
         <div>
           <div class="eyebrow">CH 02 | HK DATA HYGIENE &amp; METHODOLOGY</div>
-          <h2 class="slide-title">FROM 110,191 RAW ROWS TO N = 1,038 VALID RESPONSES</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4 items-center">
-            <div class="space-y-4">
-              <div class="text-xs font-extrabold uppercase text-gray-500">HK Data Hygiene Convergence Funnel</div>
-              <div class="p-5 rounded-xl bg-gray-100 border border-gray-200"><div class="text-3xl font-black text-gray-900">110,191</div><div class="text-xs font-semibold text-gray-600">Raw HK AI Search Records (5 Batches)</div></div>
-              <div class="p-5 rounded-xl bg-gray-900 text-white"><div class="text-3xl font-black">57,092</div><div class="text-xs font-semibold text-gray-300">Deduplicated (Prompt + Model Key)</div></div>
-              <div class="p-5 rounded-xl bg-[#E1251B] text-white"><div class="text-3xl font-black">1,038</div><div class="text-xs font-semibold text-red-100">Final Valid Sample (50 Topics × 4 Engines)</div></div>
-            </div>
-            <div class="flex flex-col justify-between h-full">
+          <h2 class="slide-title">FROM 110,191 RAW RECORDS TO N = 1,038 VALID AI ANSWERS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+            <!-- STEP 1 -->
+            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
               <div>
-                <div class="w-full text-xs font-extrabold uppercase text-gray-500 mb-3 text-left">3-Tier Share Architecture</div>
-                <div class="space-y-3">
-                  <!-- Tier 3 -->
-                  <div class="p-4 rounded-xl bg-red-50 border border-red-200 border-l-4 border-l-[#E1251B] flex items-center justify-between gap-4">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 mb-0.5">
-                        <span class="px-2 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-black tracking-wide">TIER 3</span>
-                        <span class="font-black text-sm text-gray-900">EXCLUSIVE USP</span>
-                      </div>
-                      <div class="text-xs text-gray-600">USP Ownership Share · Friso Immunity Formula &amp; HMO</div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-xl font-black text-[#E1251B]">N = 28</div>
-                      <div class="text-[10px] font-bold text-gray-500 uppercase">Core Target</div>
-                    </div>
-                  </div>
-                  <!-- Tier 2 -->
-                  <div class="p-4 rounded-xl bg-gray-900 text-white border border-gray-800 border-l-4 border-l-gray-500 flex items-center justify-between gap-4">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 mb-0.5">
-                        <span class="px-2 py-0.5 rounded bg-gray-700 text-gray-100 text-[10px] font-black tracking-wide">TIER 2</span>
-                        <span class="font-black text-sm text-white">BRAND &amp; COMPETITORS</span>
-                      </div>
-                      <div class="text-xs text-gray-300">Competitive SOV &amp; Sentiment · 36 Named Brand Topics</div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-xl font-black text-white">N = 766</div>
-                      <div class="text-[10px] font-bold text-gray-400 uppercase">73.8% Share</div>
-                    </div>
-                  </div>
-                  <!-- Tier 1 -->
-                  <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 border-l-4 border-l-gray-400 flex items-center justify-between gap-4">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 mb-0.5">
-                        <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-black tracking-wide">TIER 1</span>
-                        <span class="font-black text-sm text-gray-900">MASS MARKET DEMAND</span>
-                      </div>
-                      <div class="text-xs text-gray-600">Category Discovery Share · 12 Generic Formula Topics</div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-xl font-black text-gray-900">N = 244</div>
-                      <div class="text-[10px] font-bold text-gray-500 uppercase">23.5% Share</div>
-                    </div>
-                  </div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-500 mb-1.5">STEP 1 · RAW DEMAND POOL</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[10px] font-bold text-gray-700 mb-3">
+                  Pool Unit: Raw records (110,191) | Sample Unit: AI answers (N = 1,038)
+                </div>
+                <div class="text-3xl font-black text-gray-900">110,191</div>
+                <div class="text-xs font-semibold text-gray-600 mt-1">Raw HK AI Search Records (5 Batches)</div>
+                <div class="mt-3 p-3 rounded-lg bg-white border border-gray-200 text-[11px] text-gray-700 space-y-1">
+                  <div><strong>57,092</strong> deduplicated (Prompt + Model key)</div>
+                  <div class="text-gray-500">Excluded noise: Dutch windmills, flights, gaming, pet/adult/diabetic milk, blood IgG tests.</div>
                 </div>
               </div>
-              <div class="text-[11px] text-gray-400 mt-2">
-                Total valid responses: 28 + 766 + 244 = 1,038 (HK Baseline)
+              <div class="mt-3 pt-2.5 border-t border-gray-200 text-[10.5px] font-bold text-gray-500">
+                Broad HK search demand funnel
               </div>
-            </div></div>
-          <p class="mt-5 text-[11px] text-gray-500">Excluded Noise: Dutch windmills, flights, gaming, pet/adult/diabetic milk, blood IgG tests. Tier 3 (N = 28) is an Audit baseline; expand unbranded USP prompts in Implementation.</p>
+            </div>
+            <!-- STEP 2 -->
+            <div class="p-5 rounded-2xl border border-gray-800 bg-gray-900 text-white flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · FILTERED &amp; MAPPED SCOPE</div>
+                <div class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-[10px] font-bold text-gray-200 mb-3">
+                  Pool Unit: Cleaned topics (50) | Tiers: 1–3
+                </div>
+                <div class="text-3xl font-black text-white">50 Topics</div>
+                <div class="text-xs font-semibold text-gray-300 mt-1">Mapped into 3-Tier Intent Framework</div>
+                <div class="mt-3 space-y-1.5 text-[11px]">
+                  <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 1</strong> · 12 generic topics</span><span class="font-black">N = 244 (23.5%)</span></div>
+                  <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 2</strong> · 36 named brand topics</span><span class="font-black">N = 766 (73.8%)</span></div>
+                  <div class="px-2.5 py-1.5 rounded bg-[#E1251B] flex justify-between"><span><strong>TIER 3</strong> · 2 immunity &amp; HMO topics</span><span class="font-black">N = 28 (2.7%)</span></div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-gray-800 text-[10.5px] font-bold text-gray-400">
+                Friso Immunity Formula &amp; HMO USP
+              </div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-red-50/40 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#E1251B] mb-1.5">STEP 3 · AI AUDIT SAMPLE</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-red-200 text-[10px] font-bold text-gray-800 mb-3">
+                  Sample Unit: AI answers (N = 1,038) | 4 Global Engines
+                </div>
+                <div class="text-3xl font-black text-[#E1251B]">N = 1,038</div>
+                <div class="text-xs font-semibold text-gray-700 mt-1">Final Valid AI Responses (50 Topics × 4 Engines)</div>
+                <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
+                  <div><strong>Engines:</strong> ChatGPT, Google AI Mode, Google AIO, Gemini</div>
+                  <div class="text-gray-600">Tier 3 (N = 28) serves as Audit baseline; expand unbranded USP prompts in Implementation.</div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-red-200 text-[10.5px] font-bold text-[#E1251B]">
+                100% noise-free verified AI responses
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Tier 1–3 Prompt Mapping → AI Engine Sampling). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>9 / 32</span></div>
       </section>
@@ -713,29 +711,68 @@
       <section class="slide" data-slide="10" data-title="CN Data Hygiene">
         <div>
           <div class="eyebrow">CH 02 | CN DATA HYGIENE &amp; METHODOLOGY</div>
-          <h2 class="slide-title">100% COMPLETE FULL-TEXT SNAPSHOT (n = 316) + 576 REAL URLs</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><div class="text-xs font-extrabold text-gray-900 uppercase mb-1">Input: CN Search Demand Benchmark</div><p class="text-xs text-gray-600"><strong>639,415</strong> raw CN long-tail keywords across 5 pools (42,074 mobile daily vol) validates real topic intent &amp; relative weight.</p></div>
-            <div class="p-4 rounded-xl bg-red-50 border border-red-200"><div class="text-xs font-extrabold text-[#E1251B] uppercase mb-1">Output: CN AI Ecosystem Snapshot</div><p class="text-xs text-gray-700"><strong>n = 316</strong> full-text responses &amp; <strong>576</strong> real URLs measures actual CN AI recommendations across 7–9 platforms.</p></div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="p-5 rounded-xl border border-gray-200 bg-white text-xs space-y-2">
-              <div class="font-extrabold text-gray-900 uppercase">Inside 美素佳儿 (116,681 keywords)</div>
-              <div class="flex justify-between border-b pb-1"><span>皇家美素佳儿</span><strong>30,709 (26.32% | 12,012 vol)</strong></div>
-              <div class="flex justify-between border-b pb-1"><span>港版 / 香港版</span><strong>8,950 (7.67% | 28 vol)</strong></div>
-              <div class="flex justify-between border-b pb-1"><span>金装</span><strong>3,678 (3.15%)</strong></div>
-              <div class="flex justify-between border-b pb-1"><span>防伪 / 真假 / 扫码 / 查询 / 官网</span><strong>2,475 (2.12% | 271 vol)</strong></div>
-              <div class="flex justify-between border-b pb-1"><span>源悦</span><strong>2,310 (1.98%)</strong></div>
-              <div class="flex justify-between text-[#E1251B]"><span>签名版 / Signature / 尊耀 / 御耀</span><strong>152 (0.13% | 0 vol)</strong></div>
+          <h2 class="slide-title">FROM 639,415 RAW KEYWORDS TO n = 316 VALID AI ANSWERS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+            <!-- STEP 1 -->
+            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-500 mb-1.5">STEP 1 · RAW DEMAND POOL</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[10px] font-bold text-gray-700 mb-3">
+                  Pool Unit: kw (639,415) &amp; vol (42,074) | Sample Unit: AI answers (n = 316)
+                </div>
+                <div class="text-3xl font-black text-gray-900">639,415 kw</div>
+                <div class="text-xs font-semibold text-gray-600 mt-1">42,074 mobile daily vol across 5 CN pools</div>
+                <div class="mt-3 p-3 rounded-lg bg-white border border-gray-200 text-[10.5px] text-gray-700 space-y-1">
+                  <div class="font-extrabold text-gray-900">Inside 美素佳儿 (116,681 kw):</div>
+                  <div class="flex justify-between"><span>皇家美素佳儿</span><strong>30,709 kw (12,012 vol)</strong></div>
+                  <div class="flex justify-between"><span>港版 / 香港版</span><strong>8,950 kw (28 vol)</strong></div>
+                  <div class="flex justify-between"><span>金装 / 防伪官网 / 源悦</span><strong>3,678 / 2,475 / 2,310</strong></div>
+                  <div class="flex justify-between text-[#E1251B]"><span>签名版 / Signature</span><strong>152 kw (0.13% | 0 vol)</strong></div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-gray-200 text-[10.5px] font-bold text-gray-500">
+                Public CN search demand benchmark
+              </div>
             </div>
-            <div class="p-5 rounded-xl border border-gray-200 bg-gray-900 text-white text-xs space-y-3">
-              <div class="font-extrabold uppercase text-gray-300">CN 3-Tier Intent Architecture (n = 316)</div>
-              <div class="p-3 rounded-lg bg-gray-800 flex justify-between"><span><strong>TIER 1: MASS MARKET</strong><br /><span class="text-gray-400">17 generic prompts × 8 platforms</span></span><span class="font-black text-base">n = 136</span></div>
-              <div class="p-3 rounded-lg bg-gray-800 flex justify-between"><span><strong>TIER 2: BRAND &amp; COMP</strong><br /><span class="text-gray-400">8 brand comparison prompts × 9 platforms</span></span><span class="font-black text-base">n = 72</span></div>
-              <div class="p-3 rounded-lg bg-[#E1251B] flex justify-between"><span><strong>TIER 3: EXCLUSIVE USP</strong><br /><span class="text-red-100">12 IgG &amp; Dutch milk prompts × 9 platforms</span></span><span class="font-black text-base">n = 108</span></div>
+            <!-- STEP 2 -->
+            <div class="p-5 rounded-2xl border border-gray-800 bg-gray-900 text-white flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · FILTERED &amp; MAPPED SCOPE</div>
+                <div class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-[10px] font-bold text-gray-200 mb-3">
+                  Pool Unit: 1,806 active kw / 37 prompts | Tiers: 1–3
+                </div>
+                <div class="text-3xl font-black text-white">37 Prompts</div>
+                <div class="text-xs font-semibold text-gray-300 mt-1">1,806 active / 147 indexed → 3-Tier Intent</div>
+                <div class="mt-3 space-y-1.5 text-[11px]">
+                  <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 1</strong> · 17 prompts × 8 platforms</span><span class="font-black">n = 136</span></div>
+                  <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 2</strong> · 8 prompts × 9 platforms</span><span class="font-black">n = 72</span></div>
+                  <div class="px-2.5 py-1.5 rounded bg-[#E1251B] flex justify-between"><span><strong>TIER 3</strong> · 12 IgG/Dutch × 9 platforms</span><span class="font-black">n = 108</span></div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-gray-800 text-[10.5px] font-bold text-gray-400">
+                Pre-filtered into 3-Tier intent matrix
+              </div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-red-50/40 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#E1251B] mb-1.5">STEP 3 · AI AUDIT SAMPLE</div>
+                <div class="px-2.5 py-1 rounded bg-white border border-red-200 text-[10px] font-bold text-gray-800 mb-3">
+                  Sample Unit: AI answers (n = 316) | 7–9 CN Platforms
+                </div>
+                <div class="text-3xl font-black text-[#E1251B]">n = 316</div>
+                <div class="text-xs font-semibold text-gray-700 mt-1">100% Complete Full-Text Responses + 576 URLs</div>
+                <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
+                  <div><strong>Platforms:</strong> 豆包, 通义千问, 腾讯元宝 (Desktop/Mobile), DeepSeek, 文心一言, Kimi, 夸克</div>
+                  <div class="text-gray-600">~5,307 cited sources; 100% raw-text audit (zero black-box composite scores).</div>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-red-200 text-[10.5px] font-bold text-[#E1251B]">
+                Zero blank snapshots, 576 real URLs
+              </div>
             </div>
           </div>
-          <p class="mt-4 text-[11px] text-gray-500"><strong>Methodology Note:</strong> Public Data Monitoring + Modeling — no private platform logs purchased; equivalent role to HK AI Search Benchmark.</p>
+          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Tier 1–3 Prompt Mapping → AI Engine Sampling). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>10 / 32</span></div>
       </section>
