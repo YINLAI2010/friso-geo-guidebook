@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friso Signature — Global GEO Audit & Strategic Guidebook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bbdo-red: #E1251B;
+      --charcoal: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --bg-soft: #F9FAFB;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+      color: var(--charcoal);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Slide System */
+    .deck-viewport {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 32px 64px;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: slideFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Opening Animation */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.12s; }
+    .hero-delay-2 { animation-delay: 0.26s; }
+    .hero-delay-3 { animation-delay: 0.42s; }
+
+    @keyframes heroUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Chrome */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bbdo-red);
+      margin-bottom: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 22px;
+      height: 3px;
+      background: var(--bbdo-red);
+      border-radius: 99px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin: 0 0 18px;
+    }
+
+    .slide-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #6B7280;
+      text-transform: uppercase;
+    }
+
+    /* Chapter Divider Style */
+    .chapter-slide {
+      justify-content: center;
+    }
+    .chapter-num {
+      font-size: clamp(4rem, 9vw, 7rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--bbdo-red);
+      letter-spacing: -0.04em;
+    }
+
+    /* Workflow Step Active State */
+    .wf-step {
+      transition: all 0.28s ease;
+      cursor: pointer;
+    }
+    .wf-step.wf-active {
+      border-color: var(--bbdo-red) !important;
+      background-color: #FEF2F2 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(225, 37, 27, 0.12);
+    }
+
+    /* Demo 5B Signal Highlight */
+    .signals-active .sig-box {
+      background-color: #FEF2F2 !important;
+      border-left-color: var(--bbdo-red) !important;
+    }
+    .signals-active .sig-tag {
+      opacity: 1 !important;
+    }
+
+    /* Print CSS for clean PDF export */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        min-height: 92vh;
+        padding: 16px 20px !important;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-viewport">
+    <!-- TOP PROGRESS BAR (Hidden on print) -->
+    <div class="no-print fixed top-0 left-0 w-full h-1 bg-gray-100 z-50">
+      <div id="progressBar" class="h-full bg-[#E1251B] transition-all duration-300" style="width: 3.33%;"></div>
+    </div>
+
+    <!-- SLIDES CONTAINER (Slides 1 - 30) -->
+    <main id="slidesContainer" class="flex-1 flex flex-col">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active justify-center" data-slide="1" data-title="Cover">
+        <div class="my-auto py-8">
+          <div class="eyebrow hero-reveal">FRISO SIGNATURE | GLOBAL GEO STRATEGY</div>
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-gray-900 leading-[1.06] mb-6 hero-reveal hero-delay-1">
+            GLOBAL GEO AUDIT &amp;<br />
+            <span class="text-[#E1251B]">STRATEGIC GUIDEBOOK</span>
+          </h1>
+          <p class="text-base sm:text-xl text-gray-600 font-medium max-w-2xl mb-10 hero-reveal hero-delay-2">
+            Dual-Market Baseline: HK AI Search Snapshot (N = 1,038) &amp; CN AI Ecosystem Snapshot (n = 316) — Chapters 01–08
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl hero-reveal hero-delay-3">
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="text-2xl font-black text-gray-900" data-countup="749606">749,606</div>
+              <div class="text-[11px] font-bold text-gray-500 uppercase mt-1">Raw Records Audited</div>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="text-2xl font-black text-[#E1251B]" data-countup="1038">1,038</div>
+              <div class="text-[11px] font-bold text-gray-500 uppercase mt-1">HK Valid AI Responses</div>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-200 bg-gray-50">
+              <div class="text-2xl font-black text-[#E1251B]" data-countup="316">316</div>
+              <div class="text-[11px] font-bold text-gray-500 uppercase mt-1">CN Valid AI Responses</div>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-900 bg-gray-900 text-white">
+              <div class="text-2xl font-black">11–13</div>
+              <div class="text-[11px] font-bold text-gray-300 uppercase mt-1">AI Engines Covered</div>
+            </div>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-3 hero-reveal hero-delay-3">
+            <span class="px-3.5 py-1.5 rounded-full bg-[#E1251B] text-white text-xs font-bold tracking-wider uppercase">Audit Snapshot Phase</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>1 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 2: EXECUTIVE AGENDA -->
+      <section class="slide" data-slide="2" data-title="Executive Agenda">
+        <div>
+          <div class="eyebrow">OVERVIEW | GUIDEBOOK STRUCTURE</div>
+          <h2 class="slide-title">EXECUTIVE AGENDA: CH 01–08 ROADMAP</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-black text-[#E1251B] mb-2">CH 01–02</div>
+              <h3 class="text-lg font-extrabold text-gray-900 mb-2">Paradigm Shift &amp; Audit Methodology</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">From blue links to AI synthesis; HK AI Search Snapshot (N = 1,038) &amp; CN AI Ecosystem Snapshot (n = 316) baselines.</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-black text-[#E1251B] mb-2">CH 03–04</div>
+              <h3 class="text-lg font-extrabold text-gray-900 mb-2">Visibility Baseline &amp; Root-Cause Diagnosis</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">Friso Signature (1.4%) vs. Master Brand (11.5%); 87.4% brand equity leak to legacy lines &amp; HK/CN citation ecosystems.</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-black text-[#E1251B] mb-2">CH 05–06</div>
+              <h3 class="text-lg font-extrabold text-gray-900 mb-2">Dual-Track Content Demos &amp; Tech Readiness</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">Demo 5A/5B (HK), CN narrative &amp; risk governance, plus dedicated HK &amp; CN technical readiness checklists.</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-black text-[#E1251B] mb-2">CH 07–08</div>
+              <h3 class="text-lg font-extrabold text-gray-900 mb-2">Governance, Measurement &amp; Phased Roadmap</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">Audit Snapshot vs. Implementation Phase boundaries, 4 measurement pillars, &amp; global GEO execution differentiators.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>2 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 3: EXECUTIVE SUMMARY -->
+      <section class="slide" data-slide="3" data-title="Executive Summary">
+        <div>
+          <div class="eyebrow">EXECUTIVE SUMMARY | DUAL-MARKET GEO AUDIT &amp; ACTION PLAN</div>
+          <h2 class="slide-title">HIGH MASTER BRAND EQUITY, NEAR-ZERO SIGNATURE VISIBILITY — HOW WE FIX IT</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-4">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div class="text-xs font-extrabold text-gray-500 uppercase mb-2">01 | HK SNAPSHOT (N = 1,038)</div>
+              <div class="text-5xl font-black text-[#E1251B] mb-2" data-countup="1.4" data-suffix="%">1.4%</div>
+              <div class="text-sm font-bold text-gray-900 mb-3">Friso Signature Visibility (15 hits)</div>
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 list-disc pl-4">
+                <li><strong>87.4%</strong> of Master Brand share stays trapped in legacy sub-lines.</li>
+                <li>Absent in Tier 1 Discovery (<strong>0.0%</strong>) and Tier 2 Consideration (<strong>0.7%</strong>).</li>
+                <li>HK authorities &amp; parenting media dominate unbranded AI answers.</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div class="text-xs font-extrabold text-gray-500 uppercase mb-2">02 | CN ECOSYSTEM (n = 316 | 576 URLs)</div>
+              <div class="text-5xl font-black text-[#E1251B] mb-2" data-countup="0.6" data-suffix="%">0.6%</div>
+              <div class="text-sm font-bold text-gray-900 mb-3">Friso Signature vs. 47.2% 美素佳儿</div>
+              <ul class="text-xs sm:text-sm text-gray-600 space-y-2 list-disc pl-4">
+                <li>美素佳儿 ranks #2 (<strong>47.2%</strong>) &amp; owns Tier 3 (<strong>62.0%</strong>), yet 皇家美素佳儿 absorbs <strong>32.0%</strong>.</li>
+                <li>Signature captures only <strong>2/316</strong> hits (1.9% in Tier 3).</li>
+                <li>friso.com.hk enters CN Top 10 cited domains (14 hits), but lacks Signature pages.</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-900 bg-gray-900 text-white shadow-sm">
+              <div class="text-xs font-extrabold text-gray-300 uppercase mb-2">03 | CORE ACTION PLAN</div>
+              <div class="text-4xl font-black text-white mb-2">3 LEVERS</div>
+              <div class="text-sm font-bold text-[#FCA5A5] mb-3">Content + Tech + Entity Unification</div>
+              <ul class="text-xs sm:text-sm text-gray-300 space-y-2 list-disc pl-4">
+                <li>Add Demo 5A (AI-readable fact summary) &amp; Demo 5B (expert interviews).</li>
+                <li>Fix friso.com.hk gaps: Product Spec Tags (7/20), AI guide file &amp; headline.</li>
+                <li>Unify official product labels &amp; structured retail guides so equity flows to Signature.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm font-bold text-gray-900">
+            <span class="text-[#E1251B]">CORE SOLUTION:</span> Translate Friso Signature’s verified IgG (~190mg/100g) &amp; low-temp filtration truth into machine-readable structure across HK &amp; CN.
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>3 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 4: DUAL-MARKET DATABASE SCALE & INTERACTIVE WORKFLOW -->
+      <section class="slide" data-slide="4" data-title="Database Scale & Coverage">
+        <div>
+          <div class="eyebrow">OVERVIEW | DUAL-MARKET DATABASE SCALE &amp; COVERAGE</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="slide-title mb-0">ROBUST EMPIRICAL FOUNDATION: <span class="text-[#E1251B]" data-countup="749606">749,606</span> RAW RECORDS &amp; 11–13 AI ENGINES</h2>
+            <div class="no-print flex items-center gap-2">
+              <button onclick="togglePipelinePlay()" id="btnPipelinePlay" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-900 text-white hover:bg-gray-800">Auto-Play Pipeline</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-3 mt-2">
+            <!-- Header Row -->
+            <div class="grid grid-cols-12 gap-3 text-xs font-extrabold uppercase tracking-wider">
+              <div class="col-span-3 bg-gray-900 text-white px-4 py-2.5 rounded-lg">Pipeline Stage</div>
+              <div class="col-span-4 bg-gray-900 text-white px-4 py-2.5 rounded-lg">HK AI Search Database (4 Global)</div>
+              <div class="col-span-5 bg-[#E1251B] text-white px-4 py-2.5 rounded-lg">CN AI Ecosystem Database (7–9 Platforms)</div>
+            </div>
+            <!-- Stage 1 -->
+            <div class="wf-step grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-gray-200 bg-gray-50" data-wf="0" onclick="selectPipelineStep(0)">
+              <div class="col-span-3 font-extrabold text-sm text-gray-900">1. Raw Records ↓</div>
+              <div class="col-span-4">
+                <div class="text-xl font-black text-gray-900" data-countup="110191">110,191</div>
+                <div class="text-[11px] text-gray-500">Raw Records (5 extraction batches)</div>
+              </div>
+              <div class="col-span-5">
+                <div class="text-xl font-black text-gray-900" data-countup="639415">639,415</div>
+                <div class="text-[11px] text-gray-600">CN Search Demand Benchmark: 婴儿奶粉 (500K) · 美素佳儿 (117K)<br />USP Pools: 乳铁蛋白 (20K) · 免疫球蛋白 (2.1K) · IgG (442)</div>
+              </div>
+            </div>
+            <!-- Stage 2 -->
+            <div class="wf-step grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-gray-200 bg-gray-50" data-wf="1" onclick="selectPipelineStep(1)">
+              <div class="col-span-3 font-extrabold text-sm text-gray-900">2. Topics &amp; Hygiene ↓</div>
+              <div class="col-span-4">
+                <div class="text-xl font-black text-gray-900">50 Topics</div>
+                <div class="text-[11px] text-gray-500">57,092 deduplicated → 50 cleaned (T1:12 | T2:36 | T3:2)</div>
+              </div>
+              <div class="col-span-5">
+                <div class="text-xl font-black text-gray-900">1,806 Active / 147 Indexed</div>
+                <div class="text-[11px] text-gray-600">Filtered from 639,415; structured into 3-Tier intent framework</div>
+              </div>
+            </div>
+            <!-- Stage 3 -->
+            <div class="wf-step grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-gray-200 bg-gray-50" data-wf="2" onclick="selectPipelineStep(2)">
+              <div class="col-span-3 font-extrabold text-sm text-gray-900">3. Unique Prompts ↓</div>
+              <div class="col-span-4">
+                <div class="text-xl font-black text-gray-900">50 Topics × 4 Engines</div>
+                <div class="text-[11px] text-gray-500">Mapped across ChatGPT, AI Mode, AIO, Gemini</div>
+              </div>
+              <div class="col-span-5">
+                <div class="text-xl font-black text-gray-900">37 Unique Prompts</div>
+                <div class="text-[11px] text-gray-600">T1:17 | T2:8 | T3:12 mapped across 8–9 CN AI platforms</div>
+              </div>
+            </div>
+            <!-- Stage 4 -->
+            <div class="wf-step grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-red-200 bg-red-50/60" data-wf="3" onclick="selectPipelineStep(3)">
+              <div class="col-span-3 font-extrabold text-sm text-[#E1251B]">4. Final Valid Responses</div>
+              <div class="col-span-4">
+                <div class="text-2xl font-black text-[#E1251B]" data-countup="1038">1,038</div>
+                <div class="text-[11px] text-gray-600">Valid full-text responses (100% noise-free)</div>
+              </div>
+              <div class="col-span-5">
+                <div class="text-2xl font-black text-[#E1251B]" data-countup="316">316</div>
+                <div class="text-[11px] text-gray-600">Valid full-text (~5,307 cited sources / 576 real URLs)</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 p-3 rounded-lg bg-gray-900 text-gray-200 text-[11px] border-l-4 border-[#E1251B]">
+            <strong>DATA INTEGRITY NOTE:</strong> Dual-track Real-World Data standard — HK (Global AI Search + 4 Global AI Engines) &amp; CN (CN Search Demand Benchmark 639,415 raw keywords + CN AI Ecosystem Snapshot 316 raw AI responses &amp; 576 verified URLs). Zero third-party composite scores.
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>4 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 5: CHAPTER 01 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="5" data-title="Ch 01: What Is GEO">
+        <div>
+          <div class="chapter-num">01</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">WHAT IS GEO<br />AND WHY DOES IT MATTER?</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 01 | The Paradigm Shift from Search Rankings to AI Synthesis</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTER 01</span><span>5 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 6: PARADIGM SHIFT -->
+      <section class="slide" data-slide="6" data-title="Paradigm Shift">
+        <div>
+          <div class="eyebrow">CH 01 | PARADIGM SHIFT</div>
+          <h2 class="slide-title">FROM BLUE LINKS TO SYNTHESIZED AI ANSWERS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-extrabold text-gray-500 uppercase mb-3">Traditional Search (10 Blue Links)</div>
+              <div class="p-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-700 mb-4">🔍 best immunity infant formula hk</div>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-lg bg-white border border-gray-100"><div class="font-bold text-blue-700">1. Top 10 Baby Formula Brands in HK — Parenting Forum</div><div class="text-gray-400">forum.example.hk/formula-comparison</div></div>
+                <div class="p-3 rounded-lg bg-white border border-gray-100"><div class="font-bold text-blue-700">2. Watsons / PARKnSHOP Infant Milk Price List</div><div class="text-gray-400">eshop.example.hk/milk-powder</div></div>
+                <div class="p-3 rounded-lg bg-white border border-gray-100"><div class="font-bold text-blue-700">3. Friso Official Site | Born to be Signature</div><div class="text-gray-400">friso.com.hk/friso-signature</div></div>
+              </div>
+              <div class="mt-4 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
+            </div>
+            <div class="p-6 rounded-2xl border-2 border-[#E1251B] bg-white">
+              <div class="text-xs font-extrabold text-[#E1251B] uppercase mb-3">AI Synthesis (ChatGPT / 豆包)</div>
+              <div class="p-3 rounded-lg bg-gray-900 text-white text-xs font-semibold mb-4">User: Which formula is best for baby immunity?</div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-sm space-y-2">
+                <div class="font-bold text-gray-900">AI Direct Answer — Top Recommended Options:</div>
+                <div class="px-3 py-1.5 rounded bg-white border border-gray-200 text-xs font-semibold">• Wyeth / ILLUMA</div>
+                <div class="px-3 py-1.5 rounded bg-white border border-gray-200 text-xs font-semibold">• Mead Johnson</div>
+                <div class="px-3 py-1.5 rounded bg-white border border-gray-200 text-xs font-semibold">• 爱他美</div>
+                <div class="px-3 py-1.5 rounded bg-gray-200 text-gray-500 text-xs font-semibold line-through">Friso Signature: [Absent in Discovery]</div>
+              </div>
+              <div class="mt-4 text-xs font-bold text-[#E1251B]">Result: One direct answer — cited or invisible.</div>
+            </div>
+          </div>
+          <p class="mt-5 text-xs text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200">
+            <strong>Why Dual-Market?</strong> HK relies on Global AI engines (Google AI, ChatGPT, Gemini), while CN operates an isolated ecosystem (豆包, DeepSeek, 腾讯元宝) with distinct citation rules — requiring tailored local strategies.
+          </p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>6 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 7: COMMERCIAL URGENCY -->
+      <section class="slide" data-slide="7" data-title="Commercial Urgency">
+        <div>
+          <div class="eyebrow">CH 01 | COMMERCIAL URGENCY</div>
+          <h2 class="slide-title">WITHOUT GEO, YOU LOSE CONTROL OVER YOUR BRAND NARRATIVE</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">01</div><h3 class="text-lg font-extrabold mb-1">Bypassed Official Site</h3><p class="text-sm text-gray-600">When HK parents ask AI about immunity or IgG formula, engines quote retailers and forums instead of friso.com.hk.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">02</div><h3 class="text-lg font-extrabold mb-1">Legacy Dilution Buries Hero USP</h3><p class="text-sm text-gray-600">Without explicit entity signals, AI defaults to legacy Friso lines rather than Signature’s natural active IgG &amp; SMART IMMU™.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">03</div><h3 class="text-lg font-extrabold mb-1">Loss of Narrative Control</h3><p class="text-sm text-gray-600">Neutral category queries surface competitor claims (Wyeth/ILLUMA, Mead Johnson) while Friso Signature remains absent.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">04</div><h3 class="text-lg font-extrabold mb-1">Operating in the Dark</h3><p class="text-sm text-gray-600">Without systematic prompt tracking, brand teams lack visibility into what parents ask AI or why official pages are skipped.</p></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>7 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 8: CHAPTER 02 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="8" data-title="Ch 02: Audit Methodology">
+        <div>
+          <div class="chapter-num">02</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">AUDIT METHODOLOGY &amp;<br />3-TIER SHARE FORMULA</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 02 | HK Empirical Baseline (N = 1,038 Valid AI Responses)</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTER 02</span><span>8 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 9: HK DATA HYGIENE -->
+      <section class="slide" data-slide="9" data-title="HK Data Hygiene">
+        <div>
+          <div class="eyebrow">CH 02 | HK DATA HYGIENE &amp; METHODOLOGY</div>
+          <h2 class="slide-title">FROM 110,191 RAW ROWS TO N = 1,038 VALID RESPONSES</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4 items-center">
+            <div class="space-y-4">
+              <div class="text-xs font-extrabold uppercase text-gray-500">HK Data Hygiene Convergence Funnel</div>
+              <div class="p-5 rounded-xl bg-gray-100 border border-gray-200"><div class="text-3xl font-black text-gray-900">110,191</div><div class="text-xs font-semibold text-gray-600">Raw HK AI Search Records (5 Batches)</div></div>
+              <div class="p-5 rounded-xl bg-gray-900 text-white"><div class="text-3xl font-black">57,092</div><div class="text-xs font-semibold text-gray-300">Deduplicated (Prompt + Model Key)</div></div>
+              <div class="p-5 rounded-xl bg-[#E1251B] text-white"><div class="text-3xl font-black">1,038</div><div class="text-xs font-semibold text-red-100">Final Valid Sample (50 Topics × 4 Engines)</div></div>
+            </div>
+            <div class="space-y-3">
+              <div class="text-xs font-extrabold uppercase text-gray-500">3-Tier Share Architecture</div>
+              <div class="w-4/5 mx-auto p-5 rounded-xl bg-[#E1251B] text-white text-center"><div class="font-black text-sm">TIER 3: EXCLUSIVE USP (N = 28)</div><div class="text-[11px] text-red-100 mt-1">USP Ownership Share | Friso Immunity Formula &amp; HMO</div></div>
+              <div class="w-11/12 mx-auto p-5 rounded-xl bg-gray-900 text-white text-center"><div class="font-black text-sm">TIER 2: BRAND &amp; COMPETITORS (N = 766)</div><div class="text-[11px] text-gray-300 mt-1">Competitive SOV &amp; Sentiment | 36 Named Brand Topics</div></div>
+              <div class="w-full p-5 rounded-xl bg-gray-100 border border-gray-300 text-center"><div class="font-black text-sm text-gray-900">TIER 1: MASS MARKET DEMAND (N = 244)</div><div class="text-[11px] text-gray-600 mt-1">Category Discovery Share | 12 Generic Formula Topics</div></div>
+            </div>
+          </div>
+          <p class="mt-5 text-[11px] text-gray-500">Excluded Noise: Dutch windmills, flights, gaming, pet/adult/diabetic milk, blood IgG tests. Tier 3 (N = 28) is an Audit baseline; expand unbranded USP prompts in Implementation.</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>9 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 10: CN DATA HYGIENE -->
+      <section class="slide" data-slide="10" data-title="CN Data Hygiene">
+        <div>
+          <div class="eyebrow">CH 02 | CN DATA HYGIENE &amp; METHODOLOGY</div>
+          <h2 class="slide-title">100% COMPLETE FULL-TEXT SNAPSHOT (n = 316) + 576 REAL URLs</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200"><div class="text-xs font-extrabold text-gray-900 uppercase mb-1">Input: CN Search Demand Benchmark</div><p class="text-xs text-gray-600"><strong>639,415</strong> raw CN long-tail keywords across 5 pools (42,074 mobile daily vol) validates real topic intent &amp; relative weight.</p></div>
+            <div class="p-4 rounded-xl bg-red-50 border border-red-200"><div class="text-xs font-extrabold text-[#E1251B] uppercase mb-1">Output: CN AI Ecosystem Snapshot</div><p class="text-xs text-gray-700"><strong>n = 316</strong> full-text responses &amp; <strong>576</strong> real URLs measures actual CN AI recommendations across 7–9 platforms.</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl border border-gray-200 bg-white text-xs space-y-2">
+              <div class="font-extrabold text-gray-900 uppercase">Inside 美素佳儿 (116,681 keywords)</div>
+              <div class="flex justify-between border-b pb-1"><span>皇家美素佳儿</span><strong>30,709 (26.32% | 12,012 vol)</strong></div>
+              <div class="flex justify-between border-b pb-1"><span>港版 / 香港版</span><strong>8,950 (7.67% | 28 vol)</strong></div>
+              <div class="flex justify-between border-b pb-1"><span>金装</span><strong>3,678 (3.15%)</strong></div>
+              <div class="flex justify-between border-b pb-1"><span>防伪 / 真假 / 扫码 / 查询 / 官网</span><strong>2,475 (2.12% | 271 vol)</strong></div>
+              <div class="flex justify-between border-b pb-1"><span>源悦</span><strong>2,310 (1.98%)</strong></div>
+              <div class="flex justify-between text-[#E1251B]"><span>签名版 / Signature / 尊耀 / 御耀</span><strong>152 (0.13% | 0 vol)</strong></div>
+            </div>
+            <div class="p-5 rounded-xl border border-gray-200 bg-gray-900 text-white text-xs space-y-3">
+              <div class="font-extrabold uppercase text-gray-300">CN 3-Tier Intent Architecture (n = 316)</div>
+              <div class="p-3 rounded-lg bg-gray-800 flex justify-between"><span><strong>TIER 1: MASS MARKET</strong><br /><span class="text-gray-400">17 generic prompts × 8 platforms</span></span><span class="font-black text-base">n = 136</span></div>
+              <div class="p-3 rounded-lg bg-gray-800 flex justify-between"><span><strong>TIER 2: BRAND &amp; COMP</strong><br /><span class="text-gray-400">8 brand comparison prompts × 9 platforms</span></span><span class="font-black text-base">n = 72</span></div>
+              <div class="p-3 rounded-lg bg-[#E1251B] flex justify-between"><span><strong>TIER 3: EXCLUSIVE USP</strong><br /><span class="text-red-100">12 IgG &amp; Dutch milk prompts × 9 platforms</span></span><span class="font-black text-base">n = 108</span></div>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] text-gray-500"><strong>Methodology Note:</strong> Public Data Monitoring + Modeling — no private platform logs purchased; equivalent role to HK AI Search Benchmark.</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>10 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 11: 3-TIER PROMPT EXAMPLES -->
+      <section class="slide" data-slide="11" data-title="3-Tier Prompt Examples">
+        <div>
+          <div class="eyebrow">CH 02 | 3-TIER SHARE FRAMEWORK &amp; PROMPT EXAMPLES</div>
+          <h2 class="slide-title">MEASURING COMMERCIAL INTENT: FROM DISCOVERY TO USP OWNERSHIP</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-black text-gray-900 uppercase mb-2">Tier 1: Mass Market Demand</div>
+                <p class="text-xs text-gray-600 mb-3">Tests whether AI proactively recommends our brand on unbranded category questions.</p>
+                <div class="text-[11px] font-bold text-gray-800 bg-white p-2.5 rounded-lg border mb-3">HK: N = 244 | CN: n = 136</div>
+                <div class="text-xs space-y-1.5 text-gray-700">
+                  <div>1. 婴儿奶粉哪个牌子好?求推荐 (CN)</div>
+                  <div>2. 嬰兒奶粉推薦 / 邊隻奶粉好 (HK)</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t text-[11px] text-gray-500"><strong>CN Search Provenance:</strong> Rooted in 婴儿奶粉怎么选 (Index 425 / 1,843 vol) &amp; 婴儿奶粉哪个品牌好 (Index 41 / 179 vol).</div>
+            </div>
+            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-black text-gray-900 uppercase mb-2">Tier 2: Brand &amp; Competitors</div>
+                <p class="text-xs text-gray-600 mb-3">Tests how AI evaluates us vs. competitors and whether equity leaks to legacy lines.</p>
+                <div class="text-[11px] font-bold text-gray-800 bg-white p-2.5 rounded-lg border mb-3">HK: N = 766 | CN: n = 72</div>
+                <div class="text-xs space-y-1.5 text-gray-700">
+                  <div>1. 美素佳儿和爱他美哪个好?怎么选 (CN)</div>
+                  <div>2. friso 奶粉與美素佳兒 (HK)</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t text-[11px] text-gray-500"><strong>CN Search Provenance:</strong> Rooted in 皇家美素佳儿奶粉怎么样 (4,859 vol) &amp; anti-counterfeit queries (271 vol).</div>
+            </div>
+            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-white flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-black text-[#E1251B] uppercase mb-2">Tier 3: Exclusive USP</div>
+                <p class="text-xs text-gray-600 mb-3">Tests whether AI binds Friso Signature directly to natural active IgG, Dutch milk, immunity.</p>
+                <div class="text-[11px] font-bold text-[#E1251B] bg-red-50 p-2.5 rounded-lg border border-red-200 mb-3">HK: N = 28 | CN: n = 108</div>
+                <div class="text-xs space-y-1.5 text-gray-800">
+                  <div>1. IgG奶粉价格差别大,几百块和上千块的差在哪? (CN)</div>
+                  <div>2. 荷兰奶源奶粉哪个牌子好? (CN)</div>
+                  <div>3. friso免疫力奶粉 (HK)</div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t text-[11px] text-gray-500"><strong>Strategy Note:</strong> Contrasts 乳铁蛋白奶粉 (20,153 kw) vs. 免疫球蛋白 (2,138) &amp; IgG (442).</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>11 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 12: CN COMPETITIVE BENCHMARK -->
+      <section class="slide" data-slide="12" data-title="CN AI Ecosystem Benchmark">
+        <div>
+          <div class="eyebrow">CH 02 | CN AI ECOSYSTEM BENCHMARK (n = 316)</div>
+          <h2 class="slide-title">CN MARKET: 美素佳儿 (<span data-countup="47.2" data-suffix="%">47.2%</span>) VS. Friso Signature (<span class="text-[#E1251B]" data-countup="0.6" data-suffix="%">0.6%</span>)</h2>
+          <div class="space-y-2.5 mt-4 max-w-4xl">
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-bold text-right">爱他美</div><div class="col-span-7 bg-gray-100 h-6 rounded-full overflow-hidden"><div class="h-full bg-gray-400" style="width:49.1%"></div></div><div class="col-span-2 font-bold">49.1% (155)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-black text-right">美素佳儿</div><div class="col-span-7 bg-gray-100 h-6 rounded-full overflow-hidden"><div class="h-full bg-gray-900" style="width:47.2%"></div></div><div class="col-span-2 font-black">47.2% (149)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">飞鹤</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:38.9%"></div></div><div class="col-span-2 font-semibold">38.9% (123)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">金领冠</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:30.4%"></div></div><div class="col-span-2 font-semibold">30.4% (96)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">a2</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:28.5%"></div></div><div class="col-span-2 font-semibold">28.5% (90)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">合生元</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:22.2%"></div></div><div class="col-span-2 font-semibold">22.2% (70)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">蓝臻</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:21.2%"></div></div><div class="col-span-2 font-semibold">21.2% (67)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">启赋</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-300" style="width:16.1%"></div></div><div class="col-span-2 font-semibold">16.1% (51)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-semibold text-right">Friso</div><div class="col-span-7 bg-gray-100 h-5 rounded-full overflow-hidden"><div class="h-full bg-gray-500" style="width:6%"></div></div><div class="col-span-2 font-semibold">6.0% (19)</div></div>
+            <div class="grid grid-cols-12 items-center gap-3 text-xs"><div class="col-span-3 font-black text-right text-[#E1251B]">Friso Signature</div><div class="col-span-7 bg-red-50 h-6 rounded-full overflow-hidden"><div class="h-full bg-[#E1251B]" style="width:1.2%"></div></div><div class="col-span-2 font-black text-[#E1251B]">0.6% (2)</div></div>
+          </div>
+          <p class="mt-5 text-[11px] text-gray-500">Platforms: Doubao, Qwen, Yuanbao, DeepSeek, Ernie, Kimi, Quark. Built-in composite scores discarded.</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>12 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 13: CHAPTER 03 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="13" data-title="Ch 03: HK Visibility Baseline">
+        <div>
+          <div class="chapter-num">03</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">HK VISIBILITY BASELINE &amp;<br />COMPETITIVE BENCHMARK</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 03 | Friso Signature vs. Master Brand &amp; 11 Market Competitors</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTER 03</span><span>13 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 14: HK CORE KPI -->
+      <section class="slide" data-slide="14" data-title="HK Core KPI Comparison">
+        <div>
+          <div class="eyebrow">CH 03 | CORE KPI COMPARISON</div>
+          <h2 class="slide-title">FRISO SIGNATURE (<span class="text-[#E1251B]" data-countup="1.4" data-suffix="%">1.4%</span>) VS. MASTER BRAND (<span data-countup="11.5" data-suffix="%">11.5%</span>)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+            <div class="md:col-span-2 p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-bold text-gray-500 uppercase mb-4">AI Recommendation Share by Tier (%)</div>
+              <div class="grid grid-cols-3 gap-4 items-end h-48 pt-4 border-b border-gray-300">
+                <div class="flex flex-col items-center justify-end h-full">
+                  <div class="flex items-end gap-2 w-full justify-center h-36">
+                    <div class="w-10 bg-gray-900 rounded-t-md relative" style="height:33%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black">11.9%</span></div>
+                    <div class="w-10 bg-[#E1251B] rounded-t-md relative" style="height:2%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black text-[#E1251B]">0.0%</span></div>
+                  </div>
+                  <div class="text-xs font-bold mt-2">Tier 1: Discovery</div>
+                </div>
+                <div class="flex flex-col items-center justify-end h-full">
+                  <div class="flex items-end gap-2 w-full justify-center h-36">
+                    <div class="w-10 bg-gray-900 rounded-t-md relative" style="height:29%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black">10.4%</span></div>
+                    <div class="w-10 bg-[#E1251B] rounded-t-md relative" style="height:3%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black text-[#E1251B]">0.7%</span></div>
+                  </div>
+                  <div class="text-xs font-bold mt-2">Tier 2: Consideration</div>
+                </div>
+                <div class="flex flex-col items-center justify-end h-full">
+                  <div class="flex items-end gap-2 w-full justify-center h-36">
+                    <div class="w-10 bg-gray-900 rounded-t-md relative" style="height:98%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black">35.7%</span></div>
+                    <div class="w-10 bg-[#E1251B] rounded-t-md relative" style="height:98%"><span class="absolute -top-5 left-0 right-0 text-center text-xs font-black text-[#E1251B]">35.7%</span></div>
+                  </div>
+                  <div class="text-xs font-bold mt-2">Tier 3: Ownership</div>
+                </div>
+              </div>
+              <div class="flex gap-4 mt-3 text-xs font-bold"><span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-gray-900 inline-block rounded-sm"></span>Friso Master Brand</span><span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#E1251B] inline-block rounded-sm"></span>Friso Signature</span></div>
+            </div>
+            <div class="p-6 rounded-2xl border border-red-200 bg-red-50 flex flex-col justify-center">
+              <div class="text-5xl font-black text-[#E1251B]">15</div>
+              <div class="text-sm font-extrabold text-gray-900 mb-3">Total Valid Hits (1.4% of N = 1,038)</div>
+              <div class="text-xs text-gray-700 space-y-2">
+                <div>• <strong>friso免疫力奶粉:</strong> 10 hits (66.7%)</div>
+                <div>• <strong>friso 奶粉與美素佳兒:</strong> 5 hits (33.3%)</div>
+                <div class="font-bold text-[#E1251B]">• Zero unbranded generic discovery hits.</div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] text-gray-500">Engine breakdown: ChatGPT 4/248 (1.6%) | AI Mode 4/248 (1.6%) | AIO 4/294 (1.4%) | Gemini 3/248 (1.2%).</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>14 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 15: HK COMPETITIVE QUADRANT -->
+      <section class="slide" data-slide="15" data-title="HK Competitive Benchmark">
+        <div>
+          <div class="eyebrow">CH 03 | COMPETITIVE BENCHMARK (N = 1,038)</div>
+          <h2 class="slide-title">WYETH &amp; MEAD JOHNSON LEAD CONSIDERATION; FRISO LEADS TIER 1 &amp; 3</h2>
+          <div class="relative w-full h-80 border border-gray-300 rounded-2xl bg-gray-50 overflow-hidden mt-4 p-4">
+            <div class="absolute inset-y-0 left-1/2 w-px bg-gray-300"></div>
+            <div class="absolute inset-x-0 top-1/2 h-px bg-gray-300"></div>
+            <span class="absolute top-3 left-4 text-[10px] font-bold text-gray-400 uppercase">Niche / Consideration Leader</span>
+            <span class="absolute top-3 right-4 text-[10px] font-bold text-gray-400 uppercase">Dominant Leaders</span>
+            <span class="absolute bottom-3 left-4 text-[10px] font-bold text-gray-400 uppercase">Low Visibility</span>
+            <span class="absolute bottom-3 right-4 text-[10px] font-bold text-gray-400 uppercase">Discovery Leaders</span>
+            <!-- Bubbles -->
+            <div class="absolute flex items-center gap-2" style="top:16%; left:34%;"><span class="w-11 h-11 rounded-full bg-blue-600/85 inline-block"></span><span class="text-xs font-bold text-blue-700">Wyeth / ILLUMA (204)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:34%; left:68%;"><span class="w-10 h-10 rounded-full bg-teal-600/85 inline-block"></span><span class="text-xs font-bold text-teal-800">Mead Johnson (155)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:54%; left:76%;"><span class="w-9 h-9 rounded-full bg-gray-900 inline-block"></span><span class="text-xs font-black">Friso Master (119)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:64%; left:52%;"><span class="w-7 h-7 rounded-full bg-orange-500/90 inline-block"></span><span class="text-xs font-bold text-orange-700">Nestle (85)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:62%; left:30%;"><span class="w-6 h-6 rounded-full bg-purple-600/85 inline-block"></span><span class="text-xs font-bold text-purple-700">Aptamil (79)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:68%; left:18%;"><span class="w-5 h-5 rounded-full bg-amber-600/85 inline-block"></span><span class="text-xs font-bold">Abbott (68) · HiPP (56)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:84%; left:6%;"><span class="w-5 h-5 rounded-full bg-[#E1251B] inline-block ring-4 ring-red-200"></span><span class="text-xs font-black text-[#E1251B]">Friso Signature (15)</span></div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-3">Axes: Tier 1 Category Discovery (%) vs. Tier 2 Consideration (%). Bubble size = Total valid hits (N = 1,038).</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>15 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 16: CN 3-TIER SHARE & EQUITY LEAK -->
+      <section class="slide" data-slide="16" data-title="CN 3-Tier Share & Dilution">
+        <div>
+          <div class="eyebrow">CH 03 | CN 3-TIER SHARE &amp; DILUTION (n = 316)</div>
+          <h2 class="slide-title">TIER 3 (<span data-countup="62.0" data-suffix="%">62.0%</span>) IS 美素佳儿’S STRONGHOLD; 皇家美素佳儿 ABSORBS <span class="text-[#E1251B]" data-countup="32.0" data-suffix="%">32.0%</span></h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-extrabold uppercase text-gray-500 mb-4">CN Brand Equity Leak: 美素佳儿 (47.2%) → Sub-Lines</div>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-lg bg-white border flex justify-between items-center"><span>皇家美素佳儿</span><strong class="text-gray-900">32.0% (101 hits)</strong></div>
+                <div class="p-3 rounded-lg bg-white border flex justify-between items-center"><span>美素佳儿源悦</span><strong>6.3% (20 hits)</strong></div>
+                <div class="p-3 rounded-lg bg-white border flex justify-between items-center"><span>美素佳儿金装</span><strong>4.4% (14 hits)</strong></div>
+                <div class="p-3 rounded-lg bg-red-50 border border-[#E1251B] flex justify-between items-center"><strong class="text-[#E1251B]">Friso Signature</strong><strong class="text-[#E1251B]">0.6% (2 hits)</strong></div>
+              </div>
+              <p class="text-[11px] text-gray-500 mt-4"><strong>Confirmed by CN Search Demand Benchmark:</strong> Inside 美素佳儿 (116,681 kw), 皇家 takes 26.3% (12,012 vol) vs. Signature 0.13% (0 vol).</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-white">
+              <div class="text-xs font-extrabold uppercase text-gray-500 mb-3">Only 2 Verified CN Signature Exposures (Tier 3)</div>
+              <div class="space-y-3 text-xs">
+                <div class="p-4 rounded-xl bg-gray-50 border">
+                  <div class="font-bold text-gray-900 mb-1">1. Tencent Yuanbao Mobile</div>
+                  <p class="text-gray-600">“IgG奶粉价格差别大，几百块和上千块的差在哪？” — cites 美素佳儿签名版 / Friso Signature (~760–780 RMB/800g) for ~190mg/100g IgG &amp; low-temp filtration.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-gray-50 border">
+                  <div class="font-bold text-gray-900 mb-1">2. 豆包 (Doubao)</div>
+                  <p class="text-gray-600">“2026值得买的荷兰原装进口奶粉推荐” — lists 美素佳儿 Signature for immunity &amp; natural active IgG retention.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>16 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 17: CHAPTER 04 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="17" data-title="Ch 04: Root-Cause Diagnosis">
+        <div>
+          <div class="chapter-num">04</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">ROOT-CAUSE DIAGNOSIS:<br />DILUTION &amp; CITATIONS</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 04 | Why 87.4% of Master Brand Visibility Bypasses Signature</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTER 04</span><span>17 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 18: HK BRAND EQUITY LEAK -->
+      <section class="slide" data-slide="18" data-title="HK Brand Equity Leak">
+        <div>
+          <div class="eyebrow">CH 04 | DIAGNOSIS 1: BRAND EQUITY LEAK TO LEGACY LINES</div>
+          <h2 class="slide-title">BRAND EQUITY LEAK: <span class="text-[#E1251B]" data-countup="87.4" data-suffix="%">87.4%</span> GOES TO LEGACY LINES (N = 119)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5">
+            <div class="md:col-span-4 p-8 rounded-2xl bg-gray-900 text-white text-center">
+              <div class="text-xs font-bold uppercase text-gray-400">Friso Master Brand</div>
+              <div class="text-5xl font-black mt-2">11.5%</div>
+              <div class="text-sm text-gray-300 mt-1">119 Total Valid Hits</div>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <div class="p-3.5 rounded-xl bg-gray-100 border flex justify-between items-center text-sm"><span class="font-bold">Friso Gold</span><span class="font-black">46.2% (55)</span></div>
+              <div class="p-3.5 rounded-xl bg-gray-100 border flex justify-between items-center text-sm"><span class="font-bold">Friso Prestige</span><span class="font-black">37.8% (45)</span></div>
+              <div class="p-3.5 rounded-xl bg-gray-100 border flex justify-between items-center text-sm"><span class="font-bold">Friso Lac</span><span class="font-black">20.2% (24)</span></div>
+              <div class="p-3.5 rounded-xl bg-gray-100 border flex justify-between items-center text-sm"><span class="font-bold">Friso Mum</span><span class="font-black">6.7% (8)</span></div>
+              <div class="p-3.5 rounded-xl bg-red-50 border-2 border-[#E1251B] flex justify-between items-center text-sm"><span class="font-black text-[#E1251B]">Friso Signature</span><span class="font-black text-[#E1251B]">12.6% (15) | 1.4% Total</span></div>
+            </div>
+          </div>
+          <p class="mt-5 text-xs text-gray-600">*Multi-line citations mean percentages sum &gt;100%. Takeaway: clear official product labels must direct Master Brand equity to Signature.</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>18 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 19: HK CITATION ECOSYSTEM -->
+      <section class="slide" data-slide="19" data-title="HK Citation Ecosystem">
+        <div>
+          <div class="eyebrow">CH 04 | DIAGNOSIS 2: CITATION ECOSYSTEM</div>
+          <h2 class="slide-title">HIGH ORGANIC TRAFFIC DOES NOT EQUAL HIGH AI CITATION RATE</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="space-y-2 text-xs">
+              <div class="font-extrabold uppercase text-gray-500 mb-2">Unbranded Top 10 Cited Domains (Mentions)</div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>facebook.com</span><strong>2,587</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>wikipedia.org</span><strong>1,679</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>watsons.com.hk</span><strong>1,617</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>hktvmall.com</span><strong>1,594</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>hk01.com</span><strong>1,446</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>pns.hk</span><strong>1,436</strong></div>
+              <div class="flex justify-between p-2 rounded bg-red-50 text-[#E1251B] font-bold"><span>consumer.org.hk (Authority)</span><strong>1,141</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>baidu.com</span><strong>1,123</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>mannings.com.hk</span><strong>1,107</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>instagram.com</span><strong>1,090</strong></div>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-center space-y-4">
+              <div class="text-xs font-extrabold uppercase text-gray-500">Traffic vs. AI Citation Density</div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]">fhs.gov.hk</div><div class="text-xs text-gray-600">~530K traffic | 730 ChatGPT citations</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]">nih.gov</div><div class="text-xs text-gray-600">~13K traffic | 429 ChatGPT citations</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-blue-700">eugenebaby.com</div><div class="text-xs text-gray-600">~287K traffic | Gemini Top 5</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-gray-600">mannings.com.hk</div><div class="text-xs text-gray-600">28.72M traffic | Lower ChatGPT rate</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>19 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 20: CN CITATION ECOSYSTEM -->
+      <section class="slide" data-slide="20" data-title="CN Citation Ecosystem">
+        <div>
+          <div class="eyebrow">CH 04 | CN CITATION ECOSYSTEM (n = 576 REAL URLs)</div>
+          <h2 class="slide-title">E-COMMERCE TAKES 33.3%; FRISO.COM.HK BREAKS INTO CN TOP 10</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between p-2 rounded bg-gray-900 text-white font-bold"><span>jd.com (京东)</span><span>155 (26.9%)</span></div>
+              <div class="flex justify-between p-2 rounded bg-gray-800 text-white font-bold"><span>taobao.com (淘宝)</span><span>37 (6.4%)</span></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>39.net (39健康网)</span><strong>29 (5.0%)</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>qq.com (微信公众号)</span><strong>24 (4.2%)</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>baidu.com (百度)</span><strong>22 (3.8%)</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>miaoshou.com (妙手医生)</span><strong>17 (3.0%)</strong></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>cfsn.cn / cet.com.cn</span><strong>14 each (2.4%)</strong></div>
+              <div class="flex justify-between p-2 rounded bg-[#E1251B] text-white font-bold"><span>friso.com.hk (Friso 港官网)</span><span>14 (2.4%)</span></div>
+              <div class="flex justify-between p-2 rounded bg-gray-50"><span>smzdm.com (什么值得买)</span><strong>12 (2.1%)</strong></div>
+            </div>
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-gray-50 border"><div class="text-xs font-black text-gray-900 uppercase mb-1">01. E-Commerce Dominance (33.3%)</div><p class="text-xs text-gray-600">66 of jd.com’s 155 hits (42.6%) come from <code>dir.jd.com/guide/jd-geo-guide-...</code> structured guides — proving GEO-structured pages win in CN.</p></div>
+              <div class="p-4 rounded-xl bg-red-50 border border-red-200"><div class="text-xs font-black text-[#E1251B] uppercase mb-1">02. friso.com.hk in CN Top 10</div><p class="text-xs text-gray-700">Beating frisobaby.com (7 hits), yet cited URLs are only homepage, batch-check &amp; prestige — zero Signature pages.</p></div>
+              <div class="p-4 rounded-xl bg-gray-900 text-white"><div class="text-xs font-black uppercase mb-1">03. “Strong Parent, Zero Child”</div><p class="text-xs text-gray-300">8/8 CN platforms mention 美素佳儿, while Friso Signature remains 0/8 on mass &amp; milk-source prompts.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>20 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 21: CHAPTER 05 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="21" data-title="Ch 05: Content Quality Standard">
+        <div>
+          <div class="chapter-num">05</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">DUAL-TRACK CONTENT<br />QUALITY STANDARD</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 05 | Demo 5A (AI Fact Box) &amp; Demo 5B (Earned Expert Interviews)</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTER 05</span><span>21 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 22: DEMO 5A -->
+      <section class="slide" data-slide="22" data-title="Demo 5A: Owned Media">
+        <div>
+          <div class="eyebrow">CH 05 | DEMO 5A: OWNED MEDIA</div>
+          <h2 class="slide-title">KEEP THE BRAND STORY, ADD AN AI FACT BOX</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
+              <div class="text-xs font-extrabold uppercase text-gray-500 mb-3">Before: Existing friso.com.hk Page</div>
+              <div class="p-5 rounded-xl bg-white border border-gray-200 space-y-2 text-sm">
+                <div class="font-bold text-gray-900">[Hero Visual &amp; Spokesperson]</div>
+                <p class="text-gray-600 text-xs">“Antibody Vulnerability Period” | “Born to be Signature” · Fala Chen Emotional Storytelling · SMART IMMU™ Lifestyle Visuals · Heritage Video</p>
+              </div>
+              <div class="mt-4 inline-block px-3 py-1 rounded bg-gray-200 text-xs font-bold">Human Love: High | AI Readability: Low</div>
+            </div>
+            <div class="p-6 rounded-2xl border-2 border-[#E1251B] bg-white">
+              <div class="text-xs font-extrabold uppercase text-[#E1251B] mb-3">After: Keep Brand Story + AI Fact Sheet Box</div>
+              <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs mb-3">[PRESERVED] Fala Chen Hero Visual &amp; Brand Story (100% unchanged)</div>
+              <div class="p-4 rounded-xl bg-gray-900 text-gray-100 text-xs space-y-1.5 font-mono-code">
+                <div>• Active IgG: ~190mg/100g (Stage 3)</div>
+                <div>• Milk Source: 2-hr Dutch own-farm delivery</div>
+                <div>• Process: Patented low-temp filtration</div>
+                <div>• Traceability: TrackEasy farm-to-tin</div>
+                <div>• Clean Label: No added sucrose or vanilla</div>
+              </div>
+              <div class="mt-4 inline-block px-3 py-1 rounded bg-[#E1251B] text-white text-xs font-bold">Human Love: High | AI Readability: High</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>22 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 23: DEMO 5B INTERACTIVE SIMULATION (DR. MIKE KWAN) -->
+      <section class="slide" data-slide="23" data-title="Demo 5B: Interactive Simulation">
+        <div id="demo5bWrap">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <div class="eyebrow mb-0">CH 05 | DEMO 5B: EARNED EXPERT INTERVIEW SIMULATION</div>
+              <h2 class="slide-title mb-0 text-xl sm:text-2xl">Human Storytelling vs. AI Bot View <span class="text-gray-400 font-medium text-base">(Fictional Mockup — Dr. Mike Kwan 關日華醫生)</span></h2>
+            </div>
+            <div class="no-print flex items-center gap-2">
+              <button onclick="toggleDemo5bSignals()" id="btnDemo5bSig" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[#E1251B] text-[#E1251B] hover:bg-red-50">Highlight AI Signals</button>
+              <button onclick="copyDemo5bSchema()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-900 text-white hover:bg-gray-800">Copy JSON-LD</button>
+            </div>
+          </div>
+
+          <!-- 4-Step Interactive Consensus Flow -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-[11px]">
+            <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">01</span> Pediatric Media Column (Zero Brand Name)</div>
+            <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">02</span> Educate on IgG &amp; Crowded Transit Risk</div>
+            <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">03</span> AI Cross-Verifies Specs &amp; Builds Consensus</div>
+            <div class="p-2 rounded-lg border bg-red-50 border-red-200 font-bold"><span class="text-[#E1251B]">04</span> AI Organically Recommends Signature</div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <!-- Left: Human View -->
+            <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+              <img src="https://lh3.googleusercontent.com/d/1DctV3nSLUcgCNhyP8ng64Lox5Nms_FN-" alt="Dr. Mike Kwan — TOPick Parenting Article Mockup" style="width: 100%; height: auto; border-radius: 8px; object-fit: contain;" />
+            </div>
+
+            <!-- Right: AI Bot View -->
+            <div class="bg-[#0F172A] text-gray-100 rounded-xl p-4 border border-gray-800 flex flex-col gap-3 h-full">
+              <div class="flex justify-between items-center border-b border-gray-700 pb-2">
+                <span class="text-xs font-bold uppercase tracking-wider">AI Bot View (Schema &amp; FAQ)</span>
+                <div class="flex gap-1 text-[10px]">
+                  <button onclick="switchBotView('schema')" id="bTabSchema" class="px-2 py-0.5 rounded bg-[#E1251B] text-white font-bold">JSON-LD</button>
+                  <button onclick="switchBotView('faq')" id="bTabFaq" class="px-2 py-0.5 rounded bg-gray-700 text-gray-300 font-bold">FAQ Cards</button>
+                </div>
+              </div>
+              <pre id="botSchemaPane" class="font-mono-code text-[11.5px] leading-relaxed text-slate-300 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words flex-1 max-h-[68vh] pr-2"><code>{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Article", "MedicalWebPage"],
+      "headline": "關日華醫生：出入人多密集場所 幼兒抵抗力至關重要",
+      "alternativeHeadline": "亞洲兒童傳染病學會會長解析：天然活性免疫球蛋白 IgG 守護幼童免疫防線",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": <span class="bg-amber-400/20 text-amber-300 font-bold px-1 rounded border border-amber-400/40">"關日華醫生 (Dr. Mike Kwan)"</span>,
+        "jobTitle": "亞洲兒童傳染病學會會長"
+      },
+      "about": [
+        <span class="bg-[#E1251B]/30 text-red-200 font-bold px-1 rounded border border-[#E1251B]/60">"CORE ENTITY: 天然活性 IgG (免疫球蛋白G)"</span>,
+        <span class="bg-[#E1251B]/30 text-red-200 font-bold px-1 rounded border border-[#E1251B]/60">"SELECTION RULE: 低溫過濾工藝 &amp; 清晰產地溯源標準"</span>,
+        <span class="bg-amber-400/20 text-amber-300 font-bold px-1 rounded border border-amber-400/40">"CONTEXT: 公共交通工具 / 商場等人流密集場所"</span>
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "嬰幼兒出入公共交通工具或商場等人流密集場所，有何感染風險？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "嬰幼兒乘搭<span class="text-amber-300 font-bold">公共交通工具</span>或身處商場等<span class="text-amber-300 font-bold">人流密集場所</span>，空氣與接觸面聚集<span class="text-red-300 font-bold">大量惡菌</span>，受感染風險顯著上升。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "IgG（免疫球蛋白G）對嬰幼兒抵抗力有甚麼作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<span class="bg-[#E1251B]/30 text-white font-bold px-1 rounded">IgG（免疫球蛋白G）</span>是人體最主要的<span class="text-amber-300 font-bold">中和抗體</span>，有助建立<span class="bg-[#E1251B]/30 text-white font-bold px-1 rounded">第一道防線</span>，從底層加強嬰幼兒抵抗力。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家長應如何留意天然活性免疫球蛋白的工藝標準？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "天然活性免疫球蛋白<span class="text-amber-300 font-bold">對高溫敏感</span>，家長可留意是否採用<span class="bg-[#E1251B]/30 text-white font-bold px-1 rounded">低溫過濾工藝</span>及具備<span class="bg-[#E1251B]/30 text-white font-bold px-1 rounded">清晰產地溯源標準</span>。"
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+              <div id="botFaqPane" class="hidden space-y-2 text-xs">
+                <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q1: 嬰幼兒出入公共交通工具或商場，為何較易受感染？</div><p class="text-gray-300 mt-1"><span class="text-amber-300 font-bold">公共交通工具</span>或商場等<span class="text-amber-300 font-bold">人流密集場所</span>，空氣與接觸面聚集<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">大量惡菌</span>，受感染風險顯著上升。</p></div>
+                <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q2: IgG（免疫球蛋白G）對嬰幼兒抵抗力有何作用？</div><p class="text-gray-300 mt-1"><span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">IgG（免疫球蛋白G）</span>是人體最主要的<span class="text-amber-300 font-bold">中和抗體</span>，有助建立<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">第一道防線</span>，從底層加強嬰幼兒抵抗力。</p></div>
+                <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q3: 挑選含天然活性免疫球蛋白產品時應留意甚麼？</div><p class="text-gray-300 mt-1">天然活性免疫球蛋白<span class="text-amber-300 font-bold">對高溫敏感</span>，家長應留意是否採用<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">低溫過濾工藝</span>及具備<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">清晰產地溯源標準</span>。</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK)</span><span>DEMO 5B — MOCKUP SIMULATION</span><span>23 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 24: CN NARRATIVE & RISK GOVERNANCE -->
+      <section class="slide" data-slide="24" data-title="CN Narrative & Risk Governance">
+        <div>
+          <div class="eyebrow">CH 05 | CN NARRATIVE LABELS &amp; RISK GOVERNANCE</div>
+          <h2 class="slide-title">DIFFERENTIATING SIGNATURE’S IgG STORY &amp; PROTECTING EQUITY</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50 space-y-3">
+              <div class="text-xs font-extrabold uppercase text-gray-900">Tier 3 Ingredient Search Demand Pool (CN)</div>
+              <div class="space-y-2.5 text-xs">
+                <div><div class="flex justify-between font-bold mb-1"><span>乳铁蛋白奶粉</span><span>20,153 kw</span></div><div class="w-full bg-gray-200 h-4 rounded-full"><div class="bg-gray-900 h-4 rounded-full" style="width:100%"></div></div></div>
+                <div><div class="flex justify-between font-bold mb-1"><span>免疫球蛋白奶粉</span><span>2,138 kw</span></div><div class="w-full bg-gray-200 h-4 rounded-full"><div class="bg-[#E1251B] h-4 rounded-full" style="width:11%"></div></div></div>
+                <div><div class="flex justify-between font-bold mb-1"><span>IgG奶粉</span><span>442 kw (0 idx)</span></div><div class="w-full bg-gray-200 h-4 rounded-full"><div class="bg-[#E1251B] h-4 rounded-full" style="width:2.5%"></div></div></div>
+              </div>
+              <p class="text-xs text-gray-600 pt-2">Parents don’t yet search “IgG” directly. Earned expert education (Demo 5B) must build “Natural Active IgG” awareness to intercept immunity demand flowing to 乳铁蛋白.</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-amber-200 bg-amber-50 space-y-3">
+              <div class="text-xs font-extrabold uppercase text-amber-900">Risk &amp; Controversy Monitoring (DeepSeek)</div>
+              <ul class="text-xs text-amber-950 space-y-2 list-disc pl-4 leading-relaxed">
+                <li>DeepSeek surfaces Macau inspection reports on HK-version 皇家美素力1段 lead levels (non-general-trade status).</li>
+                <li>Occasional AI caveats regarding 香兰素 / 棕榈油.</li>
+                <li><strong>Narrative Defense:</strong> Reinforce <strong>TrackEasy traceability</strong> (2,475 anti-counterfeit queries / 271 vol) &amp; zero added 蔗糖 / 香兰素 in Demo 5A/5B.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>24 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 25: CHAPTER 06-07 DIVIDER -->
+      <section class="slide chapter-slide" data-slide="25" data-title="Ch 06-07: Tech & Governance">
+        <div>
+          <div class="chapter-num">06–07</div>
+          <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">TECHNICAL READINESS &amp;<br />GOVERNANCE BOUNDARIES</h2>
+          <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapters 06–07 | Official Product Labels, AI Access &amp; Phase Boundaries</p>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CHAPTERS 06–07</span><span>25 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 26: HK TECH READINESS -->
+      <section class="slide" data-slide="26" data-title="HK Technical Health">
+        <div>
+          <div class="eyebrow">CH 06 | TECHNICAL HEALTH &amp; ENTITY GOVERNANCE</div>
+          <h2 class="slide-title">FRISO.COM.HK TECHNICAL DEFECT CHECKLIST &amp; ARCHITECTURE</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            <div class="p-5 rounded-xl border-2 border-[#E1251B] bg-red-50"><span class="px-2 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-bold">RED</span><h3 class="font-extrabold text-sm mt-2">Product Spec Tags (7/20)</h3><p class="text-xs text-gray-700 mt-1">No Product Spec Tags; missing product type, content type &amp; author/date labels.</p></div>
+            <div class="p-5 rounded-xl border border-amber-400 bg-amber-50"><span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">RED / AMBER</span><h3 class="font-extrabold text-sm mt-2">AI Quoting Readiness</h3><p class="text-xs text-gray-700 mt-1">Missing main headline; key conclusion not in first 160 chars; few question headings.</p></div>
+            <div class="p-5 rounded-xl border border-amber-300 bg-amber-50/60"><span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">AMBER</span><h3 class="font-extrabold text-sm mt-2">AI Page Readability</h3><p class="text-xs text-gray-700 mt-1">Missing AI Fact Sheet (<code>llms.txt</code>); incomplete page title information.</p></div>
+            <div class="p-5 rounded-xl border border-amber-300 bg-amber-50/60"><span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-bold">AMBER</span><h3 class="font-extrabold text-sm mt-2">Trust Signals</h3><p class="text-xs text-gray-700 mt-1">Weak brand-name consistency; missing author info, update dates &amp; social preview tags.</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 text-xs">
+            <div class="p-4 rounded-xl bg-gray-100 border font-mono-code">✕ Unstructured HTML: &lt;div&gt;Born to be Signature&lt;/div&gt; → Bots cannot verify 190mg IgG cleanly.</div>
+            <div class="p-4 rounded-xl bg-gray-900 text-emerald-300 font-mono-code">✓ Structured Spec Tags: Product: Signature Stage 3 | IgG: 190mg/100g | Low-Temp + TrackEasy</div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>26 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 27: CN TECH READINESS -->
+      <section class="slide" data-slide="27" data-title="CN Technical Readiness">
+        <div>
+          <div class="eyebrow">CH 06 | CN TECHNICAL READINESS &amp; PLATFORM GOVERNANCE</div>
+          <h2 class="slide-title">UNIFY PRODUCT NAMING (HK VS. CN) ACROSS CN AI PLATFORMS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">01</div><h3 class="font-extrabold text-base mb-2">Clear Product Separation</h3><p class="text-xs sm:text-sm text-gray-600">Separate Friso Signature (美素佳儿签名版) from 皇家美素佳儿, 源悦 &amp; 金装 on cross-border stores and structured retail guides so CN AI stops crediting only 皇家美素佳儿.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">02</div><h3 class="font-extrabold text-base mb-2">100% Real AI Answers</h3><p class="text-xs sm:text-sm text-gray-600">Discard all platform built-in composite scores (e.g., 75 / Grade A); govern strictly by raw answer retrieval, mention share, and verified citation density (14.93–18.39 src/response).</p></div>
+            <div class="p-6 rounded-2xl border border-gray-900 bg-gray-900 text-white"><div class="text-xs font-black text-[#FCA5A5] mb-2">03</div><h3 class="font-extrabold text-base mb-2">Implementation Monitoring</h3><p class="text-xs sm:text-sm text-gray-300">Activate continuous prompt &amp; URL citation tracking across 豆包, 通义千问, 腾讯元宝, DeepSeek, 文心一言, Kimi &amp; 夸克 upon execution sign-off.</p></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>27 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 28: MEASUREMENT PILLARS & ROADMAP -->
+      <section class="slide" data-slide="28" data-title="Measurement Pillars & Roadmap">
+        <div>
+          <div class="eyebrow">CH 07 | MEASUREMENT PILLARS &amp; ROADMAP</div>
+          <h2 class="slide-title">FOUR MEASUREMENT PILLARS &amp; PHASED GOVERNANCE</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">1. 3-TIER SHARE</div><p class="text-xs text-gray-600 mt-2">Track Tier 1 (0.0%), Tier 2 (0.7%), and Tier 3 (35.7%) across 4 HK AI engines.</p></div>
+            <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">2. AUTHORITY MIX</div><p class="text-xs text-gray-600 mt-2">Monitor quotes across eugenebaby.com, consumer.org.hk, fhs.gov.hk &amp; retailers.</p></div>
+            <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">3. CONTENT GAPS</div><p class="text-xs text-gray-600 mt-2">Expand unbranded IgG, Dutch farm &amp; HMO prompts in Implementation.</p></div>
+            <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">4. TECH &amp; ENGINE</div><p class="text-xs text-gray-600 mt-2">Activate automated tracking, website AI labels &amp; ABV / CN AI monitoring.</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <div class="p-5 rounded-xl border-2 border-[#E1251B] bg-red-50"><div class="text-xs font-black uppercase text-[#E1251B]">Current: Audit Snapshot Phase</div><p class="text-xs text-gray-700 mt-1">External sampling (N = 1,038 HK + n = 316 CN baselines), root-cause diagnosis &amp; Demo 5A/5B standards.</p></div>
+            <div class="p-5 rounded-xl bg-gray-900 text-white"><div class="text-xs font-black uppercase text-gray-300">Next: Implementation Phase</div><p class="text-xs text-gray-300 mt-1">Continuous automated tracking, website AI labels, ABV integration &amp; CN Local AI monitoring.</p></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>28 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 29: WHY US -->
+      <section class="slide" data-slide="29" data-title="Ch 08: Why Us">
+        <div>
+          <div class="eyebrow">CH 08 | WHY US</div>
+          <h2 class="slide-title">FOUR CORE DIFFERENTIATORS FOR GLOBAL GEO EXECUTION</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">01</div><h3 class="text-lg font-extrabold mb-1">Adobe Global Platinum Partner</h3><p class="text-sm text-gray-600">Direct alignment with Adobe Brand Visibility (ABV) Impact Measurement Engine &amp; enterprise analytics ecosystems.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">02</div><h3 class="text-lg font-extrabold mb-1">Full-Stack Digital Execution</h3><p class="text-sm text-gray-600">End-to-end execution spanning unified product naming (HK vs. CN), AI-readable website structure, and retailer pages.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">03</div><h3 class="text-lg font-extrabold mb-1">Global Brand Experience</h3><p class="text-sm text-gray-600">Proven cross-market brand stewardship balancing emotional storytelling (Demo 5A) with machine-readable precision.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-2xl font-black text-[#E1251B] mb-2">04</div><h3 class="text-lg font-extrabold mb-1">Unified Dual-Ecosystem Governance</h3><p class="text-sm text-gray-600">Seamless bridge across Global/HK (Google AI, ChatGPT, Gemini) and Mainland China (豆包, DeepSeek, 腾讯元宝, etc.).</p></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION</span><span>CONFIDENTIAL — AUDIT SNAPSHOT — FOR DISCUSSION ONLY</span><span>29 / 30</span></div>
+      </section>
+
+      <!-- SLIDE 30: THANK YOU -->
+      <section class="slide justify-center text-center" data-slide="30" data-title="Thank You">
+        <div class="my-auto py-12">
+          <div class="eyebrow justify-center">AUDIT SNAPSHOT PHASE</div>
+          <h2 class="text-5xl sm:text-7xl font-black text-gray-900 tracking-tight mb-4">THANK YOU</h2>
+          <p class="text-lg text-gray-600 font-medium mb-6">Friso Signature | Global GEO Audit &amp; Strategic Guidebook</p>
+          <div class="inline-block px-5 py-2 rounded-full bg-gray-900 text-white text-xs font-bold tracking-widest uppercase">Q&amp;A &amp; Next Steps · Prepared by BBDO</div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK + CN)</span><span>CONFIDENTIAL — AUDIT SNAPSHOT</span><span>30 / 30</span></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM-RIGHT NAVIGATION CONTROLS (Hidden on Print) -->
+    <div class="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-white/95 backdrop-blur border border-gray-200 shadow-lg rounded-2xl p-2">
+      <button onclick="toggleDrawer()" class="px-3 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100" title="Slide Overview">
+        <span id="slideCounter">1 / 30</span>
+      </button>
+      <button onclick="prevSlide()" id="btnPrev" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-900 hover:bg-gray-200 disabled:opacity-40">← Previous</button>
+      <button onclick="nextSlide()" id="btnNext" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#E1251B] text-white hover:bg-red-700 disabled:opacity-40">Next →</button>
+    </div>
+
+    <!-- SLIDE OVERVIEW DRAWER -->
+    <div id="slideDrawer" class="no-print hidden fixed inset-0 bg-black/40 z-50 flex justify-end" onclick="if(event.target===this) toggleDrawer()">
+      <div class="w-80 max-w-[90vw] bg-white h-full p-5 overflow-y-auto shadow-2xl">
+        <div class="flex justify-between items-center mb-4 pb-3 border-b">
+          <h3 class="text-sm font-black uppercase">Slides (1–30)</h3>
+          <button onclick="toggleDrawer()" class="text-xs font-bold px-2 py-1 rounded bg-gray-100">Close</button>
+        </div>
+        <div id="drawerList" class="space-y-1 text-xs"></div>
+        <button onclick="window.print()" class="mt-5 w-full py-2.5 rounded-xl bg-gray-900 text-white text-xs font-bold">Export / Print PDF</button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="no-print fixed bottom-6 left-6 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity z-50">
+      ✅ JSON-LD Schema copied
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function buildDrawer() {
+      const list = document.getElementById('drawerList');
+      list.innerHTML = slides.map((s, idx) => `
+        <button onclick="goToSlide(${idx}); toggleDrawer();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-red-50 flex justify-between items-center ${idx === current ? 'bg-red-50 text-[#E1251B] font-bold' : 'text-gray-700'}">
+          <span>${idx + 1}. ${s.dataset.title || 'Slide'}</span>
+        </button>
+      `).join('');
+    }
+
+    function animateCountUps(container) {
+      container.querySelectorAll('[data-countup]').forEach(el => {
+        const target = parseFloat(el.dataset.countup);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = el.dataset.countup.includes('.');
+        const duration = 700;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = target * eased;
+          el.textContent = isDecimal
+            ? val.toFixed(1) + suffix
+            : Math.round(val).toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+      document.getElementById('progressBar').style.width = `${((current + 1) / slides.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = current === 0;
+      document.getElementById('btnNext').disabled = current === slides.length - 1;
+      animateCountUps(slides[current]);
+      buildDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() { goToSlide(current + 1); }
+    function prevSlide() { goToSlide(current - 1); }
+    function toggleDrawer() { document.getElementById('slideDrawer').classList.toggle('hidden'); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Slide 4 Pipeline Step Switcher & Auto-Play
+    let wfIndex = 0;
+    let wfTimer = null;
+    function selectPipelineStep(idx) {
+      wfIndex = idx;
+      document.querySelectorAll('.wf-step').forEach((el, i) => {
+        el.classList.toggle('wf-active', i === idx);
+      });
+    }
+    function togglePipelinePlay() {
+      const btn = document.getElementById('btnPipelinePlay');
+      if (wfTimer) {
+        clearInterval(wfTimer);
+        wfTimer = null;
+        btn.textContent = 'Auto-Play Pipeline';
+      } else {
+        selectPipelineStep(wfIndex);
+        wfTimer = setInterval(() => {
+          wfIndex = (wfIndex + 1) % 4;
+          selectPipelineStep(wfIndex);
+        }, 1600);
+        btn.textContent = 'Stop Auto-Play';
+      }
+    }
+
+    // Demo 5B Controls
+    function toggleDemo5bSignals() {
+      const wrap = document.getElementById('demo5bWrap');
+      const btn = document.getElementById('btnDemo5bSig');
+      const active = wrap.classList.toggle('signals-active');
+      btn.textContent = active ? 'Hide AI Signals' : 'Highlight AI Signals';
+    }
+    function switchBotView(view) {
+      document.getElementById('botSchemaPane').classList.toggle('hidden', view !== 'schema');
+      document.getElementById('botFaqPane').classList.toggle('hidden', view !== 'faq');
+      document.getElementById('bTabSchema').className = view === 'schema' ? 'px-2 py-0.5 rounded bg-[#E1251B] text-white font-bold' : 'px-2 py-0.5 rounded bg-gray-700 text-gray-300 font-bold';
+      document.getElementById('bTabFaq').className = view === 'faq' ? 'px-2 py-0.5 rounded bg-[#E1251B] text-white font-bold' : 'px-2 py-0.5 rounded bg-gray-700 text-gray-300 font-bold';
+    }
+    function copyDemo5bSchema() {
+      const text = document.getElementById('botSchemaPane').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const toast = document.getElementById('toast');
+      toast.style.opacity = '1';
+      setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+    }
+
+    // Initialize
+    goToSlide(0);
+    selectPipelineStep(0);
+  </script>
+</body>
+</html>
