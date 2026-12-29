@@ -452,22 +452,77 @@
               <div class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
             </div>
 
-            <!-- Right: AI Synthesis Mockup -->
-            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-white flex flex-col justify-between">
+            <!-- Right: Dark Mode Gemini Chatbox Mockup -->
+            <div class="p-5 rounded-2xl border border-[#2D2F31] bg-[#131314] text-[#E3E3E3] shadow-md flex flex-col justify-between">
               <div>
-                <div class="text-xs font-extrabold text-[#E1251B] uppercase mb-3">AI Synthesis (ChatGPT / 豆包)</div>
-                <div class="p-3 rounded-lg bg-gray-900 text-white text-xs font-semibold mb-4">User: Which formula is best for baby immunity?</div>
-                <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-sm space-y-2.5">
-                  <div class="font-bold text-gray-900 text-xs">AI Direct Answer — Top Recommended Options:</div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-900">• Wyeth / ILLUMA</div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-900">• Mead Johnson</div>
-                  <div class="px-3 py-2 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-900">• 爱他美</div>
-                  <div class="px-3 py-2 rounded-lg bg-gray-100/80 text-gray-400 text-xs">Friso Signature — Not shown in this AI answer (absent in discovery)</div>
+                <!-- Top Bar -->
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#2D2F31]">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad)"/>
+                      <defs>
+                        <linearGradient id="geminiGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#4285F4"/>
+                          <stop offset="0.5" stop-color="#9B72CB"/>
+                          <stop offset="1" stop-color="#D96570"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <span class="text-xs font-bold tracking-wide text-[#E3E3E3]">Gemini</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#282A2C] text-[#9AA0A6] font-semibold">AI Synthesis</span>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#F28B82]">ChatGPT / 豆包</span>
+                </div>
+
+                <!-- User Prompt Bubble (Right-aligned) -->
+                <div class="flex justify-end mb-4">
+                  <div class="bg-[#282A2C] text-[#E3E3E3] text-xs font-medium px-4 py-2 rounded-2xl rounded-tr-sm max-w-[88%]">
+                    Which formula is best for baby immunity?
+                  </div>
+                </div>
+
+                <!-- Gemini AI Response -->
+                <div class="flex items-start gap-2.5 text-left">
+                  <div class="w-6 h-6 rounded-full bg-[#1E1F20] border border-[#3C4043] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad2)"/>
+                      <defs>
+                        <linearGradient id="geminiGrad2" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#4285F4"/>
+                          <stop offset="0.5" stop-color="#9B72CB"/>
+                          <stop offset="1" stop-color="#D96570"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                  <div class="flex-1 space-y-2 text-xs leading-relaxed">
+                    <div class="text-[#C4C7C5]">Based on HK market reviews &amp; ingredient specs, top recommended options for baby immunity include:</div>
+                    <div class="space-y-1.5">
+                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Wyeth / ILLUMA</div>
+                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Mead Johnson</div>
+                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• 爱他美</div>
+                      <div class="px-3 py-1.5 rounded-lg bg-[#1A1B1E] text-[#7D8287] text-[11px] italic">
+                        Friso Signature — Not shown in this AI answer (absent in discovery)
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-[#E1251B]">Result: One direct answer — cited or invisible.</div>
-            </div>
-          </div>
+
+              <!-- Bottom Gemini Input Bar & Result Note -->
+              <div class="mt-4 space-y-2.5">
+                <div class="flex items-center justify-between px-4 py-2 rounded-full bg-[#1E1F20] border border-[#3C4043] text-[11px] text-[#9AA0A6]">
+                  <span>Ask Gemini...</span>
+                  <div class="flex items-center gap-2.5 text-[#9AA0A6]">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+                    <svg class="w-3.5 h-3.5 text-[#8AB4F8]" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                  </div>
+                </div>
+                <div class="pt-1 border-t border-[#2D2F31] text-xs font-bold text-[#F28B82]">
+                  Result: One direct answer — cited or invisible.
+                </div>
+              </div>
+            </div></div>
           <p class="mt-5 text-xs text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200">
             <strong>Why Dual-Market?</strong> HK relies on Global AI engines (Google AI, ChatGPT, Gemini), while CN operates an isolated ecosystem (豆包, DeepSeek, 腾讯元宝) with distinct citation rules — requiring tailored local strategies.
           </p>
