@@ -159,6 +159,17 @@
       opacity: 1 !important;
     }
 
+    /* Bar Chart Grow-from-Zero Animation */
+    .bar-anim-w {
+      transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bar-anim-h {
+      transition: height 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media print {
+      .bar-anim-w, .bar-anim-h { transition: none !important; }
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: landscape; margin: 10mm; }
@@ -1249,6 +1260,40 @@
       });
     }
 
+    function animateBars(container) {
+      // Horizontal bars (Slides 12 & 24)
+      const hBars = container.querySelectorAll('.h-full[style*="width"], .h-4[style*="width"]');
+      hBars.forEach(el => {
+        if (!el.dataset.targetWidth) {
+          el.dataset.targetWidth = el.style.width;
+          el.classList.add('bar-anim-w');
+        }
+        el.style.width = '0%';
+      });
+      // Vertical column bars (Slide 14)
+      const vBars = container.querySelectorAll('.rounded-t-md[style*="height"]');
+      vBars.forEach(el => {
+        if (!el.dataset.targetHeight) {
+          el.dataset.targetHeight = el.style.height;
+          el.classList.add('bar-anim-h');
+        }
+        el.style.height = '0%';
+      });
+      // Trigger animation on next frames
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          hBars.forEach((el, i) => {
+            el.style.transitionDelay = `${i * 45}ms`;
+            el.style.width = el.dataset.targetWidth;
+          });
+          vBars.forEach((el, i) => {
+            el.style.transitionDelay = `${i * 70}ms`;
+            el.style.height = el.dataset.targetHeight;
+          });
+        });
+      });
+    }
+
     function goToSlide(index) {
       if (index < 0 || index >= slides.length) return;
       slides[current].classList.remove('active');
@@ -1259,6 +1304,7 @@
       document.getElementById('btnPrev').disabled = current === 0;
       document.getElementById('btnNext').disabled = current === slides.length - 1;
       animateCountUps(slides[current]);
+      animateBars(slides[current]);
       buildDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
