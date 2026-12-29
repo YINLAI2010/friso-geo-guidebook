@@ -1229,53 +1229,78 @@
       <!-- SLIDE 22: DEMO 5A -->
       <section class="slide" data-slide="25" data-title="Demo 5A: Owned Media">
         <div>
-          <div class="eyebrow">CH 05 | DEMO 5A: OWNED MEDIA (FRISO.COM.HK/FRISO-SIGNATURE)</div>
+          <div class="eyebrow">CH 05 | DEMO 5A: BRAND STORYTELLING VS. MACHINE-READABLE SCHEMA</div>
           <h2 class="slide-title">KEEP THE BRAND STORY, ADD A MACHINE-READABLE JSON-LD LAYER</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4 items-stretch">
-            <!-- Left: Before - Current Live Page -->
-            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-black uppercase tracking-wider mb-3">BEFORE · CURRENT BRAND STORYTELLING</span>
-                <div class="p-4 rounded-xl bg-white border border-gray-200 space-y-2.5 text-xs">
-                  <div>
-                    <div class="text-[10px] font-bold text-gray-400 uppercase">Live Page Excerpts (friso.com.hk/friso-signature)</div>
-                    <div class="font-extrabold text-gray-900 text-sm mt-0.5">你知道寶寶會面臨「抗體脆弱期」嗎？</div>
-                    <div class="font-bold text-[#E1251B] text-xs mt-0.5">天生突破注定出眾 - Born to be Signature</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 items-stretch">
+            <!-- Left Column: BEFORE - CURRENT BRAND STORYTELLING (HUMAN-ONLY) -->
+            <div class="flex flex-col gap-2 h-full">
+              <div class="text-[10.5px] font-black uppercase tracking-wider text-gray-500">BEFORE - CURRENT BRAND STORYTELLING (HUMAN-ONLY)</div>
+              <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-sm flex flex-col flex-1 h-full">
+                <!-- Browser Top Bar -->
+                <div class="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                  <span class="ml-2 px-3 py-0.5 rounded-full bg-white border border-gray-200 text-[10px] text-gray-600 font-medium">friso.com.hk/friso-signature</span>
+                </div>
+                <!-- Inner Hero Canvas -->
+                <div class="relative flex-1 min-h-[340px] bg-cover bg-center" style="background-image: url('./assets/friso-signature-hero.jpg');">
+                  <div class="absolute inset-0 bg-black/15"></div>
+                  <!-- Top-right callout -->
+                  <div class="absolute top-3 right-3 bg-[#2b1a14]/90 text-white border border-amber-500/40 rounded-lg p-2.5 text-[10px] leading-snug shadow-md backdrop-blur-sm max-w-[200px]">
+                    <strong class="text-amber-300">CRITICAL AI FRICTION:</strong> Key proof points (~190mg active IgG/100g in Stage 3) are buried in tiny footnotes, invisible to LLM crawler passes.
                   </div>
-                  <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-700">
-                    <div class="p-2 rounded bg-gray-50"><strong>Dutch Own Farms:</strong> 150 yrs heritage</div>
-                    <div class="p-2 rounded bg-gray-50"><strong>Freshness:</strong> 2-hour direct milk delivery</div>
-                    <div class="p-2 rounded bg-gray-50"><strong>Formula:</strong> SMART IMMU™ (IgG + Lactoferrin + HMO/GOS)</div>
-                    <div class="p-2 rounded bg-gray-50"><strong>Trust &amp; Voice:</strong> TrackEasy + celebrity endorsement</div>
+                  <!-- Bottom-left callout -->
+                  <div class="absolute bottom-3 left-3 bg-[#2b1a14]/90 text-white border border-amber-500/40 rounded-lg p-2.5 text-[10px] leading-snug shadow-md backdrop-blur-sm max-w-[200px]">
+                    <strong class="text-amber-300">UNSTRUCTURED ASSETS:</strong> Celebrity endorsement and visual narrative carry brand emotion but zero verifiable structured entity facts for AI engines.
+                  </div>
+                  <!-- Bottom-right callout -->
+                  <div class="absolute bottom-3 right-3 bg-[#2b1a14]/90 text-white border border-amber-500/40 rounded-lg p-2.5 text-[10px] leading-snug shadow-md backdrop-blur-sm max-w-[200px]">
+                    <strong class="text-amber-300">ENTITY AMBIGUITY:</strong> No clear schema linking FRISO® SIGNATURE™ to 美素佳儿签名版, leading AI to default to legacy Friso lines.
                   </div>
                 </div>
               </div>
-              <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-gray-800 leading-relaxed">
-                <strong class="text-amber-900">AI Friction:</strong> Key proof (e.g., ~190mg active IgG / 100g in Stage 3) is buried in fine-print footnotes; storytelling blocks mix brand mood with specs.
-              </div>
             </div>
 
-            <!-- Right: After - Machine-Readable JSON-LD Demo -->
-            <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-white flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-2.5 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-black uppercase tracking-wider mb-3">AFTER · KEEP STORY + ADD JSON-LD LAYER</span>
-                <pre class="p-4 rounded-xl bg-gray-900 text-gray-100 text-[10.5px] leading-relaxed font-mono-code overflow-x-auto"><code>&lt;script type="application/ld+json"&gt;
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "FRISO® SIGNATURE™ 3號 (1–3歲)",
-  "brand": { "@type": "Brand", "name": "FRISO® / 荷蘭美素佳兒®" },
-  "additionalProperty": [
-    { "@type": "PropertyValue", "name": "Active Natural IgG", "value": "~190mg / 100g" },
-    { "@type": "PropertyValue", "name": "Origin", "value": "Dutch own farms, 2-hour direct" },
-    { "@type": "PropertyValue", "name": "Free From", "value": "Sucrose &amp; Vanilla Flavour" },
-    { "@type": "PropertyValue", "name": "Traceability", "value": "TrackEasy" }
-  ]
-}
-&lt;/script&gt;</code></pre>
+            <!-- Right Column: AFTER - KEEP STORY + ADD MACHINE-READABLE JSON-LD LAYER -->
+            <div class="flex flex-col gap-3 h-full">
+              <div class="text-[10.5px] font-black uppercase tracking-wider text-[#E1251B]">AFTER - KEEP STORY + ADD MACHINE-READABLE JSON-LD LAYER</div>
+              <!-- Top Badge Bar -->
+              <div class="bg-white border border-gray-200 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-extrabold text-gray-900">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>HUMAN STORYTELLING REMAINS 100% UNTOUCHED</span>
               </div>
-              <div class="mt-3 p-3 rounded-xl bg-red-50 border border-red-200 text-[11px] text-gray-900 font-semibold leading-relaxed">
-                Same brand voice for parents - zero-ambiguity structured facts for AI engines.
+              <!-- Middle Dark Code Window -->
+              <div class="flex-1 rounded-xl bg-[#182230] text-gray-100 overflow-hidden shadow-sm flex flex-col">
+                <div class="bg-[#222f42] px-3 py-2 flex items-center justify-between text-[10px] text-gray-300">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                  </div>
+                  <span class="font-semibold">Structured Data (JSON-LD Product Schema)</span>
+                </div>
+                <pre class="p-3.5 text-[10.5px] leading-relaxed font-mono overflow-auto"><code>{
+  <span class="text-sky-300">"@context"</span>: <span class="text-emerald-300">"https://schema.org"</span>,
+  <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"Product"</span>,
+  <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"FRISO® SIGNATURE™ Stage 3"</span>,
+  <span class="text-sky-300">"alternateName"</span>: <span class="text-emerald-300">"荷蘭美素佳兒® 皇家美素佳儿签名版 3號"</span>,
+  <span class="text-sky-300">"brand"</span>: {
+    <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"Brand"</span>,
+    <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"FRISO® / 荷蘭美素佳兒®"</span>
+  },
+  <span class="text-sky-300">"description"</span>: <span class="text-emerald-300">"Premium infant formula with natural active IgG for immune protection"</span>,
+  <span class="text-sky-300">"additionalProperty"</span>: [
+    { <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"PropertyValue"</span>, <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"Natural Active IgG"</span>, <span class="text-sky-300">"value"</span>: <span class="text-emerald-300">"~190mg per 100g"</span> },
+    { <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"PropertyValue"</span>, <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"Milk Source"</span>, <span class="text-sky-300">"value"</span>: <span class="text-emerald-300">"100% Dutch Own Farms, 2-hour direct delivery"</span> },
+    { <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"PropertyValue"</span>, <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"Free From"</span>, <span class="text-sky-300">"value"</span>: <span class="text-emerald-300">"No Added Sucrose, No Vanilla Flavour"</span> },
+    { <span class="text-sky-300">"@type"</span>: <span class="text-emerald-300">"PropertyValue"</span>, <span class="text-sky-300">"name"</span>: <span class="text-emerald-300">"Traceability"</span>, <span class="text-sky-300">"value"</span>: <span class="text-emerald-300">"TrackEasy Farm-to-Can System"</span> }
+  ]
+}</code></pre>
+              </div>
+              <!-- Bottom Result Card -->
+              <div class="rounded-xl border border-emerald-200 border-l-4 border-l-emerald-500 bg-emerald-50 px-4 py-2.5 text-[11px] text-gray-800">
+                <strong>RESULT:</strong> AI engines directly parse, verify, and cite exact product attributes, moving Friso Signature onto competitive shortlist answers without altering brand voice.
               </div>
             </div>
           </div>
