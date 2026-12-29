@@ -170,6 +170,23 @@
       .bar-anim-w, .bar-anim-h { transition: none !important; }
     }
 
+    /* Slide 6 Gemini Chatbox Looping Animation */
+    @keyframes geminiCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes geminiDot { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+    @keyframes frisoBlink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+    .gem-cursor { display: inline-block; width: 1.5px; height: 12px; background: #8AB4F8; vertical-align: middle; margin-left: 2px; animation: geminiCursor 0.8s infinite; }
+    .gem-dot { width: 5px; height: 5px; border-radius: 99px; background: #9AA0A6; display: inline-block; animation: geminiDot 1.2s infinite ease-in-out; }
+    .gem-dot:nth-child(2) { animation-delay: 0.2s; }
+    .gem-dot:nth-child(3) { animation-delay: 0.4s; }
+    .gem-step { opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease; }
+    .gem-step.show { opacity: 1; transform: translateY(0); }
+    .friso-blink-active { opacity: 1 !important; transform: translateY(0) !important; animation: frisoBlink 0.7s ease-in-out infinite; }
+    @media print {
+      .gem-step { opacity: 1 !important; transform: none !important; }
+      .friso-blink-active { animation: none !important; opacity: 0.75 !important; }
+      #gemTypingWrap, #gemCursor { display: none !important; }
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: landscape; margin: 10mm; }
@@ -463,8 +480,8 @@
               <div class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
             </div>
 
-            <!-- Right: Dark Mode Gemini Chatbox Mockup -->
-            <div class="p-5 rounded-2xl border border-[#2D2F31] bg-[#131314] text-[#E3E3E3] shadow-md flex flex-col justify-between">
+            <!-- Right: Dark Mode Gemini Chatbox Mockup (Animated Loop) -->
+            <div id="gemSimBox" class="p-5 rounded-2xl border border-[#2D2F31] bg-[#131314] text-[#E3E3E3] shadow-md flex flex-col justify-between min-h-[360px]">
               <div>
                 <!-- Top Bar -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#2D2F31]">
@@ -486,14 +503,14 @@
                 </div>
 
                 <!-- User Prompt Bubble (Right-aligned) -->
-                <div class="flex justify-end mb-4">
+                <div id="gemUserMsg" class="gem-step flex justify-end mb-4">
                   <div class="bg-[#282A2C] text-[#E3E3E3] text-xs font-medium px-4 py-2 rounded-2xl rounded-tr-sm max-w-[88%]">
                     Which formula is best for baby immunity?
                   </div>
                 </div>
 
-                <!-- Gemini AI Response -->
-                <div class="flex items-start gap-2.5 text-left">
+                <!-- Gemini AI Response Area -->
+                <div id="gemBotRow" class="gem-step flex items-start gap-2.5 text-left">
                   <div class="w-6 h-6 rounded-full bg-[#1E1F20] border border-[#3C4043] flex items-center justify-center shrink-0 mt-0.5">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
                       <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#geminiGrad2)"/>
@@ -507,12 +524,17 @@
                     </svg>
                   </div>
                   <div class="flex-1 space-y-2 text-xs leading-relaxed">
-                    <div class="text-[#C4C7C5]">Based on HK market reviews &amp; ingredient specs, top recommended options for baby immunity include:</div>
+                    <!-- Thinking Dots -->
+                    <div id="gemThinking" class="flex items-center gap-1 py-1.5">
+                      <span class="gem-dot"></span><span class="gem-dot"></span><span class="gem-dot"></span>
+                    </div>
+                    <!-- Answer Content -->
+                    <div id="gemAnswerIntro" class="gem-step hidden text-[#C4C7C5]">Based on HK market reviews &amp; ingredient specs, top recommended options for baby immunity include:</div>
                     <div class="space-y-1.5">
-                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Wyeth / ILLUMA</div>
-                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Mead Johnson</div>
-                      <div class="px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• 爱他美</div>
-                      <div class="px-3 py-1.5 rounded-lg bg-[#1A1B1E] text-[#7D8287] text-[11px] italic">
+                      <div id="gemOpt1" class="gem-step px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Wyeth / ILLUMA</div>
+                      <div id="gemOpt2" class="gem-step px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• Mead Johnson</div>
+                      <div id="gemOpt3" class="gem-step px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#3C4043] text-[#E3E3E3] font-semibold">• 爱他美</div>
+                      <div id="gemOptFriso" class="gem-step px-3 py-1.5 rounded-lg bg-[#1A1B1E] text-[#7D8287] text-[11px] italic">
                         Friso Signature — Not shown in this AI answer (absent in discovery)
                       </div>
                     </div>
@@ -522,9 +544,12 @@
 
               <!-- Bottom Gemini Input Bar & Result Note -->
               <div class="mt-4 space-y-2.5">
-                <div class="flex items-center justify-between px-4 py-2 rounded-full bg-[#1E1F20] border border-[#3C4043] text-[11px] text-[#9AA0A6]">
-                  <span>Ask Gemini...</span>
-                  <div class="flex items-center gap-2.5 text-[#9AA0A6]">
+                <div class="flex items-center justify-between px-4 py-2 rounded-full bg-[#1E1F20] border border-[#3C4043] text-[11px] text-[#9AA0A6] min-h-[34px]">
+                  <div class="truncate pr-2">
+                    <span id="gemPlaceholder">Ask Gemini...</span>
+                    <span id="gemTypingWrap" class="text-[#E3E3E3] font-medium"></span><span id="gemCursor" class="gem-cursor hidden"></span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-[#9AA0A6] shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
                     <svg class="w-3.5 h-3.5 text-[#8AB4F8]" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
                   </div>
@@ -1305,6 +1330,7 @@
       document.getElementById('btnNext').disabled = current === slides.length - 1;
       animateCountUps(slides[current]);
       animateBars(slides[current]);
+      if (slides[current].dataset.slide === '6') { runGeminiLoop(); } else { clearGemTimers(); }
       buildDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1369,6 +1395,83 @@
       const toast = document.getElementById('toast');
       toast.style.opacity = '1';
       setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+    }
+
+    // Slide 6 Gemini Chatbox Loop Simulation
+    let gemTimers = [];
+    let gemTypingInterval = null;
+    function clearGemTimers() {
+      gemTimers.forEach(t => clearTimeout(t));
+      gemTimers = [];
+      if (gemTypingInterval) { clearInterval(gemTypingInterval); gemTypingInterval = null; }
+    }
+    function runGeminiLoop() {
+      clearGemTimers();
+      const promptText = 'Which formula is best for baby immunity?';
+      const placeholder = document.getElementById('gemPlaceholder');
+      const typingWrap = document.getElementById('gemTypingWrap');
+      const cursor = document.getElementById('gemCursor');
+      const userMsg = document.getElementById('gemUserMsg');
+      const botRow = document.getElementById('gemBotRow');
+      const thinking = document.getElementById('gemThinking');
+      const intro = document.getElementById('gemAnswerIntro');
+      const opt1 = document.getElementById('gemOpt1');
+      const opt2 = document.getElementById('gemOpt2');
+      const opt3 = document.getElementById('gemOpt3');
+      const optFriso = document.getElementById('gemOptFriso');
+      if (!typingWrap) return;
+
+      // Reset state
+      placeholder.classList.remove('hidden');
+      typingWrap.textContent = '';
+      cursor.classList.add('hidden');
+      [userMsg, botRow, intro, opt1, opt2, opt3, optFriso].forEach(el => el.classList.remove('show', 'friso-blink-active'));
+      intro.classList.add('hidden');
+      thinking.classList.remove('hidden');
+
+      // Phase 1: Type prompt into input bar
+      let i = 0;
+      gemTimers.push(setTimeout(() => {
+        placeholder.classList.add('hidden');
+        cursor.classList.remove('hidden');
+        gemTypingInterval = setInterval(() => {
+          typingWrap.textContent = promptText.slice(0, ++i);
+          if (i >= promptText.length) {
+            clearInterval(gemTypingInterval);
+            gemTypingInterval = null;
+          }
+        }, 38);
+      }, 300));
+
+      // Phase 2: Send prompt -> show user bubble & thinking dots
+      gemTimers.push(setTimeout(() => {
+        typingWrap.textContent = '';
+        cursor.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        userMsg.classList.add('show');
+      }, 2050));
+
+      gemTimers.push(setTimeout(() => {
+        botRow.classList.add('show');
+      }, 2350));
+
+      // Phase 3: Replace thinking dots with answer & options
+      gemTimers.push(setTimeout(() => {
+        thinking.classList.add('hidden');
+        intro.classList.remove('hidden');
+        intro.classList.add('show');
+      }, 3200));
+      gemTimers.push(setTimeout(() => opt1.classList.add('show'), 3650));
+      gemTimers.push(setTimeout(() => opt2.classList.add('show'), 4100));
+      gemTimers.push(setTimeout(() => opt3.classList.add('show'), 4550));
+
+      // Phase 4: Blink gray Friso Signature line in the final second(s)
+      gemTimers.push(setTimeout(() => {
+        optFriso.classList.add('show', 'friso-blink-active');
+      }, 5100));
+
+      // Phase 5: Restart loop
+      gemTimers.push(setTimeout(runGeminiLoop, 7300));
     }
 
     // Initialize
