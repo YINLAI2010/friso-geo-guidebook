@@ -197,13 +197,6 @@
       opacity: 1;
       transform: scale(1);
     }
-    @media print {
-      .bubble-item {
-        opacity: 1 !important;
-        transform: scale(1) !important;
-        transition: none !important;
-      }
-    }
 
     /* Print CSS for clean PDF export */
     @media print {
@@ -238,6 +231,7 @@
         break-after: auto !important;
       }
       .bar-anim-w, .bar-anim-h { transition: none !important; }
+      .bubble-item { opacity: 1 !important; transform: scale(1) !important; transition: none !important; }
       .gem-step { opacity: 1 !important; transform: none !important; }
       .friso-blink-active { animation: none !important; opacity: 0.75 !important; }
       #gemTypingWrap, #gemCursor { display: none !important; }
@@ -1182,7 +1176,7 @@
       <!-- SLIDE 25: CHAPTER 06-07 DIVIDER -->
       <section class="slide chapter-slide" data-slide="25" data-title="Ch 06-07: Tech & Governance">
         <div>
-          <div class="chapter-num flex items-center gap-3"><span>06</span><span class="tracking-normal font-bold" style="letter-spacing:0;">–</span><span>07</span></div>
+          <div class="chapter-num flex items-center gap-3"><span>06</span><span class="font-bold" style="letter-spacing:0;">–</span><span>07</span></div>
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">TECHNICAL READINESS &amp;<br />GOVERNANCE BOUNDARIES</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapters 06–07 | Official Product Labels, AI Access &amp; Phase Boundaries</p>
         </div>
