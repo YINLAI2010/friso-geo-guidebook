@@ -273,6 +273,24 @@
       animation: fadeUpIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Slide 7 Interactive Human vs Edge vs AI Architecture */
+    @keyframes edgeDashMove {
+      to { stroke-dashoffset: -16; }
+    }
+    .edge-dash {
+      stroke-dasharray: 5 3;
+      animation: edgeDashMove 1.1s linear infinite;
+    }
+    .s7-arch-col, .s7-arch-conn {
+      transition: opacity 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .s7-arch-dim { opacity: 0.35; }
+    .s7-arch-focus {
+      opacity: 1;
+      border-color: #dc2626 !important;
+      box-shadow: 0 12px 26px -6px rgba(220, 38, 38, 0.18) !important;
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
@@ -311,6 +329,8 @@
       .s2-step, .s7-row { opacity: 1 !important; transform: none !important; transition: none !important; }
       .s3-anim-header, .s3-anim-card { opacity: 1 !important; transform: none !important; animation: none !important; }
       .ch-typing { border-right: none !important; padding-right: 0 !important; animation: none !important; }
+      .s7-arch-col, .s7-arch-conn { opacity: 1 !important; box-shadow: none !important; }
+      .edge-dash { animation: none !important; }
       .chapter-slide .chapter-num, .chapter-slide h2 { opacity: 1 !important; transform: none !important; animation: none !important; }
       #s2ProgressLine { width: 100% !important; transition: none !important; }
       .gem-step { opacity: 1 !important; transform: none !important; }
@@ -358,7 +378,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2209 · a92c279</span><span>1 / 44</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2212 · 067127e</span><span>1 / 44</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -711,56 +731,108 @@
       <!-- SLIDE 7 (NEW): CH 01 HUMAN VS AI BOT RETRIEVAL -->
       <section class="slide" data-slide="7" data-title="Ch 01: Human vs. AI Bot Retrieval">
         <div>
-          <div class="eyebrow">CH 01 | HOW AI READS YOUR SITE</div>
-          <h2 class="slide-title">HUMAN EXPERIENCE VS. AI BOT RETRIEVAL</h2>
-          <div class="mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch;">
-            <!-- Left Card -->
-            <div class="p-5 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#dc2626] shadow-sm flex flex-col justify-between text-xs">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
+            <div>
+              <div class="eyebrow">CH 01 | HOW AI READS YOUR SITE</div>
+              <h2 class="slide-title mb-0">HUMAN EXPERIENCE VS. AI BOT RETRIEVAL</h2>
+            </div>
+            <!-- Compact Pill-Toggle Control Bar -->
+            <div class="no-print inline-flex items-center p-1 rounded-full bg-gray-100 border border-gray-200 text-[11px] font-bold">
+              <button type="button" id="s7BtnOverview" onclick="setS7ArchMode('overview')" class="px-3 py-1 rounded-full bg-[#0f172a] text-white transition">Overview</button>
+              <button type="button" id="s7BtnHuman" onclick="setS7ArchMode('human')" class="px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 transition">Human Path</button>
+              <button type="button" id="s7BtnAi" onclick="setS7ArchMode('ai')" class="px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 transition">AI Bot Path</button>
+            </div>
+          </div>
+
+          <!-- Unified 3-Column Visual Flow -->
+          <div class="mt-3" style="display: grid; grid-template-columns: 1fr 220px 1fr; gap: 20px; align-items: center;">
+            <!-- Left: 01 | THE HUMAN VIEW (Visual UI) -->
+            <div id="s7HumanCard" class="s7-arch-col p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between text-xs">
               <div>
-                <div class="text-[11px] font-black uppercase tracking-wider text-[#dc2626] mb-3">WHAT HUMANS SEE vs. WHAT AI BOTS PARSE</div>
-                <div class="space-y-3">
-                  <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="font-extrabold text-[#0f172a] mb-1">Human View</div>
-                    <p class="text-gray-600 leading-relaxed">Visual UI, experiential, emotional, interactive, localized imagery.</p>
+                <div class="text-[10.5px] font-black uppercase tracking-wider text-[#0f172a] mb-2.5">01 | THE HUMAN VIEW (Visual UI)</div>
+                <!-- Mini Browser Window Mockup -->
+                <div class="rounded-xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+                  <div class="bg-slate-100 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-red-400 inline-block"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                    </div>
+                    <span class="text-[9.5px] text-slate-500 font-medium">friso.com.hk</span>
                   </div>
-                  <div class="p-3.5 rounded-xl bg-[#0f172a] text-white border border-slate-800">
-                    <div class="font-extrabold text-red-300 mb-1">AI Bot View</div>
-                    <p class="text-slate-200 leading-relaxed">Data-driven, structured JSON-LD, clean HTML, explicit entity tags (available regionally / store info).</p>
+                  <div class="p-3.5 bg-gradient-to-br from-[#3b2116] via-[#5c3322] to-[#1e110b] text-white space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[9px] font-bold">Localized Imagery</span>
+                      <span class="text-[9px] text-amber-100/80">Hero Banner</span>
+                    </div>
+                    <div class="text-sm font-black leading-snug">Born to be Signature</div>
+                    <div class="text-[10.5px] text-amber-100/90">Emotional storytelling &amp; brand heritage</div>
+                    <div class="pt-1">
+                      <span class="inline-block px-3 py-1 rounded-full bg-[#dc2626] text-white text-[10px] font-extrabold">Explore Range →</span>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-700 leading-snug">
-                <strong class="text-[#0f172a]">Key Takeaway:</strong> Humans experience visual UI and emotion; AI bots require structured JSON-LD, clean HTML, and explicit local entity tags.
+              <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
+                Experiential · Emotional · Interactive · Localized UI
               </div>
             </div>
 
-            <!-- Right Card -->
-            <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 border-t-4 border-t-[#0f172a] shadow-sm flex flex-col justify-between text-xs">
-              <div>
-                <div class="text-[11px] font-black uppercase tracking-wider text-[#0f172a] mb-4">CDN / EDGE DISTRIBUTION HUB FOR AI</div>
-                <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 my-4">
-                  <div class="p-3 rounded-xl bg-white border border-gray-200 text-center shadow-sm">
-                    <div class="text-[10px] font-black uppercase text-gray-400 mb-1">01</div>
-                    <div class="font-extrabold text-[#0f172a]">The Human View</div>
-                    <div class="text-[10.5px] text-gray-500 mt-0.5">(Visual UI)</div>
-                  </div>
-                  <div class="font-black text-[#dc2626] text-sm">-&gt;</div>
-                  <div class="p-3 rounded-xl bg-[#0f172a] text-white text-center shadow-sm">
-                    <div class="text-[10px] font-black uppercase text-red-300 mb-1">02</div>
-                    <div class="font-extrabold">CDN / Edge Worker Hub</div>
-                  </div>
-                  <div class="font-black text-[#dc2626] text-sm">-&gt;</div>
-                  <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-center shadow-sm">
-                    <div class="text-[10px] font-black uppercase text-[#dc2626] mb-1">03</div>
-                    <div class="font-extrabold text-[#0f172a]">The AI View</div>
-                    <div class="text-[10.5px] text-gray-600 mt-0.5">(Markdown Table &amp; JSON Specs)</div>
-                  </div>
+            <!-- Center: 02 | CDN / EDGE WORKER HUB -->
+            <div id="s7EdgeCard" class="s7-arch-col flex flex-col items-center gap-2.5">
+              <!-- Animated Connectors Left & Right -->
+              <div class="w-full flex items-center justify-between px-1">
+                <div id="s7ConnLeft" class="s7-arch-conn flex items-center gap-1 flex-1">
+                  <span class="text-[10px] font-bold text-slate-600 shrink-0" title="Human Browser">🌐</span>
+                  <svg class="w-full h-3" viewBox="0 0 60 12" preserveAspectRatio="none">
+                    <line x1="58" y1="6" x2="2" y2="6" stroke="#dc2626" stroke-width="2" class="edge-dash" />
+                  </svg>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] font-black shrink-0 mx-1">Zero UI Changes</span>
+                <div id="s7ConnRight" class="s7-arch-conn flex items-center gap-1 flex-1">
+                  <svg class="w-full h-3" viewBox="0 0 60 12" preserveAspectRatio="none">
+                    <line x1="2" y1="6" x2="58" y2="6" stroke="#dc2626" stroke-width="2" class="edge-dash" />
+                  </svg>
+                  <span class="text-[10px] font-bold text-slate-600 shrink-0" title="AI Bot">🤖</span>
                 </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-700 leading-snug">
-                <strong class="text-[#0f172a]">Key Takeaway:</strong> Edge workers can serve agent-ready Markdown tables &amp; JSON specs directly to AI crawlers without altering the human UI.
+
+              <!-- Dark Edge Worker Card -->
+              <div class="w-full rounded-2xl bg-[#0f172a] text-white p-4 border-t-4 border-t-[#dc2626] shadow-md text-center space-y-2">
+                <div class="text-[9.5px] font-black uppercase tracking-wider text-red-300">02 | EDGE HUB</div>
+                <div class="w-9 h-9 mx-auto rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-[#dc2626]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+                <div class="text-xs font-extrabold">CDN / Edge Worker</div>
+                <div class="text-[10px] text-slate-300 leading-snug">Detects User-Agent at the Edge</div>
               </div>
             </div>
+
+            <!-- Right: 03 | THE AI VIEW (Agent-Ready Specs) -->
+            <div id="s7AiCard" class="s7-arch-col p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between text-xs">
+              <div class="space-y-2.5">
+                <div class="text-[10.5px] font-black uppercase tracking-wider text-[#dc2626]">03 | THE AI VIEW (Agent-Ready Specs)</div>
+                <!-- Top Mini-Preview: 2-Row Markdown Table -->
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[9.5px] text-slate-700">
+                  <div class="font-bold text-slate-500 border-b border-slate-200 pb-1 mb-1">Product | Key Spec | Origin</div>
+                  <div>Signature 3 | ~190mg IgG | Dutch Farms</div>
+                </div>
+                <!-- Bottom Mini-Preview: Compact Dark JSON-LD Snippet -->
+                <pre class="rounded-lg bg-[#0f172a] text-slate-200 p-2.5 font-mono text-[9.5px] leading-snug whitespace-pre-wrap break-words"><code>{
+  "@type": <span class="text-emerald-300">"Product"</span>,
+  "region": <span class="text-sky-300">"HK / CN"</span>,
+  "availability": <span class="text-amber-300">"InStock"</span>
+}</code></pre>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
+                Data-Driven · JSON-LD · Clean HTML · Entity Tags
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Unified Takeaway Strip -->
+          <div class="mt-4 rounded-xl bg-[#0f172a] text-white px-4 py-2.5 text-[11px] leading-snug">
+            <strong class="text-red-300">KEY TAKEAWAY:</strong> Humans experience visual UI and emotion, while AI bots require structured JSON-LD and clean HTML. Edge workers serve agent-ready Markdown tables and JSON specs directly to AI crawlers without altering the human UI.
           </div>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>7 / 44</span></div>
@@ -2792,6 +2864,42 @@
     }
 
     window.addEventListener('beforeprint', clearChapterTyping);
+
+    // Slide 7 Human vs AI Bot Retrieval Toggle
+    function setS7ArchMode(mode) {
+      const h = document.getElementById('s7HumanCard');
+      const a = document.getElementById('s7AiCard');
+      const cl = document.getElementById('s7ConnLeft');
+      const cr = document.getElementById('s7ConnRight');
+      const bO = document.getElementById('s7BtnOverview');
+      const bH = document.getElementById('s7BtnHuman');
+      const bA = document.getElementById('s7BtnAi');
+      if (!h || !a) return;
+
+      [h, a, cl, cr].forEach(el => el && el.classList.remove('s7-arch-dim', 's7-arch-focus'));
+      [bO, bH, bA].forEach(btn => {
+        if (!btn) return;
+        btn.classList.remove('bg-[#0f172a]', 'text-white');
+        btn.classList.add('text-gray-600');
+      });
+
+      if (mode === 'human') {
+        h.classList.add('s7-arch-focus');
+        a.classList.add('s7-arch-dim');
+        cr.classList.add('s7-arch-dim');
+        bH.classList.add('bg-[#0f172a]', 'text-white');
+        bH.classList.remove('text-gray-600');
+      } else if (mode === 'ai') {
+        a.classList.add('s7-arch-focus');
+        h.classList.add('s7-arch-dim');
+        cl.classList.add('s7-arch-dim');
+        bA.classList.add('bg-[#0f172a]', 'text-white');
+        bA.classList.remove('text-gray-600');
+      } else {
+        bO.classList.add('bg-[#0f172a]', 'text-white');
+        bO.classList.remove('text-gray-600');
+      }
+    }
 
     // Initialize
     goToSlide(0);
