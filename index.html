@@ -764,17 +764,17 @@
       <section class="slide" data-slide="9" data-title="HK Data Cleaning">
         <div>
           <div class="eyebrow">CH 02 | HK DATA CLEANING &amp; HOW WE TESTED</div>
-          <h2 class="slide-title">FROM 110,191 RAW RECORDS TO N = 1,038 VALID AI ANSWERS</h2>
+          <h2 class="slide-title">FROM 110,191 RAW RECORDS TO ~208 VALID AI ANSWERS PER BATCH</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
             <!-- STEP 1 -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-gray-500 mb-1.5">STEP 1 · RAW DEMAND POOL</div>
                 <div class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[10px] font-bold text-gray-700 mb-3">
-                  Pool Unit: Raw records (110,191) | Sample Unit: AI answers (N = 1,038)
+                  Pool Unit: Raw records (110,191) | Sample Unit: AI answers (~208)
                 </div>
-                <div class="text-3xl font-black text-gray-900">110,191</div>
-                <div class="text-xs font-semibold text-gray-600 mt-1">Raw HK AI Search Records (5 Batches)</div>
+                <div class="text-3xl font-black text-gray-900" data-countup="110191">110,191</div>
+                <div class="text-xs font-semibold text-gray-600 mt-1">Raw Records (5 extraction batches)</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-gray-200 text-[11px] text-gray-700 space-y-1">
                   <div><strong>57,092</strong> deduplicated (Prompt + Model key)</div>
                   <div class="text-gray-500">Excluded noise: Dutch windmills, flights, gaming, pet/adult/diabetic milk, blood IgG tests.</div>
@@ -787,12 +787,12 @@
             <!-- STEP 2 -->
             <div class="p-5 rounded-2xl border border-gray-800 bg-gray-900 text-white flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · FILTERED &amp; MAPPED SCOPE</div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · TOPICS &amp; HYGIENE</div>
                 <div class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-[10px] font-bold text-gray-200 mb-3">
-                  Pool Unit: Cleaned topics (50) | Tiers: 1–3
+                  Pool Unit: Topics (50) | Tiers: 1–3
                 </div>
                 <div class="text-3xl font-black text-white">50 Topics</div>
-                <div class="text-xs font-semibold text-gray-300 mt-1">Mapped into 3-Tier Intent Framework</div>
+                <div class="text-xs font-semibold text-gray-300 mt-1">57,092 deduplicated -&gt; 50 cleaned | T1:12 | T2:36 | T3:2</div>
                 <div class="mt-3 space-y-1.5 text-[11px]">
                   <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 1</strong> · 12 generic topics</span><span class="font-black">N = 244 (23.5%)</span></div>
                   <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 2</strong> · 36 named brand topics</span><span class="font-black">N = 766 (73.8%)</span></div>
@@ -808,12 +808,12 @@
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-[#E1251B] mb-1.5">STEP 3 · AI AUDIT SAMPLE</div>
                 <div class="px-2.5 py-1 rounded bg-white border border-red-200 text-[10px] font-bold text-gray-800 mb-3">
-                  Sample Unit: AI answers (N = 1,038) | 4 Global Engines
+                  AI Engines Tested: 4 Global Engines
                 </div>
-                <div class="text-3xl font-black text-[#E1251B]">N = 1,038</div>
-                <div class="text-xs font-semibold text-gray-700 mt-1">Final Valid AI Responses (50 Topics × 4 Engines)</div>
+                <div class="text-3xl font-black text-[#E1251B]" data-countup="208">~208</div>
+                <div class="text-xs font-semibold text-gray-700 mt-1">Total 1,038 valid responses across 5 batches</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
-                  <div><strong>Engines:</strong> ChatGPT, Google AI Mode, Google AIO, Gemini</div>
+                  <div><strong>4 Global Engines:</strong> ChatGPT, AI Mode, AIO, Gemini</div>
                   <div class="text-gray-600">Tier 3 (N = 28) serves as Audit baseline; expand unbranded USP prompts in Implementation.</div>
                 </div>
               </div>
@@ -822,7 +822,7 @@
               </div>
             </div>
           </div>
-          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Tier 1–3 Prompt Mapping → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
+          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Topics &amp; Hygiene → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038 across 5 batches / ~208 avg; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>9 / 41</span></div>
       </section>
@@ -831,17 +831,17 @@
       <section class="slide" data-slide="10" data-title="CN Data Cleaning">
         <div>
           <div class="eyebrow">CH 02 | CN DATA CLEANING &amp; HOW WE TESTED</div>
-          <h2 class="slide-title">FROM 639,415 RAW KEYWORDS TO N = 316 VALID AI ANSWERS</h2>
+          <h2 class="slide-title">FROM 639,415 RAW RECORDS TO 316 VALID AI ANSWERS</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
             <!-- STEP 1 -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-gray-500 mb-1.5">STEP 1 · RAW DEMAND POOL</div>
                 <div class="px-2.5 py-1 rounded bg-white border border-gray-200 text-[10px] font-bold text-gray-700 mb-3">
-                  Pool Unit: kw (639,415) &amp; vol (42,074) | Sample Unit: AI answers (N = 316)
+                  Pool Unit: Raw records (639,415) | Sample Unit: AI answers (316)
                 </div>
-                <div class="text-3xl font-black text-gray-900">639,415 kw</div>
-                <div class="text-xs font-semibold text-gray-600 mt-1">42,074 mobile daily vol across 5 CN pools</div>
+                <div class="text-3xl font-black text-gray-900" data-countup="639415">639,415</div>
+                <div class="text-xs font-semibold text-gray-600 mt-1">CN Search Demand Pool</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-gray-200 text-[10.5px] text-gray-700 space-y-1">
                   <div class="font-extrabold text-gray-900">Inside 美素佳儿 (116,681 kw):</div>
                   <div class="flex justify-between"><span>皇家美素佳儿</span><strong>30,709 kw (12,012 vol)</strong></div>
@@ -857,12 +857,12 @@
             <!-- STEP 2 -->
             <div class="p-5 rounded-2xl border border-gray-800 bg-gray-900 text-white flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · FILTERED &amp; MAPPED SCOPE</div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-gray-300 mb-1.5">STEP 2 · TOPICS &amp; HYGIENE</div>
                 <div class="px-2.5 py-1 rounded bg-gray-800 border border-gray-700 text-[10px] font-bold text-gray-200 mb-3">
-                  Pool Unit: 1,806 active kw / 37 prompts | Tiers: 1–3
+                  Pool Unit: Topics (147) | Tiers: 1–3
                 </div>
-                <div class="text-3xl font-black text-white">37 Prompts</div>
-                <div class="text-xs font-semibold text-gray-300 mt-1">1,806 active / 147 indexed → 3-Tier Intent</div>
+                <div class="text-3xl font-black text-white">147 Topics</div>
+                <div class="text-xs font-semibold text-gray-300 mt-1">Filtered from 639,415 -&gt; 1,806 active / 147 indexed | 3-Tier framework</div>
                 <div class="mt-3 space-y-1.5 text-[11px]">
                   <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 1</strong> · 17 prompts × 8 platforms</span><span class="font-black">N = 136</span></div>
                   <div class="px-2.5 py-1.5 rounded bg-gray-800 flex justify-between"><span><strong>TIER 2</strong> · 8 prompts × 9 platforms</span><span class="font-black">N = 72</span></div>
@@ -878,13 +878,13 @@
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-[#E1251B] mb-1.5">STEP 3 · AI AUDIT SAMPLE</div>
                 <div class="px-2.5 py-1 rounded bg-white border border-red-200 text-[10px] font-bold text-gray-800 mb-3">
-                  Sample Unit: AI answers (N = 316) | 7–9 CN Platforms
+                  AI Engines Tested: 7-9 AI Platforms
                 </div>
-                <div class="text-3xl font-black text-[#E1251B]">N = 316</div>
-                <div class="text-xs font-semibold text-gray-700 mt-1">100% Complete Full-Text Responses + 576 URLs</div>
+                <div class="text-3xl font-black text-[#E1251B]" data-countup="316">316</div>
+                <div class="text-xs font-semibold text-gray-700 mt-1">Single-round snapshot · ~5,307 sources / 576 real URLs</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
-                  <div><strong>Platforms:</strong> 豆包, 通义千问, 腾讯元宝 (Desktop/Mobile), DeepSeek, 文心一言, Kimi, 夸克</div>
-                  <div class="text-gray-600">~5,307 cited sources; 100% raw-text audit (zero black-box composite scores).</div>
+                  <div><strong>7-9 AI Platforms:</strong> Doubao, Qwen, Yuanbao, DeepSeek, Ernie, Kimi, Quark</div>
+                  <div class="text-gray-600">100% raw-text audit (zero black-box composite scores).</div>
                 </div>
               </div>
               <div class="mt-3 pt-2.5 border-t border-red-200 text-[10.5px] font-bold text-[#E1251B]">
@@ -892,7 +892,7 @@
               </div>
             </div>
           </div>
-          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Tier 1–3 Prompt Mapping → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
+          <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Topics &amp; Hygiene → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038 across 5 batches / ~208 avg; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>10 / 41</span></div>
       </section>
