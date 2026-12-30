@@ -291,6 +291,23 @@
       box-shadow: 0 12px 26px -6px rgba(220, 38, 38, 0.18) !important;
     }
 
+    /* Slide 8: 3 Dimensions of GEO Success Icons & Staggered Entrance */
+    @keyframes geoCardFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .geo-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .geo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+    }
+    section[data-slide="8"].active .geo-card-1 { animation: geoCardFadeUp 0.55s ease-out 0.05s both; }
+    section[data-slide="8"].active .geo-card-2 { animation: geoCardFadeUp 0.55s ease-out 0.18s both; }
+    section[data-slide="8"].active .geo-card-3 { animation: geoCardFadeUp 0.55s ease-out 0.31s both; }
+    section[data-slide="8"].active .geo-map-bar { animation: geoCardFadeUp 0.55s ease-out 0.45s both; }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
@@ -331,6 +348,7 @@
       .ch-typing { border-right: none !important; padding-right: 0 !important; animation: none !important; }
       .s7-arch-col, .s7-arch-conn { opacity: 1 !important; box-shadow: none !important; }
       .edge-dash { animation: none !important; }
+      .geo-card-1, .geo-card-2, .geo-card-3, .geo-map-bar { animation: none !important; opacity: 1 !important; transform: none !important; }
       .chapter-slide .chapter-num, .chapter-slide h2 { opacity: 1 !important; transform: none !important; animation: none !important; }
       #s2ProgressLine { width: 100% !important; transition: none !important; }
       .gem-step { opacity: 1 !important; transform: none !important; }
@@ -378,7 +396,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2212 · 067127e</span><span>1 / 44</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2213 · cbe331d</span><span>1 / 44</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -844,29 +862,60 @@
           <div class="eyebrow">CH 01 | STRATEGIC FRAMEWORK</div>
           <h2 class="slide-title">3 DIMENSIONS OF GEO SUCCESS</h2>
           <div class="mt-5" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
-            <div class="p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#dc2626] shadow-sm flex flex-col justify-between text-xs">
+            <!-- Card 01 -->
+            <div class="geo-card geo-card-1 p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#dc2626] shadow-sm flex flex-col justify-between text-xs">
               <div>
-                <div class="text-2xl font-black text-[#dc2626] mb-2">01</div>
+                <div class="flex items-center justify-between mb-1">
+                  <div style="width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: #fef2f2;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                      <path d="M12 7l1.1 2.2L15.5 10l-2.4.8L12 13l-1.1-2.2L8.5 10l2.4-.8L12 7z" />
+                    </svg>
+                  </div>
+                  <div class="text-2xl font-black text-[#dc2626]">01</div>
+                </div>
                 <h3 class="text-base font-extrabold text-[#0f172a] mb-2">Share of Model &amp; Attribution</h3>
                 <p class="text-gray-600 leading-relaxed">Ensuring your brand is recommended and cited directly by AI models.</p>
               </div>
             </div>
-            <div class="p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#0f172a] shadow-sm flex flex-col justify-between text-xs">
+            <!-- Card 02 -->
+            <div class="geo-card geo-card-2 p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#0f172a] shadow-sm flex flex-col justify-between text-xs">
               <div>
-                <div class="text-2xl font-black text-[#0f172a] mb-2">02</div>
+                <div class="flex items-center justify-between mb-1">
+                  <div style="width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: #f1f5f9;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="4.5" r="2" />
+                      <circle cx="5" cy="18.5" r="2" />
+                      <circle cx="19" cy="18.5" r="2" />
+                      <path d="M10.5 6L6.3 16.7M13.5 6l4.2 10.7M7 18.5h10" />
+                      <path d="M12 9.5l2.5 1v2.2c0 1.4-1.1 2.4-2.5 2.8-1.4-.4-2.5-1.4-2.5-2.8V10.5l2.5-1z" />
+                    </svg>
+                  </div>
+                  <div class="text-2xl font-black text-[#0f172a]">02</div>
+                </div>
                 <h3 class="text-base font-extrabold text-[#0f172a] mb-2">Cross-Source Consensus</h3>
                 <p class="text-gray-600 leading-relaxed">Building trust and consistent brand perception across credible platforms.</p>
               </div>
             </div>
-            <div class="p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#059669] shadow-sm flex flex-col justify-between text-xs">
+            <!-- Card 03 -->
+            <div class="geo-card geo-card-3 p-6 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#059669] shadow-sm flex flex-col justify-between text-xs">
               <div>
-                <div class="text-2xl font-black text-[#059669] mb-2">03</div>
+                <div class="flex items-center justify-between mb-1">
+                  <div style="width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: #ecfdf5;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 6H6a2 2 0 0 0-2 2v2c0 1-1 2-2 2 1 0 2 1 2 2v2a2 2 0 0 0 2 2h2" />
+                      <path d="M16 6h2a2 2 0 0 1 2 2v2c0 1 1 2 2 2-1 0-2 1-2 2v2a2 2 0 0 1-2 2h-2" />
+                      <path d="M12 16V8M9 11l3-3 3 3" />
+                    </svg>
+                  </div>
+                  <div class="text-2xl font-black text-[#059669]">03</div>
+                </div>
                 <h3 class="text-base font-extrabold text-[#0f172a] mb-2">Retrieval-Optimization</h3>
                 <p class="text-gray-600 leading-relaxed">Structuring data to be easily found, understood, and prioritized by AI crawlers.</p>
               </div>
             </div>
           </div>
-          <div class="mt-5 rounded-xl bg-[#0f172a] text-white px-5 py-3 text-xs">
+          <div class="geo-map-bar mt-5 rounded-xl bg-[#0f172a] text-white px-5 py-3 text-xs">
             <strong class="text-red-300">HOW THIS MAPS TO FRISO:</strong> 01 Share of Model (Ch 03) · 02 Cross-Source Consensus (Ch 04 &amp; Demo 5B) · 03 Retrieval-Optimization (Demo 5A &amp; Ch 06)
           </div>
         </div>
