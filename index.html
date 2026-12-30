@@ -308,6 +308,48 @@
     section[data-slide="8"].active .geo-card-3 { animation: geoCardFadeUp 0.55s ease-out 0.31s both; }
     section[data-slide="8"].active .geo-map-bar { animation: geoCardFadeUp 0.55s ease-out 0.45s both; }
 
+    /* Slide 7 Apple 3D Spinning iPhone Showcase */
+    @keyframes spin360 {
+      from { transform: rotateY(0deg) rotateX(6deg); }
+      to { transform: rotateY(360deg) rotateX(6deg); }
+    }
+    @keyframes sweepShine {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .iphone-stage { perspective: 800px; }
+    .iphone-3d {
+      width: 62px;
+      height: 122px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin360 7s linear infinite;
+    }
+    .iphone-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      backface-visibility: hidden;
+    }
+    .iphone-front {
+      background: linear-gradient(145deg, #1e293b, #020617);
+      border: 2px solid #94a3b8;
+      padding: 4px;
+    }
+    .iphone-back {
+      background: linear-gradient(145deg, #475569, #1e293b);
+      border: 2px solid #94a3b8;
+      transform: rotateY(180deg);
+      padding: 6px;
+    }
+    .apple-shine {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+      animation: sweepShine 4.5s ease-in-out infinite;
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
@@ -348,6 +390,8 @@
       .ch-typing { border-right: none !important; padding-right: 0 !important; animation: none !important; }
       .s7-arch-col, .s7-arch-conn { opacity: 1 !important; box-shadow: none !important; }
       .edge-dash { animation: none !important; }
+      .iphone-3d { animation: none !important; transform: rotateY(0deg) rotateX(0deg) !important; }
+      .apple-shine { display: none !important; }
       .geo-card-1, .geo-card-2, .geo-card-3, .geo-map-bar { animation: none !important; opacity: 1 !important; transform: none !important; }
       .chapter-slide .chapter-num, .chapter-slide h2 { opacity: 1 !important; transform: none !important; animation: none !important; }
       #s2ProgressLine { width: 100% !important; transition: none !important; }
@@ -396,7 +440,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2213 · cbe331d</span><span>1 / 44</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2217 · 26c1ca8</span><span>1 / 44</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -767,7 +811,7 @@
             <!-- Left: 01 | THE HUMAN VIEW (Visual UI) -->
             <div id="s7HumanCard" class="s7-arch-col p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between text-xs">
               <div>
-                <div class="text-[10.5px] font-black uppercase tracking-wider text-[#0f172a] mb-2.5">01 | THE HUMAN VIEW (Visual UI)</div>
+                <div class="text-[10.5px] font-black uppercase tracking-wider text-[#0f172a] mb-2">01 | THE HUMAN VIEW (Visual UI)</div>
                 <!-- Mini Browser Window Mockup -->
                 <div class="rounded-xl border border-slate-200 overflow-hidden bg-white shadow-sm">
                   <div class="bg-slate-100 px-3 py-1.5 flex items-center justify-between border-b border-slate-200">
@@ -776,23 +820,48 @@
                       <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
                       <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
                     </div>
-                    <span class="text-[9.5px] text-slate-500 font-medium">friso.com.hk</span>
+                    <span class="text-[9.5px] text-slate-500 font-medium">apple.com/hk/iphone</span>
                   </div>
-                  <div class="p-3.5 bg-gradient-to-br from-[#3b2116] via-[#5c3322] to-[#1e110b] text-white space-y-2">
-                    <div class="flex items-center justify-between">
-                      <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[9px] font-bold">Localized Imagery</span>
-                      <span class="text-[9px] text-amber-100/80">Hero Banner</span>
+                  <!-- Apple-Style Dark Showcase -->
+                  <div class="relative overflow-hidden p-3.5 bg-gradient-to-br from-[#020617] via-[#0f172a] to-[#1e1b4b] text-white flex items-center justify-between gap-3">
+                    <div class="apple-shine"></div>
+                    <!-- Ambient Glow -->
+                    <div class="absolute -right-4 top-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-indigo-500/25 blur-xl pointer-events-none"></div>
+                    <div class="space-y-1.5 relative z-10 min-w-0">
+                      <div class="flex flex-wrap gap-1">
+                        <span class="px-1.5 py-0.5 rounded-full bg-slate-800/90 border border-slate-600/60 text-slate-200 text-[8px] font-bold">Titanium</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-[8px] font-bold">360° Interactive</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[8px] font-bold">Cinematic UI</span>
+                      </div>
+                      <div class="text-base font-black tracking-tight leading-tight pt-0.5">iPhone Pro</div>
+                      <div class="text-[10px] text-slate-300">Built for pure visual awe.</div>
+                      <div class="pt-1">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white text-[#0f172a] text-[9.5px] font-extrabold">Watch Film ▷</span>
+                      </div>
                     </div>
-                    <div class="text-sm font-black leading-snug">Born to be Signature</div>
-                    <div class="text-[10.5px] text-amber-100/90">Emotional storytelling &amp; brand heritage</div>
-                    <div class="pt-1">
-                      <span class="inline-block px-3 py-1 rounded-full bg-[#dc2626] text-white text-[10px] font-extrabold">Explore Range →</span>
+                    <!-- 3D Spinning iPhone -->
+                    <div class="iphone-stage shrink-0 relative z-10 pr-1">
+                      <div class="iphone-3d">
+                        <div class="iphone-face iphone-front">
+                          <div class="w-full h-full rounded-[9px] bg-gradient-to-b from-indigo-500 via-purple-600 to-amber-500 relative overflow-hidden flex flex-col items-center pt-1.5">
+                            <div class="w-5 h-1.5 rounded-full bg-black"></div>
+                            <div class="mt-4 text-[7px] font-black tracking-wider text-white/90">PRO</div>
+                          </div>
+                        </div>
+                        <div class="iphone-face iphone-back">
+                          <div class="w-6 h-6 rounded-md bg-slate-800/90 border border-slate-500/60 p-0.5 grid grid-cols-2 gap-0.5">
+                            <span class="w-2 h-2 rounded-full bg-slate-950 border border-slate-400"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-950 border border-slate-400"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-950 border border-slate-400"></span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
-                Experiential · Emotional · Interactive · Localized UI
+              <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
+                Experiential · 360° 3D Effects · Emotional · Scroll-Driven
               </div>
             </div>
 
@@ -828,22 +897,26 @@
 
             <!-- Right: 03 | THE AI VIEW (Agent-Ready Specs) -->
             <div id="s7AiCard" class="s7-arch-col p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between text-xs">
-              <div class="space-y-2.5">
+              <div class="space-y-2">
                 <div class="text-[10.5px] font-black uppercase tracking-wider text-[#dc2626]">03 | THE AI VIEW (Agent-Ready Specs)</div>
-                <!-- Top Mini-Preview: 2-Row Markdown Table -->
-                <div class="rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[9.5px] text-slate-700">
-                  <div class="font-bold text-slate-500 border-b border-slate-200 pb-1 mb-1">Product | Key Spec | Origin</div>
-                  <div>Signature 3 | ~190mg IgG | Dutch Farms</div>
+                <!-- Top Mini-Preview: Markdown Table -->
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[8.5px] text-slate-700 leading-snug">
+                  <div class="font-bold text-slate-500 border-b border-slate-200 pb-0.5 mb-0.5">Entity | District | Key Highlight | Hours</div>
+                  <div>Apple ifc mall | Central, HK | Flagship Store &amp; Pickup | 10:00-21:00</div>
                 </div>
-                <!-- Bottom Mini-Preview: Compact Dark JSON-LD Snippet -->
-                <pre class="rounded-lg bg-[#0f172a] text-slate-200 p-2.5 font-mono text-[9.5px] leading-snug whitespace-pre-wrap break-words"><code>{
-  "@type": <span class="text-emerald-300">"Product"</span>,
-  "region": <span class="text-sky-300">"HK / CN"</span>,
-  "availability": <span class="text-amber-300">"InStock"</span>
+                <!-- Bottom Mini-Preview: Rich Store JSON-LD -->
+                <pre class="rounded-lg bg-[#0f172a] text-slate-200 p-2.5 font-mono text-[8.5px] leading-tight whitespace-pre-wrap break-words"><code>{
+  "@type": <span class="text-emerald-300">"ElectronicsStore"</span>,
+  "name": <span class="text-amber-300">"Apple ifc mall"</span>,
+  "containedInPlace": <span class="text-sky-300">"ifc mall, Central"</span>,
+  "url": <span class="text-sky-300">"https://www.apple.com/hk/retail/ifcmall/"</span>,
+  "address": { "streetAddress": "8 Finance Street, Central", "addressLocality": "Hong Kong Island", "addressRegion": "HK" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 22.2855, "longitude": 114.1582 },
+  "amenityFeature": <span class="text-emerald-300">"Flagship, Same-Day Pickup, Genius Bar"</span>
 }</code></pre>
               </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
-                Data-Driven · JSON-LD · Clean HTML · Entity Tags
+              <div class="mt-2.5 pt-2 border-t border-slate-100 text-[10px] font-bold text-slate-500 text-center">
+                Data-Driven · JSON-LD · Geo Coordinates · Entity &amp; Selling Points
               </div>
             </div>
           </div>
