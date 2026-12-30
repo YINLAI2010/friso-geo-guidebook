@@ -358,7 +358,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2106 · 29e16ab</span><span>1 / 41</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2109 · 650877f</span><span>1 / 41</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1649,7 +1649,8 @@
               </div>
             </div>
             <!-- Right: AI Bot View -->
-            <div class="bg-[#0F172A] text-gray-100 rounded-xl p-4 border border-gray-800 flex flex-col gap-3 self-start" style="max-height: 410px;">
+            <div class="relative min-h-[340px] lg:min-h-0 h-full">
+            <div class="lg:absolute lg:inset-0 bg-[#0F172A] text-gray-100 rounded-xl p-4 border border-gray-800 flex flex-col gap-3 h-full min-h-0 overflow-hidden">
               <div class="flex justify-between items-center border-b border-gray-700 pb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">AI Bot View (Schema &amp; FAQ)</span>
                 <div class="flex gap-1 text-[10px]">
@@ -1657,7 +1658,7 @@
                   <button onclick="switchBotView('faq')" id="bTabFaq" class="px-2 py-0.5 rounded bg-gray-700 text-gray-300 font-bold">FAQ Cards</button>
                 </div>
               </div>
-              <pre id="botSchemaPane" class="font-mono-code text-[11.5px] leading-relaxed text-slate-300 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words flex-1 max-h-[340px] pr-2"><code>{
+              <pre id="botSchemaPane" class="font-mono-code text-[11.5px] leading-relaxed text-slate-300 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words pr-2" style="flex: 1 1 0; min-height: 0;"><code>{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -1706,11 +1707,12 @@
     }
   ]
 }</code></pre>
-              <div id="botFaqPane" class="hidden space-y-2 text-xs max-h-[340px] overflow-y-auto pr-1">
+              <div id="botFaqPane" class="hidden space-y-2 text-xs overflow-y-auto pr-1" style="flex: 1 1 0; min-height: 0;">
                 <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q1: 嬰幼兒出入公共交通工具或商場，為何較易受感染？</div><p class="text-gray-300 mt-1"><span class="text-amber-300 font-bold">公共交通工具</span>或商場等<span class="text-amber-300 font-bold">人流密集場所</span>，空氣與接觸面聚集<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">大量惡菌</span>，受感染風險顯著上升。</p></div>
                 <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q2: IgG（免疫球蛋白G）對嬰幼兒抵抗力有何作用？</div><p class="text-gray-300 mt-1"><span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">IgG（免疫球蛋白G）</span>是人體最主要的<span class="text-amber-300 font-bold">中和抗體</span>，有助建立<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">第一道防線</span>，從底層加強嬰幼兒抵抗力。</p></div>
                 <div class="p-3 rounded-lg bg-gray-800 border border-gray-700"><div class="font-bold text-white">Q3: 挑選含天然活性免疫球蛋白產品時應留意甚麼？</div><p class="text-gray-300 mt-1">天然活性免疫球蛋白<span class="text-amber-300 font-bold">對高溫敏感</span>，家長應留意是否採用<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">低溫過濾工藝</span>及具備<span class="bg-[#E1251B]/40 text-white font-bold px-1 rounded">清晰產地溯源標準</span>。</p></div>
               </div>
+            </div>
             </div>
           </div>
         </div>
