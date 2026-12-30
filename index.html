@@ -316,7 +316,7 @@
       .gem-step { opacity: 1 !important; transform: none !important; }
       .friso-blink-active { animation: none !important; opacity: 0.75 !important; }
       #gemTypingWrap, #gemCursor { display: none !important; }
-      section[data-slide="27"] img { max-height: 118mm !important; width: auto !important; margin: 0 auto !important; }
+      section[data-slide="27"] img { width: 100% !important; height: auto !important; }
       section[data-slide="27"] #botSchemaPane { max-height: 112mm !important; font-size: 9px !important; }
     }
   </style>
@@ -358,7 +358,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2127 · 850c730</span><span>1 / 41</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2136 · 345e01b</span><span>1 / 41</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -533,7 +533,6 @@
                 <div class="text-[11px] text-gray-600">Single-round snapshot (~5,307 sources / 576 real URLs)</div>
               </div>
             </div>
-          </div>
           </div>
           <div class="mt-4 p-3 rounded-lg bg-gray-900 text-gray-200 text-[11px] border-l-4 border-[#E1251B]">
             <strong>DATA INTEGRITY NOTE:</strong> Dual-track Real-World Data standard - HK (Global AI Search + 4 Global AI Engines) &amp; CN (CN Search Demand Benchmark 639,415 raw keywords + CN AI Ecosystem Snapshot 316 raw AI responses &amp; 576 verified URLs). Zero third-party composite scores.
@@ -971,7 +970,7 @@
 
       <!-- SLIDE 12: CN COMPETITIVE BENCHMARK -->
       <section class="slide" data-slide="12" data-title="HK AI Ecosystem Benchmark">
-        <div class="w-full max-w-6xl mx-auto my-auto">
+        <div>
           <div class="eyebrow">CH 02 | HK AI ECOSYSTEM BENCHMARK (N = 1,038)</div>
           <h2 class="slide-title">HK MARKET: FRISO MASTER (11.5%) VS. FRISO SIGNATURE (1.4%)</h2>
           <div class="flex flex-col md:flex-row gap-8 items-stretch mt-5">
@@ -1009,7 +1008,7 @@
 
       <!-- SLIDE 13 (NEW): CN AI ECOSYSTEM BENCHMARK -->
       <section class="slide" data-slide="13" data-title="CN AI Ecosystem Benchmark">
-        <div class="w-full max-w-6xl mx-auto my-auto">
+        <div>
           <div class="eyebrow">CH 02 | CN AI ECOSYSTEM BENCHMARK (N = 316)</div>
           <h2 class="slide-title">CN MARKET: 美素佳儿 (47.2%) VS. FRISO SIGNATURE (0.6%)</h2>
           <div class="flex flex-col md:flex-row gap-8 items-stretch mt-5">
@@ -1274,7 +1273,7 @@
             <div class="absolute flex items-center gap-2" style="top:64%; left:52%;"><span class="w-7 h-7 rounded-full bg-orange-500/90 inline-block"></span><span class="text-xs font-bold text-orange-700">Nestle (85)</span></div>
             <div class="absolute flex items-center gap-2" style="top:62%; left:30%;"><span class="w-6 h-6 rounded-full bg-purple-600/85 inline-block"></span><span class="text-xs font-bold text-purple-700">Aptamil (79)</span></div>
             <div class="absolute flex items-center gap-2" style="top:68%; left:18%;"><span class="w-5 h-5 rounded-full bg-amber-600/85 inline-block"></span><span class="text-xs font-bold">Abbott (68) · HiPP (56)</span></div>
-            <div class="absolute flex items-center gap-2" style="top:84%; left:6%;"><span class="w-5 h-5 rounded-full bg-[#E1251B] inline-block ring-4 ring-red-200"></span><span class="text-xs font-black text-[#E1251B]">Friso Signature (15)</span></div>
+            <div class="absolute flex items-center gap-2" style="top:77%; left:6%;"><span class="w-5 h-5 rounded-full bg-[#E1251B] inline-block ring-4 ring-red-200"></span><span class="text-xs font-black text-[#E1251B]">Friso Signature (15)</span></div>
               </div>
               <div class="text-center text-[10.5px] font-extrabold text-gray-600 tracking-wide mt-2">Tier 1 Category Discovery (%) →</div>
             </div>
@@ -1439,52 +1438,46 @@
             <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider">PRIORITY ORDER: Pillar 2 (Stop Leakage) → Pillar 3 (Own IgG) → Pillar 1 (Grow Discovery)</div>
           </div>
 
-          <!-- Center Visual: Slide 26 Webpage Card + 3 Pop-Up Callouts with SVG Leader Lines -->
-          <div class="relative grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <!-- SVG Leader Lines (Desktop & Print) -->
-            <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 1000 280" preserveAspectRatio="none">
-              <!-- Pillar 2 Line (Top / Product Name Anchor) -->
-              <circle cx="385" cy="48" r="5" fill="#dc2626" />
-              <polyline points="385,48 490,48 510,48" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
-              <circle cx="510" cy="48" r="4" fill="#dc2626" />
-              <!-- Pillar 3 Line (Middle / Key Specs Anchor) -->
-              <circle cx="310" cy="142" r="5" fill="#dc2626" />
-              <polyline points="310,142 490,142 510,142" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
-              <circle cx="510" cy="142" r="4" fill="#dc2626" />
-              <!-- Pillar 1 Line (Lower / Origin & Trust Anchor) -->
-              <circle cx="305" cy="228" r="5" fill="#94a3b8" />
-              <polyline points="305,228 490,228 510,234" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
-              <circle cx="510" cy="234" r="4" fill="#94a3b8" />
-            </svg>
-
+          <!-- Center Visual: Slide 26 Webpage Card + 3 Pop-Up Callouts with Border-Anchored Leader Lines -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             <!-- Left: Webpage Mockup Card -->
-            <div class="md:col-span-6 pr-2">
-              <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-md">
-                <div class="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+            <div class="md:col-span-6 flex flex-col">
+              <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-md flex flex-col flex-1">
+                <div class="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200 shrink-0">
                   <span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
                   <span class="ml-2 px-3 py-0.5 rounded-full bg-white border border-gray-200 text-[10px] text-gray-600 font-medium">friso.com.hk/friso-signature</span>
                 </div>
-                <div class="relative h-[242px] bg-cover bg-center" style="background-image: url('./assets/friso-signature-hero.jpg');">
+                <div class="relative flex-1 min-h-[242px] bg-cover bg-center" style="background-image: url('./assets/friso-signature-hero.jpg');">
                   <div class="absolute inset-0 bg-black/10"></div>
+                  <!-- Subtle Anchor Dots inside Webpage -->
+                  <span class="hidden md:block absolute top-[18%] right-3 w-2.5 h-2.5 rounded-full bg-[#dc2626] ring-2 ring-white shadow"></span>
+                  <span class="hidden md:block absolute top-[50%] right-3 w-2.5 h-2.5 rounded-full bg-[#dc2626] ring-2 ring-white shadow"></span>
+                  <span class="hidden md:block absolute top-[82%] right-3 w-2.5 h-2.5 rounded-full bg-[#94a3b8] ring-2 ring-white shadow"></span>
                 </div>
               </div>
             </div>
 
             <!-- Right: 3 Pop-Up Callout Cards -->
-            <div class="md:col-span-6 space-y-2.5 relative z-10 text-xs">
-              <div class="rounded-xl border-2 border-[#dc2626] bg-white p-3 pl-5 shadow-sm">
+            <div class="md:col-span-6 space-y-2.5 flex flex-col justify-between text-xs">
+              <div class="relative rounded-xl border-2 border-[#dc2626] bg-white p-3 pl-5 shadow-sm">
+                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#dc2626]"></span>
+                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
                 <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 2 | PRIORITY #1</div>
                 <div class="font-extrabold text-[#0f172a] text-sm">Clear Line Differentiation</div>
                 <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Explicitly separates Signature from legacy lines (Gold / Prestige / 皇家美素佳兒) to stop 87.4% leakage.</p>
               </div>
-              <div class="rounded-xl border border-red-200 bg-red-50/40 p-3 pl-5 shadow-sm">
+              <div class="relative rounded-xl border border-red-200 bg-red-50/40 p-3 pl-5 shadow-sm">
+                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#dc2626]"></span>
+                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
                 <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 3 | PRIORITY #2</div>
                 <div class="font-extrabold text-[#0f172a] text-sm">Active IgG Ownership</div>
                 <p class="text-gray-700 text-[11px] leading-snug mt-0.5">Pulls ~190mg active IgG/100g &amp; low-temp filtration out of tiny footnotes into AI-readable facts.</p>
               </div>
-              <div class="rounded-xl border border-gray-200 bg-gray-50 p-3 pl-5 shadow-sm">
+              <div class="relative rounded-xl border border-gray-200 bg-gray-50 p-3 pl-5 shadow-sm">
+                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#94a3b8]"></span>
+                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#94a3b8]"></span>
                 <div class="text-[10px] font-black text-gray-500 uppercase tracking-wider mb-0.5">PILLAR 1 | PRIORITY #3</div>
                 <div class="font-extrabold text-[#0f172a] text-sm">Clean Formula &amp; Origin</div>
                 <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Highlights 100% Dutch own-farm milk, no added sucrose, and TrackEasy traceability.</p>
