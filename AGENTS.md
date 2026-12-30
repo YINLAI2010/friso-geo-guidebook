@@ -3,6 +3,7 @@
 This file is the single source of truth for building, reviewing, and updating HTML-based pitch decks and strategic proposals in `friso-geo-guidebook`.
 
 ## 1. Tone, Copy & Executive Storytelling
+- **Client-Friendly Over Technical:** Design every slide from the client's perspective first. If a non-technical executive cannot grasp the main takeaway in 3 seconds, simplify the copy and replace jargon with plain business outcomes.
 - **Plain English First:** Avoid deep technical jargon. Translate concepts into executive-friendly language focused on business impact, cost reduction, risk mitigation, and empirical data (e.g., use "Be the Answer AI Recommends", "Build Trust Across Top Sites", "Make Your Site Easy for AI to Read").
 - **Zero Em Dashes:** Never use em dashes (U+2014 / em-dash) anywhere in HTML copy, comments, markdown, or commit messages. Use hyphens (`-`), colons (`:`), or commas instead.
 - **Pluralized Case References:** Refer to past client work in general plural categories (e.g., *semi-public organizations, leading hospitality groups, and global beverage brands*) rather than naming confidential/sensitive clients unnecessarily.
@@ -10,6 +11,7 @@ This file is the single source of truth for building, reviewing, and updating HT
 - **Data Integrity & Claims:** Match headlines strictly to audited numbers (e.g., never claim "leads Tier 1" if Signature is 0.0%). Separate real-world raw counts from black-box composite scores.
 
 ## 2. Visual, Layout & Hierarchy Standards
+- **Visual-First by Default:** Maximize visual storytelling. Prefer diagrams, flowcharts, icons, side-by-side comparison cards, and visual mockups over bullet-heavy text slides whenever possible.
 - **Color Palette & Typography:** Use `Outfit` typography with pure-white slide background (`#ffffff`), `#0f172a` (navy), `#dc2626` (crimson accent), `#059669` (emerald accent), and `#e2e8f0` (subtle borders). Match container background colors seamlessly when placing logos (e.g., `#000000` hub card for black-background logos).
 - **Contrast, Visuals & Data Ordering:**
   - Pair light-mode data cards with dark-mode (`#0f172a`) visual proof/UI mockup cards (such as Ch 03 simulated `腾讯元宝` and `豆包` chat cards).
