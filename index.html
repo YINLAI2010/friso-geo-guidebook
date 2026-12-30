@@ -252,6 +252,21 @@
       animation: fadeUpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
     }
 
+    /* Chapter Divider 1s Typewriter Subtitle & Quick Fade-Up */
+    @keyframes chCaretBlink {
+      0%, 100% { border-color: #dc2626; }
+      50% { border-color: transparent; }
+    }
+    .ch-typing {
+      border-right: 2px solid #dc2626;
+      padding-right: 3px;
+      animation: chCaretBlink 0.65s step-end infinite;
+    }
+    .chapter-slide.active .chapter-num,
+    .chapter-slide.active h2 {
+      animation: fadeUpIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
@@ -289,6 +304,8 @@
       .s23-msg { opacity: 1 !important; transform: none !important; transition: none !important; }
       .s2-step, .s7-row { opacity: 1 !important; transform: none !important; transition: none !important; }
       .s3-anim-header, .s3-anim-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .ch-typing { border-right: none !important; padding-right: 0 !important; animation: none !important; }
+      .chapter-slide .chapter-num, .chapter-slide h2 { opacity: 1 !important; transform: none !important; animation: none !important; }
       #s2ProgressLine { width: 100% !important; transition: none !important; }
       .gem-step { opacity: 1 !important; transform: none !important; }
       .friso-blink-active { animation: none !important; opacity: 0.75 !important; }
@@ -2179,6 +2196,7 @@
       document.getElementById('btnNext').disabled = current === slides.length - 1;
       animateCountUps(slides[current]);
       animateBars(slides[current]);
+      runChapterTypewriter(slides[current]);
       if (slides[current].dataset.slide === '2') { animateSlide2Timeline(slides[current]); }
       if (slides[current].dataset.slide === '7') { animateSlide7Rows(slides[current]); }
       if (slides[current].dataset.slide === '6') { runGeminiLoop(); } else { clearGemTimers(); }
@@ -2407,6 +2425,47 @@
         });
       });
     }
+
+    // Chapter Divider (Ch 01-08) 1-Second Typewriter Subtitle
+    let chTypingTimer = null;
+    let chCaretTimer = null;
+
+    function clearChapterTyping() {
+      if (chTypingTimer) { clearInterval(chTypingTimer); chTypingTimer = null; }
+      if (chCaretTimer) { clearTimeout(chCaretTimer); chCaretTimer = null; }
+      document.querySelectorAll('.chapter-slide p[data-fulltext]').forEach(el => {
+        el.classList.remove('ch-typing');
+        el.textContent = el.dataset.fulltext;
+      });
+    }
+
+    function runChapterTypewriter(slideEl) {
+      clearChapterTyping();
+      if (!slideEl || !slideEl.classList.contains('chapter-slide')) return;
+      const sub = slideEl.querySelector('p');
+      if (!sub) return;
+      if (!sub.dataset.fulltext) {
+        sub.dataset.fulltext = sub.textContent;
+      }
+      const full = sub.dataset.fulltext;
+      sub.textContent = '';
+      sub.classList.add('ch-typing');
+      const stepMs = Math.max(8, 1000 / Math.max(full.length, 1));
+      let i = 0;
+      chTypingTimer = setInterval(() => {
+        sub.textContent = full.slice(0, ++i);
+        if (i >= full.length) {
+          clearInterval(chTypingTimer);
+          chTypingTimer = null;
+          chCaretTimer = setTimeout(() => {
+            sub.classList.remove('ch-typing');
+            chCaretTimer = null;
+          }, 500);
+        }
+      }, stepMs);
+    }
+
+    window.addEventListener('beforeprint', clearChapterTyping);
 
     // Initialize
     goToSlide(0);
