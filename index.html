@@ -358,7 +358,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2136 · 345e01b</span><span>1 / 41</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2143 · c028eb1</span><span>1 / 41</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1438,50 +1438,72 @@
             <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider">PRIORITY ORDER: Pillar 2 (Stop Leakage) → Pillar 3 (Own IgG) → Pillar 1 (Grow Discovery)</div>
           </div>
 
-          <!-- Center Visual: Slide 26 Webpage Card + 3 Pop-Up Callouts with Border-Anchored Leader Lines -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            <!-- Left: Webpage Mockup Card -->
-            <div class="md:col-span-6 flex flex-col">
-              <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-md flex flex-col flex-1">
-                <div class="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200 shrink-0">
-                  <span class="w-2.5 h-2.5 rounded-full bg-red-400 inline-block"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-                  <span class="ml-2 px-3 py-0.5 rounded-full bg-white border border-gray-200 text-[10px] text-gray-600 font-medium">friso.com.hk/friso-signature</span>
-                </div>
-                <div class="relative flex-1 min-h-[242px] bg-cover bg-center" style="background-image: url('./assets/friso-signature-hero.jpg');">
-                  <div class="absolute inset-0 bg-black/10"></div>
-                  <!-- Subtle Anchor Dots inside Webpage -->
-                  <span class="hidden md:block absolute top-[18%] right-3 w-2.5 h-2.5 rounded-full bg-[#dc2626] ring-2 ring-white shadow"></span>
-                  <span class="hidden md:block absolute top-[50%] right-3 w-2.5 h-2.5 rounded-full bg-[#dc2626] ring-2 ring-white shadow"></span>
-                  <span class="hidden md:block absolute top-[82%] right-3 w-2.5 h-2.5 rounded-full bg-[#94a3b8] ring-2 ring-white shadow"></span>
+          <!-- Center Visual: 3-Row Synchronized CSS Grid (Webpage Band -> Connector -> Pillar Card) -->
+          <div class="grid grid-cols-1 md:grid-cols-[1.05fr_36px_1fr] gap-y-2.5 items-center">
+            <!-- Row 1, Col 1: Band 1 (Hero / Product Identity) inside Browser Frame -->
+            <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-sm">
+              <div class="bg-gray-100 px-3 py-1 flex items-center gap-1.5 border-b border-gray-200">
+                <span class="w-2 h-2 rounded-full bg-red-400 inline-block"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                <span class="ml-2 px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-[9.5px] text-gray-600 font-medium">friso.com.hk/friso-signature</span>
+              </div>
+              <div class="p-2.5 flex items-center gap-3 bg-gradient-to-r from-[#2b1a14] to-[#1a0f0b] text-white">
+                <img src="./assets/friso-signature-hero.jpg" alt="Friso Signature Hero" class="w-16 h-12 rounded-lg object-cover border border-amber-400/30 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[9px] font-black uppercase tracking-wider text-amber-300">BAND 1 · PRODUCT IDENTITY</div>
+                  <div class="text-xs font-extrabold leading-tight">FRISO® SIGNATURE™ Stage 3</div>
+                  <div class="text-[10px] text-amber-100/90 mt-0.5">vs. Gold / Prestige / 皇家美素佳兒</div>
                 </div>
               </div>
             </div>
+            <!-- Row 1, Col 2: Connector -->
+            <div class="hidden md:flex items-center w-full">
+              <span class="w-2 h-2 rounded-full bg-[#dc2626] shrink-0 -ml-1"></span>
+              <span class="flex-1 border-t-2 border-dashed border-[#dc2626]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#dc2626] shrink-0 -mr-1"></span>
+            </div>
+            <!-- Row 1, Col 3: Pillar 2 Card -->
+            <div class="rounded-xl border-2 border-[#dc2626] bg-white p-3 pl-5 shadow-sm text-xs">
+              <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 2 | PRIORITY #1</div>
+              <div class="font-extrabold text-[#0f172a] text-sm">Clear Line Differentiation</div>
+              <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Explicitly separates Signature from legacy lines (Gold / Prestige / 皇家美素佳兒) to stop 87.4% leakage.</p>
+            </div>
 
-            <!-- Right: 3 Pop-Up Callout Cards -->
-            <div class="md:col-span-6 space-y-2.5 flex flex-col justify-between text-xs">
-              <div class="relative rounded-xl border-2 border-[#dc2626] bg-white p-3 pl-5 shadow-sm">
-                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#dc2626]"></span>
-                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
-                <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 2 | PRIORITY #1</div>
-                <div class="font-extrabold text-[#0f172a] text-sm">Clear Line Differentiation</div>
-                <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Explicitly separates Signature from legacy lines (Gold / Prestige / 皇家美素佳兒) to stop 87.4% leakage.</p>
-              </div>
-              <div class="relative rounded-xl border border-red-200 bg-red-50/40 p-3 pl-5 shadow-sm">
-                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#dc2626]"></span>
-                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
-                <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 3 | PRIORITY #2</div>
-                <div class="font-extrabold text-[#0f172a] text-sm">Active IgG Ownership</div>
-                <p class="text-gray-700 text-[11px] leading-snug mt-0.5">Pulls ~190mg active IgG/100g &amp; low-temp filtration out of tiny footnotes into AI-readable facts.</p>
-              </div>
-              <div class="relative rounded-xl border border-gray-200 bg-gray-50 p-3 pl-5 shadow-sm">
-                <span class="hidden md:block absolute -left-7 top-1/2 -translate-y-1/2 w-6 border-t-2 border-dashed border-[#94a3b8]"></span>
-                <span class="hidden md:block absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#94a3b8]"></span>
-                <div class="text-[10px] font-black text-gray-500 uppercase tracking-wider mb-0.5">PILLAR 1 | PRIORITY #3</div>
-                <div class="font-extrabold text-[#0f172a] text-sm">Clean Formula &amp; Origin</div>
-                <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Highlights 100% Dutch own-farm milk, no added sucrose, and TrackEasy traceability.</p>
-              </div>
+            <!-- Row 2, Col 1: Band 2 (Key Specs / Ingredient Block) -->
+            <div class="rounded-xl border border-gray-300 bg-white p-3 shadow-sm">
+              <div class="text-[9px] font-black uppercase tracking-wider text-[#dc2626] mb-1">BAND 2 · KEY SPECS &amp; INGREDIENTS</div>
+              <div class="text-[11px] font-bold text-[#0f172a] leading-snug">~190mg Natural Active IgG / 100g · Low-Temp Filtration · SMART IMMU™ (IgG + Lactoferrin + HMO/GOS)</div>
+            </div>
+            <!-- Row 2, Col 2: Connector -->
+            <div class="hidden md:flex items-center w-full">
+              <span class="w-2 h-2 rounded-full bg-[#dc2626] shrink-0 -ml-1"></span>
+              <span class="flex-1 border-t-2 border-dashed border-[#dc2626]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#dc2626] shrink-0 -mr-1"></span>
+            </div>
+            <!-- Row 2, Col 3: Pillar 3 Card -->
+            <div class="rounded-xl border border-red-200 bg-red-50/40 p-3 pl-5 shadow-sm text-xs">
+              <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider mb-0.5">PILLAR 3 | PRIORITY #2</div>
+              <div class="font-extrabold text-[#0f172a] text-sm">Active IgG Ownership</div>
+              <p class="text-gray-700 text-[11px] leading-snug mt-0.5">Pulls ~190mg active IgG/100g &amp; low-temp filtration out of tiny footnotes into AI-readable facts.</p>
+            </div>
+
+            <!-- Row 3, Col 1: Band 3 (Origin & Safety Footer) -->
+            <div class="rounded-xl border border-gray-300 bg-slate-50 p-3 shadow-sm">
+              <div class="text-[9px] font-black uppercase tracking-wider text-slate-500 mb-1">BAND 3 · ORIGIN &amp; SAFETY TRUST</div>
+              <div class="text-[11px] font-bold text-slate-800 leading-snug">100% Dutch Own-Farm Milk (2-hr direct) · No Added Sucrose / Vanilla · TrackEasy Farm-to-Can</div>
+            </div>
+            <!-- Row 3, Col 2: Connector -->
+            <div class="hidden md:flex items-center w-full">
+              <span class="w-2 h-2 rounded-full bg-[#94a3b8] shrink-0 -ml-1"></span>
+              <span class="flex-1 border-t-2 border-dashed border-[#94a3b8]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#94a3b8] shrink-0 -mr-1"></span>
+            </div>
+            <!-- Row 3, Col 3: Pillar 1 Card -->
+            <div class="rounded-xl border border-gray-200 bg-gray-50 p-3 pl-5 shadow-sm text-xs">
+              <div class="text-[10px] font-black text-gray-500 uppercase tracking-wider mb-0.5">PILLAR 1 | PRIORITY #3</div>
+              <div class="font-extrabold text-[#0f172a] text-sm">Clean Formula &amp; Origin</div>
+              <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Highlights 100% Dutch own-farm milk, no added sucrose, and TrackEasy traceability.</p>
             </div>
           </div>
 
