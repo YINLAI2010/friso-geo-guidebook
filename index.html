@@ -174,7 +174,13 @@
     }
     @media print {
       .bar-anim-w, .bar-anim-h { transition: none !important; }
+      .aio-toggle-btn { display: none !important; }
     }
+    @keyframes aioFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .aio-fade-in { animation: aioFadeIn 0.25s ease-out; }
 
     /* Slide 6 Gemini Chatbox Looping Animation */
     @keyframes geminiCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -440,7 +446,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.30-2339 · 4278c0c</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2026.12.31-1755 · ba52df6</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -636,8 +642,24 @@
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="6" data-title="Why AI Search Matters">
         <div>
-          <div class="eyebrow">CH 01 | WHY AI SEARCH MATTERS</div>
-          <h2 class="slide-title">FROM SEARCH LINKS TO DIRECT AI ANSWERS</h2>
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <div class="eyebrow">CH 01 | WHY AI SEARCH MATTERS</div>
+              <h2 class="slide-title mb-0">FROM SEARCH LINKS TO DIRECT AI ANSWERS</h2>
+            </div>
+            <button type="button" id="s6AioToggleBtn" onclick="toggleS6Aio()" aria-pressed="false" class="aio-toggle-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 hover:bg-gray-100 text-[11px] font-bold text-[#0f172a] transition cursor-pointer shadow-xs">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#s6SparkGrad)"/>
+                <defs>
+                  <linearGradient id="s6SparkGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2563eb"/>
+                    <stop offset="1" stop-color="#9333ea"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span id="s6AioToggleLabel">Preview Google AI Overview</span>
+            </button>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
             <!-- Left: Realistic Google Search SERP Mockup -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col justify-between">
@@ -664,8 +686,8 @@
                   <span>News</span>
                   <span>Videos</span>
                 </div>
-                <!-- SERP Results -->
-                <div class="space-y-3.5 text-left">
+                <!-- View A (Default): Traditional SERP Results -->
+                <div id="s6ViewSerp" class="space-y-3.5 text-left aio-fade-in">
                   <div>
                     <div class="flex items-center gap-2 mb-0.5">
                       <span class="w-5 h-5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold flex items-center justify-center">P</span>
@@ -700,8 +722,46 @@
                     <p class="text-[11px] text-[#4d5156] leading-snug mt-0.5">Discover Friso Signature with natural active IgG and Dutch own-farm milk to support your baby's immunity...</p>
                   </div>
                 </div>
+
+                <!-- View B (Active): Google AI Overview -->
+                <div id="s6ViewAio" class="hidden text-left aio-fade-in">
+                  <div class="rounded-xl p-3 border border-indigo-200" style="background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);">
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#s6AioGrad)"/>
+                        <defs>
+                          <linearGradient id="s6AioGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#2563eb"/>
+                            <stop offset="1" stop-color="#9333ea"/>
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                      <span class="text-[11px] font-extrabold text-[#1e3a8a]">AI Overview</span>
+                    </div>
+                    <p class="text-[11px] text-gray-800 leading-snug mb-1.5">For infant immunity in Hong Kong, parents commonly compare formulas containing HMO, lactoferrin, or natural active IgG:</p>
+                    <ul class="space-y-1 text-[10.5px] text-gray-800 pl-0.5">
+                      <li>• <strong>Wyeth / ILLUMA</strong> <span class="text-gray-500">(HMO &amp; OPN immunity focus)</span></li>
+                      <li>• <strong>Mead Johnson</strong> <span class="text-gray-500">(Lactoferrin &amp; MFGM blend)</span></li>
+                      <li>• <strong>Aptamil</strong> <span class="text-gray-500">(Prebiotic &amp; HMO support)</span></li>
+                    </ul>
+                    <div class="mt-1.5 px-2 py-1 rounded bg-white/80 border border-gray-200 text-[10px] text-gray-500 italic">
+                      Friso Signature - Not shown in this AI Overview
+                    </div>
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[9.5px] text-[#1e40af] font-semibold">
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-indigo-200">fhs.gov.hk</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-indigo-200">eugenebaby.com</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-indigo-200">watsons.com.hk</span>
+                    </div>
+                  </div>
+                  <!-- Pushed-down organic snippet -->
+                  <div class="mt-2.5 pt-2 border-t border-dashed border-gray-200 opacity-50">
+                    <div class="text-[10px] text-gray-500">https://forum.example.hk › baby-milk › comparison</div>
+                    <div class="text-xs font-medium text-[#1a0dab] truncate">Top 10 Baby Formula Brands in HK - Immunity &amp; Digestion Review</div>
+                  </div>
+                </div>
               </div>
-              <div class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
+              <div id="s6BottomResultSerp" class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
+              <div id="s6BottomResultAio" class="hidden mt-4 pt-2.5 border-t border-indigo-100 text-xs font-bold text-[#1e40af]">Result: Even without opening ChatGPT, Google automatically serves AI Overview first.</div>
             </div>
 
             <!-- Right: Dark Mode Gemini Chatbox Mockup (Animated Loop) -->
@@ -3265,6 +3325,36 @@
     // Initialize
     goToSlide(0);
     selectPipelineStep(0);
+
+    function toggleS6Aio() {
+      var serp = document.getElementById('s6ViewSerp');
+      var aio = document.getElementById('s6ViewAio');
+      var resSerp = document.getElementById('s6BottomResultSerp');
+      var resAio = document.getElementById('s6BottomResultAio');
+      var btn = document.getElementById('s6AioToggleBtn');
+      var lbl = document.getElementById('s6AioToggleLabel');
+      if (!serp || !aio || !btn) return;
+      var showAio = aio.classList.contains('hidden');
+      if (showAio) {
+        serp.classList.add('hidden');
+        aio.classList.remove('hidden');
+        if (resSerp) resSerp.classList.add('hidden');
+        if (resAio) resAio.classList.remove('hidden');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('border-gray-200', 'bg-gray-50', 'hover:bg-gray-100');
+        btn.classList.add('border-[#1a73e8]', 'bg-[#eef4ff]');
+        if (lbl) lbl.textContent = 'Back to Classic Google SERP';
+      } else {
+        aio.classList.add('hidden');
+        serp.classList.remove('hidden');
+        if (resAio) resAio.classList.add('hidden');
+        if (resSerp) resSerp.classList.remove('hidden');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('border-[#1a73e8]', 'bg-[#eef4ff]');
+        btn.classList.add('border-gray-200', 'bg-gray-50', 'hover:bg-gray-100');
+        if (lbl) lbl.textContent = 'Preview Google AI Overview';
+      }
+    }
   </script>
 </body>
 </html>
