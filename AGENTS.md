@@ -63,3 +63,6 @@ This file is the single source of truth for building, reviewing, and updating HT
   - Protect confidential proposals with a minimalist full-screen `#auth-gate` overlay using SHA-256 hash verification via `crypto.subtle.digest` (never store plaintext password in JS).
   - Default password: **`bbdo2027`** (unless specified otherwise per client).
   - Store unlock state in `sessionStorage` and hide `#auth-gate` under `@media print` (`display: none !important;`).
+- **Inline Keyword Bubbles (`.kw-bubble`):**
+  - **English AI Engine Equivalents & Product Pairs:** Always include both Chinese and English names for AI platforms (e.g., `Google AI`, `Doubao`, `Qwen`, `Yuanbao`, `Ernie`, `Quark` alongside their Chinese names), as well as core HK-CN product naming pairs (`FRISO SIGNATURE™`, `Friso Signature`, `美素佳儿签名版`, `美素佳兒簽名版`) and key brand/intent chips inside table `CORE INTENT / SAMPLE PROMPTS` columns (e.g., `Wyeth`, `ILLUMA`, `Mead Johnson`, `Friso Gold`, `Friso Prestige`, `IgG`, `HMO`, `Watsons`, `Mannings`, `HKTVmall`).
+  - **Punctuation Spacing:** Avoid awkward gaps before commas or periods immediately following a `.kw-bubble` pill.
