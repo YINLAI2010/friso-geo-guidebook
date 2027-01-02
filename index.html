@@ -394,7 +394,7 @@
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
       html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
-      .no-print { display: none !important; }
+      .no-print, #auth-gate { display: none !important; }
       .deck-viewport { display: block !important; min-height: auto !important; }
       .slide {
         display: flex !important;
@@ -465,6 +465,31 @@
   </style>
 </head>
 <body>
+  <!-- Client-Side Password Gate Overlay (Hidden on Print) -->
+  <div id="auth-gate" style="position: fixed; inset: 0; z-index: 99999; background: #0f172a; display: flex; align-items: center; justify-content: center; padding: 24px; overscroll-behavior: none;">
+    <div style="width: 100%; max-width: 380px; background: #1e293b; border: 1px solid #334155; border-top: 4px solid #dc2626; border-radius: 16px; padding: 28px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); color: #ffffff;">
+      <div style="font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #f87171; margin-bottom: 6px;">FRISO SIGNATURE | GEO SOLUTION</div>
+      <h2 style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; margin: 0 0 6px;">Confidential Access</h2>
+      <p style="font-size: 12px; color: #94a3b8; margin: 0 0 18px; line-height: 1.45;">Enter access password to view the strategic guidebook.</p>
+      <form onsubmit="return verifyAuthGate(event);" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; gap: 8px;">
+          <input id="authPasswordInput" type="password" placeholder="Enter password" autocomplete="current-password" autofocus style="flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #ffffff; font-size: 13px; outline: none;" />
+          <button type="submit" style="padding: 10px 16px; border-radius: 10px; border: none; background: #dc2626; color: #ffffff; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;">Enter</button>
+        </div>
+        <div id="authError" style="display: none; font-size: 11px; font-weight: 600; color: #fca5a5;">Incorrect password. Please try again.</div>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function() {
+      try {
+        if (sessionStorage.getItem('friso_geo_auth') === '1') {
+          var g = document.getElementById('auth-gate');
+          if (g) g.style.display = 'none';
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <div class="deck-viewport">
     <!-- TOP PROGRESS BAR (Hidden on print) -->
@@ -501,7 +526,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1345 · a06e616</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1348 · 0b43879</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3764,9 +3789,34 @@
     function toggleDrawer() { document.getElementById('slideDrawer').classList.toggle('hidden'); }
 
     document.addEventListener('keydown', e => {
+      var gate = document.getElementById('auth-gate');
+      if (gate && gate.style.display !== 'none') return;
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
     });
+
+    async function verifyAuthGate(e) {
+      if (e) e.preventDefault();
+      var input = document.getElementById('authPasswordInput');
+      var err = document.getElementById('authError');
+      var gate = document.getElementById('auth-gate');
+      if (!input || !gate) return false;
+      var val = input.value || '';
+      try {
+        var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+        var hex = Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === 'cd4050772cc7de91fa3120aa4b85e9f5b4b9253a9b6d0ef387d322a4718b6465') {
+          try { sessionStorage.setItem('friso_geo_auth', '1'); } catch (ex) {}
+          gate.style.display = 'none';
+          if (err) err.style.display = 'none';
+          return false;
+        }
+      } catch (ex) {}
+      if (err) err.style.display = 'block';
+      input.value = '';
+      input.focus();
+      return false;
+    }
 
     // Slide 4 Pipeline Step Switcher & Auto-Play
     let wfIndex = 0;
