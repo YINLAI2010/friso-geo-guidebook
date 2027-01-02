@@ -38,7 +38,7 @@ This file is the single source of truth for building, reviewing, and updating HT
 1. **HTML Balance Check:** Confirm matching `<div>` / `</div>` and `<section>` / `</section>` tag counts.
 2. **Zero Em Dashes:** Scan modified files to confirm zero em-dash (`U+2014`) characters exist.
 3. **Image & Asset Check:** Confirm zero full-resolution external third-party product/logo hotlinks remain in `index.html`; verify new assets are compressed and committed inside `assets/`.
-4. **Pagination & Navigation:** Confirm sequential slide footers (`N / total`) and bottom-right navigation total match the actual `<section>` count.
+4. **Pagination & Navigation:** Confirm sequential, unique `data-slide="1..N"` attributes, sequential slide footers (`N / total`), and bottom-right navigation total all match the actual `<section>` count.
 5. **Cross-Reference & Proofread:** Verify Table of Contents (Slide 2), chapter eyebrow labels, and cross-slide references remain accurate after any slide reordering, and check for duplicate words/typos.
 6. **Auth Gate Handler Check:** If `#auth-gate` exists in `index.html`, verify both `AUTH_HASH` and `function verifyAuthGate` are present in `<script>`.
 7. **Clean Commit & Push:** Stage only relevant files (`index.html`, `assets/`, `AGENTS.md`), commit with a descriptive message, push to `main`, and report the new commit hash.
@@ -48,6 +48,7 @@ This file is the single source of truth for building, reviewing, and updating HT
 - **Pinned Header & Footer (3-Row Flex Layout):**
   - Every content slide (excluding Cover, section dividers, and Thank You) uses `display: flex; flex-direction: column; justify-content: space-between;`.
   - `.slide-header` (eyebrow + headline + optional subhead/controls) and `.slide-footer` (`flex: 0 0 auto;`) are pinned to the top and bottom with consistent alignment.
+  - Never wrap `.slide-header` and main content inside a single `margin: auto` container (which causes headers to float down on sparse slides); always keep `<div class="slide-header">`, `<div class="slide-body">`, and `<div class="slide-footer">` as direct siblings.
 - **Centered Body (~70% Viewport Proportion):**
   - `.slide-body` (`flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center;`) keeps all main content vertically and horizontally centered in the open canvas between header and footer.
   - Target main content width/height footprint at roughly **70% of the viewport** so slides maintain generous breathing room and executive scannability.
