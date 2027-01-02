@@ -69,10 +69,24 @@
     .slide.active {
       display: flex;
     }
-    /* Vertically center main content while keeping footer at bottom */
-    .slide > div:not(.slide-footer) {
+    /* Vertically center cover/divider/thank-you slides while content slides use pinned header + centered body */
+    .slide > div:not(.slide-footer):not(.slide-header):not(.slide-body) {
       margin-top: auto;
       margin-bottom: auto;
+    }
+    .slide-header {
+      flex: 0 0 auto;
+      width: 100%;
+      padding-top: 4px;
+      padding-bottom: 10px;
+    }
+    .slide-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
     }
 
     @keyframes slideFadeIn {
@@ -400,10 +414,12 @@
         break-inside: avoid !important;
         animation: none !important;
       }
-      .slide > div:not(.slide-footer) {
+      .slide > div:not(.slide-footer):not(.slide-header):not(.slide-body) {
         margin-top: auto !important;
         margin-bottom: auto !important;
       }
+      .slide-header { flex: 0 0 auto !important; width: 100% !important; }
+      .slide-body { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important; width: 100% !important; min-height: 0 !important; }
       .slide:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
@@ -485,14 +501,16 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1342 · 4e39c07</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1345 · a06e616</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="2" data-title="Executive Agenda">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">OVERVIEW | GUIDEBOOK STRUCTURE</div>
           <h2 class="slide-title">EXECUTIVE AGENDA: CH 01–08 ROADMAP</h2>
+        </div>
+        <div class="slide-body">
           <div class="mt-8 relative s2-timeline">
             <!-- Horizontal Connecting Track + Animated Red Progress Line -->
             <div class="hidden md:block absolute top-5 left-6 right-6 h-1 bg-gray-200 rounded-full overflow-hidden">
@@ -555,12 +573,14 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="3" data-title="Why This Guidebook">
-        <div>
+        <div class="slide-header">
           <div class="s3-anim-header">
             <div class="eyebrow">OVERVIEW | WHY THIS GUIDEBOOK</div>
             <h2 class="slide-title">WHY THIS GUIDEBOOK - AND WHAT YOU GET</h2>
             <p class="text-sm text-gray-500 mt-1 mb-6">A clear, plain-English roadmap for Friso Signature across Hong Kong and Mainland China.</p>
           </div>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-5 text-xs">
             <div class="s3-anim-card s3-anim-card-1 bg-gray-50 border border-gray-200 rounded-xl p-6 shadow-sm hover:border-red-300 transition flex flex-col justify-between">
               <div>
@@ -597,7 +617,7 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="4" data-title="Database Scale & Coverage">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">OVERVIEW | DUAL-MARKET DATABASE SCALE &amp; COVERAGE</div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 class="slide-title mb-0">ROBUST EMPIRICAL FOUNDATION: <span class="text-[#E1251B]" data-countup="749606">749,606</span> RAW RECORDS &amp; 11–13 AI ENGINES</h2>
@@ -605,6 +625,8 @@
               <button onclick="togglePipelinePlay()" id="btnPipelinePlay" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-900 text-white hover:bg-gray-800">Auto-Play Pipeline</button>
             </div>
           </div>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 gap-3 mt-2">
             <!-- Header Row -->
             <div class="text-xs font-extrabold uppercase tracking-wider border border-transparent" style="display: grid; grid-template-columns: 1fr 1.35fr 1.65fr; gap: 16px; padding-left: 20px; padding-right: 20px; box-sizing: border-box;">
@@ -680,7 +702,7 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="6" data-title="Why AI Search Matters">
-        <div>
+        <div class="slide-header">
           <div class="flex items-end justify-between gap-4">
             <div>
               <div class="eyebrow">CH 01 | WHY AI SEARCH MATTERS</div>
@@ -699,6 +721,8 @@
               <span id="s6AioToggleLabel">Preview Google AI Overview</span>
             </button>
           </div>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
             <!-- Left: Realistic Google Search SERP Mockup -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-white shadow-sm flex flex-col justify-between">
@@ -891,7 +915,7 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="7" data-title="Ch 01: Human vs. AI Bot Retrieval">
-        <div>
+        <div class="slide-header">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
             <div>
               <div class="eyebrow">CH 01 | HOW AI READS YOUR SITE</div>
@@ -904,8 +928,8 @@
               <button type="button" id="s7BtnAi" onclick="setS7ArchMode('ai')" class="px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 transition">AI Bot Path</button>
             </div>
           </div>
-
-          <!-- Unified 3-Column Visual Flow -->
+        </div>
+        <div class="slide-body">
           <div class="mt-3" style="display: grid; grid-template-columns: 1fr 220px 1fr; gap: 20px; align-items: center;">
             <!-- Left: 01 | THE HUMAN VIEW (Visual UI) -->
             <div id="s7HumanCard" class="s7-arch-col p-4 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between text-xs">
@@ -1019,8 +1043,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Bottom Unified Takeaway Strip -->
           <div class="mt-4 rounded-xl bg-[#0f172a] text-white px-4 py-2.5 text-[11px] leading-snug">
             <strong class="text-red-300">KEY TAKEAWAY:</strong> Humans experience visual UI and emotion, while AI bots require structured JSON-LD and clean HTML. Edge workers serve agent-ready Markdown tables and JSON specs directly to AI crawlers without altering the human UI.
           </div>
@@ -1030,9 +1052,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="8" data-title="Ch 01: 3 Dimensions of GEO Success">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 01 | STRATEGIC FRAMEWORK</div>
           <h2 class="slide-title">3 DIMENSIONS OF GEO SUCCESS</h2>
+        </div>
+        <div class="slide-body">
           <div class="mt-4 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 items-stretch">
             <!-- Card 01 -->
             <div class="geo-card geo-card-1 p-5 rounded-2xl border border-gray-200 hover:border-[#dc2626] bg-white border-t-4 border-t-[#dc2626] shadow-sm flex flex-col justify-between text-xs">
@@ -1153,9 +1177,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="9" data-title="Commercial Urgency">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 01 | COMMERCIAL URGENCY</div>
           <h2 class="slide-title">WITHOUT GEO, YOU LOSE CONTROL OVER YOUR BRAND NARRATIVE</h2>
+        </div>
+        <div class="slide-body">
           <div class="flex flex-col md:flex-row gap-5 mt-5 items-stretch">
             <!-- Left: Risk Snapshot Panel (38%) -->
             <div class="w-full md:w-[38%] rounded-2xl bg-[#0f172a] text-white p-6 flex flex-col justify-between shadow-md">
@@ -1228,9 +1254,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="11" data-title="HK Data Cleaning">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | HK DATA CLEANING &amp; HOW WE TESTED</div>
           <h2 class="slide-title">FROM 110,191 RAW RECORDS TO ~208 VALID AI ANSWERS PER BATCH</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
             <!-- STEP 1 -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
@@ -1295,9 +1323,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="12" data-title="CN Data Cleaning">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | CN DATA CLEANING &amp; HOW WE TESTED</div>
           <h2 class="slide-title">FROM 639,415 RAW RECORDS TO 316 VALID AI ANSWERS</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
             <!-- STEP 1 -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
@@ -1365,9 +1395,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="13" data-title="3-Tier Prompt Examples">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | 3-TIER SHARE FRAMEWORK &amp; PROMPT EXAMPLES</div>
           <h2 class="slide-title">MEASURING COMMERCIAL INTENT: FROM DISCOVERY TO USP OWNERSHIP</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
               <div>
@@ -1413,9 +1445,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="14" data-title="HK AI Ecosystem Benchmark">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | HK AI ECOSYSTEM BENCHMARK (N = 1,038)</div>
           <h2 class="slide-title">HK MARKET: FRISO MASTER (11.5%) VS. FRISO SIGNATURE (1.4%)</h2>
+        </div>
+        <div class="slide-body">
           <div class="flex flex-col md:flex-row gap-8 items-stretch mt-5">
             <!-- Left Column (65%): HK Horizontal Bar Chart -->
             <div class="w-full md:w-[65%] p-6 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
@@ -1451,9 +1485,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="15" data-title="CN AI Ecosystem Benchmark">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | CN AI ECOSYSTEM BENCHMARK (N = 316)</div>
           <h2 class="slide-title">CN MARKET: 美素佳儿 (47.2%) VS. FRISO SIGNATURE (0.6%)</h2>
+        </div>
+        <div class="slide-body">
           <div class="flex flex-col md:flex-row gap-8 items-stretch mt-5">
             <!-- Left Column (65%): CN Horizontal Bar Chart -->
             <div class="w-full md:w-[65%] p-6 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
@@ -1491,10 +1527,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="16" data-title="HK TA Definition &amp; Mapping">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | HK TARGET AUDIENCE DEFINITION (N = 1,038)</div>
           <h2 class="slide-title">HK TOP 5 TA SEGMENTS &amp; HIGH-VALUE PRIORITY AUDIENCE</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 mb-3 text-[11px]">
+        </div>
+        <div class="slide-body">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 mb-3 text-[11px]">
             <div class="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200"><strong class="text-gray-900">Track A · Generic IFT Category Terms:</strong> Categorize the full IFT landscape, then recommend our priority battlefield based on market size &amp; TA closeness.</div>
             <div class="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200"><strong class="text-gray-900">Track B · Branded Terms:</strong> Map brand-specific queries, then rank prompts by commercial intent &amp; volume.</div>
           </div>
@@ -1559,10 +1597,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="17" data-title="CN TA Definition &amp; Mapping">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 02 | CN TARGET AUDIENCE DEFINITION (N = 316 | 639,415 KW)</div>
           <h2 class="slide-title">CN TOP 5 TA SEGMENTS &amp; HIGH-VALUE PRIORITY AUDIENCE</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 mb-3 text-[11px]">
+        </div>
+        <div class="slide-body">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 mb-3 text-[11px]">
             <div class="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200"><strong class="text-gray-900">Track A · Generic IFT Category Terms:</strong> Categorize the full IFT landscape, then recommend our priority battlefield based on market size &amp; TA closeness.</div>
             <div class="px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200"><strong class="text-gray-900">Track B · Branded Terms:</strong> Map brand-specific queries, then rank prompts by commercial intent &amp; volume.</div>
           </div>
@@ -1637,9 +1677,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="19" data-title="HK Core KPI Comparison">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 03 | HK CORE KPI COMPARISON (N = 1,038)</div>
           <h2 class="slide-title">FRISO SIGNATURE (<span class="text-[#E1251B]" data-countup="1.4" data-suffix="%">1.4%</span>) VS. MASTER BRAND (<span data-countup="11.5" data-suffix="%">11.5%</span>)</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
             <div class="md:col-span-2 p-6 rounded-2xl border border-gray-200 bg-gray-50">
               <div class="text-xs font-bold text-gray-500 uppercase mb-4">AI Recommendation Share by Tier (%)</div>
@@ -1682,9 +1724,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="20" data-title="HK Competitive Benchmark">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 03 | HK COMPETITIVE BENCHMARK (N = 1,038)</div>
           <h2 class="slide-title">WYETH &amp; MEAD JOHNSON LEAD CONSIDERATION; FRISO LEADS TIER 3</h2>
+        </div>
+        <div class="slide-body">
           <div class="flex items-center gap-3 mt-4">
             <div class="w-5 shrink-0 flex items-center justify-center">
               <span class="-rotate-90 whitespace-nowrap text-[10.5px] font-extrabold text-gray-600 tracking-wide">Tier 2 Consideration (%) →</span>
@@ -1728,9 +1772,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="21" data-title="CN 3-Tier Share & Lost to Older Lines">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 03 | CN 3-TIER SHARE &amp; LOST TO OLDER LINES (N = 316)</div>
           <h2 class="slide-title">TIER 3 (<span data-countup="62.0" data-suffix="%">62.0%</span>) IS 美素佳儿’S STRONGHOLD; 皇家美素佳儿 ABSORBS <span class="text-[#E1251B]" data-countup="32.0" data-suffix="%">32.0%</span></h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 items-stretch">
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50">
               <div class="text-xs font-extrabold uppercase text-gray-500 mb-4">CN Mentions Going to Older Lines: 美素佳儿 (47.2%) → Sub-Lines</div>
@@ -1800,9 +1846,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="23" data-title="HK Mentions Going to Older Lines">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 04 | DIAGNOSIS 1: MENTIONS GOING TO OLDER LINES</div>
           <h2 class="slide-title">DIAGNOSIS 1: <span class="text-[#E1251B]" data-countup="87.4" data-suffix="%">87.4%</span> OF MENTIONS GO TO LEGACY LINES (N = 119)</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5">
             <div class="md:col-span-4 p-8 rounded-2xl bg-gray-900 text-white text-center">
               <div class="text-xs font-bold uppercase text-gray-400">Friso Master Brand</div>
@@ -1824,12 +1872,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="24" data-title="Ch 04: Diagnosis 1B - Portfolio Positioning Gap">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 04 | DIAGNOSIS 1B: PORTFOLIO POSITIONING GAP</div>
           <h2 class="slide-title mb-1">PORTFOLIO BLIND SPOT: WHY AI GROUPS ALL FRISO LINES TOGETHER</h2>
           <p class="text-xs text-gray-500 mb-3">When product pages lack clear benefit-by-audience separation, AI defaults to the oldest, loudest name instead of Signature.</p>
-
-          <!-- 2-Column Visual Contrast -->
+        </div>
+        <div class="slide-body">
           <div class="mt-2" style="display: grid; grid-template-columns: 1fr 64px 1fr; gap: 16px; align-items: stretch;">
             <!-- Left Card: NOW - ALL LINES BLURRED TOGETHER -->
             <div class="flex flex-col justify-between text-xs" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px;">
@@ -1908,13 +1956,9 @@
               <p class="text-[11px] mt-3 leading-snug" style="color: #94a3b8;">Clear benefit-by-audience labels let AI confidently recommend Signature for immunity seekers.</p>
             </div>
           </div>
-
-          <!-- Single Clean Proof Line -->
           <div class="mt-2.5 px-4 py-2 rounded-xl border border-slate-200 bg-[#f8fafc] text-[11px] text-slate-700">
             <strong class="text-[#0f172a]">WHAT PARENTS ACTUALLY ASK:</strong> "IgG奶粉价格差别大，几百块和上千块的差在哪？" (Tencent Yuanbao)
           </div>
-
-          <!-- Bottom Dark Takeaway Bar -->
           <div class="mt-2 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 10px; padding: 12px 18px;">
             <strong class="text-red-300">KEY TAKEAWAY:</strong> If your own website does not clearly define who each product line is for, AI cannot separate Signature from legacy lines.
           </div>
@@ -1924,9 +1968,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="25" data-title="Ch 04: Diagnosis 3 - Tech &amp; Search Gaps">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 04 | DIAGNOSIS 2: TECHNICAL &amp; SEARCH-INTENT GAPS</div>
           <h2 class="slide-title">WHY AI CAN’T READ OUR SITE &amp; PARENTS DON’T SEARCH “IgG” YET</h2>
+        </div>
+        <div class="slide-body">
           <div class="mt-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch;">
             <!-- Left Card -->
             <div class="p-5 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#dc2626] shadow-sm flex flex-col justify-between text-xs">
@@ -1965,7 +2011,6 @@
               </div>
             </div>
           </div>
-
           <div class="mt-4 rounded-xl bg-[#0f172a] text-white px-4 py-2.5 text-xs">
             <strong class="text-red-300">NEXT -&gt; DIAGNOSIS 3: SOURCES AI TRUSTS (HK &amp; CN):</strong> Next, see which external websites AI engines already quote most in HK and Mainland China.
           </div>
@@ -1975,9 +2020,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="26" data-title="HK Sources AI Trusts">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 04 | DIAGNOSIS 3A (HK): SOURCES AI TRUSTS</div>
           <h2 class="slide-title">HIGH ORGANIC TRAFFIC DOES NOT EQUAL HIGH AI CITATION RATE</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
             <div class="space-y-2 text-xs">
               <div class="font-extrabold uppercase text-gray-500 mb-2">Unbranded Top 10 Cited Domains (Mentions)</div>
@@ -2006,9 +2053,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="27" data-title="CN Sources AI Trusts">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 04 | DIAGNOSIS 3B (CN): SOURCES AI TRUSTS</div>
           <h2 class="slide-title">E-COMMERCE TAKES 33.3%; FRISO.COM.HK BREAKS INTO CN TOP 10</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 items-stretch">
             <div class="space-y-2 text-xs">
               <div class="flex justify-between p-2 rounded bg-gray-900 text-white font-bold"><span style="display: inline-flex; align-items: center; gap: 8px;"><img src="https://www.google.com/s2/favicons?domain=jd.com&amp;sz=64" alt="" style="width: 18px; height: 18px; border-radius: 4px; object-fit: contain; flex-shrink: 0; background: #ffffff; padding: 1px;" onerror="this.style.display='none'"><span>jd.com (京东)</span></span><span>155 (26.9%)</span></div>
@@ -2043,14 +2092,15 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="29" data-title="Ch 05 - Content Message House &amp; Plan">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 05 | CONTENT MESSAGE HOUSE &amp; PRIORITY PLAN</div>
           <h2 class="slide-title">ALIGNING BRAND NARRATIVE WITH AI SEARCH INTENT</h2>
+        </div>
+        <div class="slide-body">
           <div class="mb-2.5 px-4 py-1.5 rounded-xl bg-gray-900 text-white text-[10.5px] font-bold flex flex-wrap items-center justify-between gap-2">
             <span class="text-[#FCA5A5]">CONTENT WORKFLOW (MESSAGE HOUSE FIRST):</span>
             <span>Step 1: Message House &amp; Plan  -&gt;  Step 2: Owned Media (Demo 5A)  -&gt;  Step 3: Expert Articles (Demo 5B)</span>
           </div>
-          <!-- Compact Top Roof Strip -->
           <div class="rounded-xl border-2 border-[#dc2626] bg-red-50/70 px-4 py-2 mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
               <span class="text-[10px] font-black tracking-wider text-[#dc2626] uppercase mr-2">CORE ROOF MESSAGE:</span>
@@ -2058,8 +2108,6 @@
             </div>
             <div class="text-[10px] font-black text-[#dc2626] uppercase tracking-wider">PRIORITY ORDER: Pillar 1 (Stop Leakage) → Pillar 2 (Own IgG) → Pillar 3 (Grow Discovery)</div>
           </div>
-
-          <!-- Center Visual: 3-Row Synchronized CSS Grid (Webpage Band -> Connector -> Pillar Card) -->
           <div class="grid grid-cols-1 md:grid-cols-[1.05fr_36px_1fr] gap-y-2.5 items-center">
             <!-- Row 1, Col 1: Band 1 (Hero / Product Identity) inside Browser Frame -->
             <div class="rounded-xl border border-gray-300 bg-white overflow-hidden shadow-sm">
@@ -2127,8 +2175,6 @@
               <p class="text-gray-600 text-[11px] leading-snug mt-0.5">Highlights 100% Dutch own-farm milk, no added sucrose, and TrackEasy traceability.</p>
             </div>
           </div>
-
-          <!-- Compact Foundation Bar -->
           <div class="mt-3 rounded-xl bg-gray-900 text-white px-4 py-2.5 text-[11px]">
             <strong>Foundation:</strong> Unified Entity Naming (<code>Friso Signature / 美素佳儿签名版</code>) · AI Fact Box (Demo 5A) · Expert Consensus (Demo 5B)
           </div>
@@ -2138,9 +2184,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="30" data-title="Demo 5A: Owned Media">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 05 | DEMO 5A: BRAND STORYTELLING VS. AI-READABLE FACTS</div>
           <h2 class="slide-title">KEEP THE BRAND STORY, ADD AI-READABLE FACT TAGS (JSON-LD)</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 items-stretch">
             <!-- Left Column: BEFORE - CURRENT BRAND STORYTELLING (HUMAN-ONLY) -->
             <div class="flex flex-col gap-2 h-full">
@@ -2228,7 +2276,7 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="31" data-title="Demo 5B: Interactive Simulation">
-        <div id="demo5bWrap">
+        <div class="slide-header">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -2242,15 +2290,14 @@
               <button onclick="copyDemo5bSchema()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-900 text-white hover:bg-gray-800">Copy JSON-LD</button>
             </div>
           </div>
-
-          <!-- 4-Step Interactive Consensus Flow -->
+        </div>
+        <div id="demo5bWrap" class="slide-body">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-[11px]">
             <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">01</span> Pediatric Media Column (Zero Brand Name)</div>
             <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">02</span> Educate on IgG &amp; Crowded Transit Risk</div>
             <div class="p-2 rounded-lg border bg-gray-50 font-bold"><span class="text-[#E1251B]">03</span> AI Cross-Verifies Specs &amp; Builds Consensus</div>
             <div class="p-2 rounded-lg border bg-red-50 border-red-200 font-bold"><span class="text-[#E1251B]">04</span> AI Organically Recommends Signature</div>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
             <!-- Left: Human View with 3 Sequential Fade-In Key Messages -->
             <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
@@ -2358,7 +2405,7 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="32" data-title="Ch 05: Medical Authority Network (Omnicom Health)">
-        <div>
+        <div class="slide-header">
           <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px;">
             <div>
               <div class="eyebrow">CH 05 | COMPETITIVE ADVANTAGE: MEDICAL AUTHORITY NETWORK</div>
@@ -2367,8 +2414,8 @@
             </div>
 
           </div>
-
-          <!-- Hub-and-Spoke Medical Network Diagram -->
+        </div>
+        <div class="slide-body">
           <div style="position: relative; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; overflow: hidden;">
             <!-- Connector Lines SVG -->
             <svg viewBox="0 0 1000 280" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
@@ -2423,8 +2470,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Compact Bottom Flow Bar -->
           <div class="mt-4 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 12px 18px;">
             <strong class="text-red-300">THE ADVANTAGE:</strong> Omnicom Health Network -&gt; Compliant IgG Medical Content -&gt; Published on High-Trust Sites -&gt; AI Recommends Friso Signature
           </div>
@@ -2434,9 +2479,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="33" data-title="CN Narrative & Risk Roles &amp; Next Steps">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 05 | CN NARRATIVE LABELS &amp; RISK GOVERNANCE</div>
           <h2 class="slide-title">DIFFERENTIATING SIGNATURE’S IgG STORY &amp; PROTECTING EQUITY</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
             <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50 space-y-2">
               <div class="text-xs font-extrabold uppercase text-gray-900">Tier 3 Ingredient Search Demand Pool (CN)</div>
@@ -2501,9 +2548,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="35" data-title="HK Website Checklist">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | WEBSITE CHECKLIST (HK)</div>
           <h2 class="slide-title">WEBSITE CHECKLIST: 4 QUICK FIXES ON FRISO.COM.HK</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
             <div class="p-5 rounded-xl border-2 border-[#E1251B] bg-red-50"><span class="px-2 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-bold">RED</span><h3 class="font-extrabold text-sm mt-2">Missing Product Tags (7/20)</h3><p class="text-xs text-gray-700 mt-1">Add clear tags for IgG, stage, and milk origin so AI can verify facts.</p></div>
             <div class="p-5 rounded-xl border border-amber-400 bg-amber-50"><span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">RED / AMBER</span><h3 class="font-extrabold text-sm mt-2">Hard to Quote</h3><p class="text-xs text-gray-700 mt-1">Add a clear main title and put key answers at the top of the page.</p></div>
@@ -2521,9 +2570,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="36" data-title="Ch 06: HK Partnership Plan">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | HK PARTNERSHIP PLAN</div>
           <h2 class="slide-title">HONG KONG: WHERE TO PUBLISH &amp; ALIGN PRODUCT LABELS</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5 items-stretch text-xs">
             <div class="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-between">
               <div>
@@ -2568,9 +2619,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="37" data-title="CN Website Checklist">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | CN WEBSITE CHECKLIST &amp; PLATFORM GOVERNANCE</div>
           <h2 class="slide-title">UNIFY PRODUCT NAMING (HK VS. CN) ACROSS CN AI PLATFORMS</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">01</div><h3 class="font-extrabold text-base mb-2">Clear Product Separation</h3><p class="text-xs sm:text-sm text-gray-600">Separate Friso Signature (美素佳儿签名版) from 皇家美素佳儿, 源悦 &amp; 金装 on cross-border stores and structured retail guides so CN AI stops crediting only 皇家美素佳儿.</p></div>
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">02</div><h3 class="font-extrabold text-base mb-2">100% Real AI Answers</h3><p class="text-xs sm:text-sm text-gray-600">Discard all black-box composite scores; govern strictly by raw answer retrieval, mention share, and verified citation rate (14.93-18.39 sources/response).</p></div>
@@ -2582,9 +2635,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="38" data-title="Ch 06: CN Partnership Plan">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | CN PARTNERSHIP PLAN</div>
           <h2 class="slide-title">MAINLAND CHINA: TOP AI-CITED PLATFORMS (N = 576 REAL URLS)</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 text-xs">
             <div class="p-5 rounded-2xl border-2 border-[#E1251B] bg-red-50/30 flex flex-col justify-between">
               <div>
@@ -2626,9 +2681,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="39" data-title="Ch 06: Our Data-First Approach">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | OUR DATA-FIRST APPROACH</div>
           <h2 class="slide-title">NOT GUESSWORK: HOW WE PICK WHAT TO WRITE &amp; WHERE TO PUBLISH</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-5 text-xs">
             <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50 transition-all hover:border-[#E1251B] flex flex-col justify-between">
               <div>
@@ -2687,9 +2744,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="40" data-title="Ch 06 - Prioritization &amp; Phased Timeline">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 06 | PRIORITIZATION, FIXES &amp; TIMELINE</div>
           <h2 class="slide-title">IMPACT VS. EFFORT MATRIX &amp; 3-PHASE ROLLOUT</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-2 gap-3 text-xs mt-3">
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
               <div class="text-[10px] font-black text-emerald-800 uppercase mb-1">High Impact · Low Effort - Quick Wins</div>
@@ -2741,9 +2800,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="42" data-title="Ch 07 - KPI Framework &amp; Outcomes">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 07 | KPI FRAMEWORK (PRE-MONITORING BASELINE)</div>
           <h2 class="slide-title">LINKING 3-TIER AI METRICS TO EXECUTIVE GROWTH OUTCOMES</h2>
+        </div>
+        <div class="slide-body">
           <div class="overflow-hidden rounded-xl border border-gray-200 bg-white text-xs mt-3">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -2803,9 +2864,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="43" data-title="Measurement Pillars & Roadmap">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 07 | MEASUREMENT PILLARS &amp; ROADMAP</div>
           <h2 class="slide-title">FOUR MEASUREMENT PILLARS &amp; PHASED GOVERNANCE</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
             <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">1. 3-TIER SHARE</div><p class="text-xs text-gray-600 mt-2">Track Tier 1 (0.0%), Tier 2 (0.7%), and Tier 3 (35.7%) across 4 HK AI engines.</p></div>
             <div class="p-5 rounded-xl border bg-gray-50"><div class="text-xs font-black text-[#E1251B]">2. AUTHORITY MIX</div><p class="text-xs text-gray-600 mt-2">Monitor quotes across eugenebaby.com, consumer.org.hk, fhs.gov.hk &amp; retailers.</p></div>
@@ -2832,9 +2895,11 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
       <section class="slide" data-slide="45" data-title="Ch 08: Why Us">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">CH 08 | WHY US: DIFFERENTIATING CAPABILITIES</div>
           <h2 class="slide-title">WHY BBDO WINS AGAINST OTHER GEO AGENCIES (E.G. STARCOM, GNA)</h2>
+        </div>
+        <div class="slide-body">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
             <div class="p-3.5 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#dc2626]">
               <div class="text-xl font-black text-[#dc2626] mb-1">01</div>
@@ -2881,11 +2946,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
             <section class="slide" data-slide="47" data-title="Appendix A: HK 3-Tier Demand" style="overflow: hidden;">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">APPENDIX A | HONG KONG SEARCH VOLUME BY TIER</div>
           <h2 class="slide-title mb-1">HK 3-TIER DEMAND: WHERE VOLUME SITS VS. WHERE SIGNATURE APPEARS</h2>
           <p class="text-xs text-gray-500 mb-3">Largest search pools sit in Tier 1 and Tier 2, while Friso Signature only surfaces in a niche Tier 3 immunity prompt.</p>
-
+        </div>
+        <div class="slide-body">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;">
             <!-- Card 1: Tier 1 -->
             <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #0f172a; padding: 20px 22px;">
@@ -3073,7 +3139,6 @@
               <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #fecaca; font-size: 10px; font-weight: 700; color: #dc2626;">Signature Presence: Strongest hit rate, tiny 125 vol</div>
             </div>
           </div>
-
           <div class="mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
             <strong class="text-red-300">KEY TAKEAWAY:</strong> Signature wins in &quot;friso免疫力奶粉&quot; (10/16 hits), but that pool is only 125 vol. It is missing from all high-volume Tier 1 &amp; Tier 2 topics.
           </div>
@@ -3083,11 +3148,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
             <section class="slide" data-slide="48" data-title="Appendix B: HK Content Blueprint" style="overflow: hidden;">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">APPENDIX B | HONG KONG CONTENT &amp; PLATFORM BLUEPRINT</div>
           <h2 class="slide-title mb-1">HK SAMPLE ARTICLES: 1 TARGET TOPIC PER TIER</h2>
           <p class="text-xs text-gray-500 mb-3">Actionable editorial briefs pairing high-volume HK topics with the third-party platforms AI engines trust most.</p>
-
+        </div>
+        <div class="slide-body">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;">
             <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col" style="border-top: 4px solid #0f172a; padding: 16px 20px;">
               <div style="margin-bottom: 8px;"><span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #0f172a; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">TIER 1 · Mass Market</span></div>
@@ -3192,7 +3258,6 @@
               </div>
             </div>
           </div>
-
           <div class="mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
             <strong class="text-red-300">EXECUTION NOTE:</strong> Every article uses structured headings, FAQ blocks, and consistent entity naming (&quot;FRISO SIGNATURE&quot; + &quot;~190mg active IgG/100g&quot;) for instant AI extraction.
           </div>
@@ -3202,11 +3267,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
             <section class="slide" data-slide="49" data-title="Appendix C: CN 3-Tier Demand" style="overflow: hidden;">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">APPENDIX C | MAINLAND CHINA SEARCH VOLUME BY TIER</div>
           <h2 class="slide-title mb-1">CN 3-TIER DEMAND: LEGACY ROYAL DOMINATES OVER SIGNATURE</h2>
           <p class="text-xs text-gray-500 mb-3">Daily search volume concentrates in broad discovery and legacy lines; Royal Friso outweighs Signature across all 3 tiers.</p>
-
+        </div>
+        <div class="slide-body">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;">
             <!-- Card 1: Tier 1 -->
             <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col" style="border-top: 4px solid #0f172a; padding: 20px 22px;">
@@ -3382,7 +3448,6 @@
               </div>
             </div>
           </div>
-
           <div class="mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
             <strong class="text-red-300">KEY TAKEAWAY:</strong> 147 CN keywords mention &quot;签名 / Signature&quot; yet have 0 daily search volume. Even in Tier 3 IgG prompts, Royal is cited 2.4x more often than Signature.
           </div>
@@ -3392,11 +3457,12 @@
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
             <section class="slide" data-slide="50" data-title="Appendix D: CN Content Blueprint" style="overflow: hidden;">
-        <div>
+        <div class="slide-header">
           <div class="eyebrow">APPENDIX D | MAINLAND CHINA CONTENT &amp; PLATFORM BLUEPRINT</div>
           <h2 class="slide-title mb-1">CN SAMPLE ARTICLES: 1 TARGET TOPIC PER TIER</h2>
           <p class="text-xs text-gray-500 mb-3">Tailored Mainland editorial briefs bridging broad discovery and legacy Royal traffic to Signature on CN AI-trusted domains.</p>
-
+        </div>
+        <div class="slide-body">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch;">
             <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col" style="border-top: 4px solid #0f172a; padding: 16px 20px;">
               <div style="margin-bottom: 8px;"><span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #0f172a; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">TIER 1 · Discovery</span></div>
@@ -3501,7 +3567,6 @@
               </div>
             </div>
           </div>
-
           <div class="mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
             <strong class="text-red-300">EXECUTION NOTE:</strong> Pairing CN medical Q&amp;As with JD structured guides captures both citation authority (for DeepSeek / Doubao / Yuanbao) and high-intent shopping traffic.
           </div>
