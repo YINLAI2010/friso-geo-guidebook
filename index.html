@@ -85,8 +85,14 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
       width: 100%;
       min-height: 0;
+    }
+    .slide-body > * {
+      width: clamp(min(100%, 960px), 70vw, 1280px);
+      max-width: 100%;
+      margin-inline: auto;
     }
 
     @keyframes slideFadeIn {
@@ -419,7 +425,8 @@
         margin-bottom: auto !important;
       }
       .slide-header { flex: 0 0 auto !important; width: 100% !important; }
-      .slide-body { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important; width: 100% !important; min-height: 0 !important; }
+      .slide-body { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; width: 100% !important; min-height: 0 !important; }
+      .slide-body > * { width: 100% !important; max-width: 100% !important; }
       .slide:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
@@ -715,7 +722,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1354 · 57aeb20</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1356 · 638a578</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
