@@ -202,14 +202,22 @@
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .appx-card-1, .appx-card-2, .appx-card-3 { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .appx-card-1, .appx-card-2, .appx-card-3, .appx-card-4, .appx-callout {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .appx-card-1:hover, .appx-card-2:hover, .appx-card-3:hover, .appx-card-4:hover { transform: translateY(-2px); }
     .slide.active .appx-card-1 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
-    .slide.active .appx-card-2 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
-    .slide.active .appx-card-3 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+    .slide.active .appx-card-2 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.13s both; }
+    .slide.active .appx-card-3 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.21s both; }
+    .slide.active .appx-card-4 { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.29s both; }
+    .slide.active .appx-callout { animation: appxCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
     @media print {
       .bar-anim-w, .bar-anim-h, .h-full { transition: none !important; }
       .aio-toggle-btn { display: none !important; }
-      .appx-card-1, .appx-card-2, .appx-card-3 {
+      .appx-card-1, .appx-card-2, .appx-card-3, .appx-card-4, .appx-callout {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
@@ -787,7 +795,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1407 · 7b4b65f</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1718 · e344b66</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -854,7 +862,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>2 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>2 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -898,7 +906,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>3 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>3 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -973,7 +981,7 @@
             <strong>DATA INTEGRITY NOTE:</strong> Dual-track Real-World Data standard - HK (Global AI Search + 4 Global AI Engines) &amp; CN (CN Search Demand Benchmark 639,415 raw keywords + CN AI Ecosystem Snapshot 316 raw AI responses &amp; 576 verified URLs). Zero third-party composite scores.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>4 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>4 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -983,7 +991,7 @@
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">WHAT IS GEO<br />AND WHY DOES IT MATTER?</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 01 | Why AI Search Matters: From Search Rankings to Direct AI Answers</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 01</span><span>5 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 01</span><span>5 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1196,7 +1204,7 @@
             <strong>Why Dual-Market?</strong> HK relies on Global AI engines (<span class="kw-bubble">Google AI</span>, <span class="kw-bubble">ChatGPT</span> <span class="kw-bubble">Gemini</span>), while CN operates an isolated ecosystem (<span class="kw-bubble">豆包</span> <span class="kw-bubble">DeepSeek</span> <span class="kw-bubble">腾讯元宝</span>) with distinct citation rules - requiring tailored local strategies.
           </p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>6 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>6 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1333,7 +1341,7 @@
             <strong class="text-red-300">KEY TAKEAWAY:</strong> Humans experience visual UI and emotion, while AI bots require structured JSON-LD and clean HTML. Edge workers serve agent-ready Markdown tables and JSON specs directly to AI crawlers without altering the human UI.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>7 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>7 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1458,7 +1466,7 @@
             <strong class="text-red-300">HOW THIS MAPS TO FRISO:</strong> 01 Be Recommended (Ch 03) · 02 Build Trust (Ch 04 &amp; Demo 5B) · 03 Easy for AI to Read (Demo 5A &amp; Ch 06)
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>8 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>8 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1525,7 +1533,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>9 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>9 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1535,7 +1543,7 @@
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">MARKET DATA, METHODOLOGY &amp;<br />TA INSIGHTS</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 02 | How We Tested, 3-Tier Framework &amp; Dual-Market Audience Demand (HK &amp; CN)</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 02</span><span>10 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 02</span><span>10 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1604,7 +1612,7 @@
           </div>
           <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Topics &amp; Hygiene → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038 across 5 batches / ~208 avg; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>11 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>11 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1676,7 +1684,7 @@
           </div>
           <p class="mt-3 text-[10.5px] text-gray-500"><strong>Methodology Note:</strong> Both HK and CN apply the same 3-step audit funnel (Raw Pool → Topics &amp; Hygiene → AI Engine Sampling). <strong>N</strong> = total valid AI responses audited in the final sample (HK: 1,038 across 5 batches / ~208 avg; CN: 316). Pool metrics reflect each market's native search dataset; <strong>kw</strong> = keyword count (breadth), <strong>vol</strong> = mobile daily search volume (demand).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>12 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>12 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1726,7 +1734,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>13 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>13 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1766,7 +1774,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>14 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>14 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1808,7 +1816,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>15 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>15 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1878,7 +1886,7 @@
           </div>
           <p class="mt-2.5 text-[10.5px] text-gray-500"><strong>Note:</strong> Ranks #1-#3 represent mutually exclusive prompt tiers totaling 100.0% (N = 1,038). *Rank #4 measures Friso Master Brand overlap across those tiers; Rank #5 reflects domain citation presence (watsons.com.hk, hktvmall.com, mannings.com.hk).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>16 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>16 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1948,7 +1956,7 @@
           </div>
           <p class="mt-2.5 text-[10.5px] text-gray-500"><strong>Remark:</strong> <strong>kw</strong> (Keyword Count) = number of unique long-tail search queries captured in the CN search demand pool (shows topic breadth).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>17 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>17 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -1958,7 +1966,7 @@
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">COMPETITIVE BENCHMARK &amp;<br />VISIBILITY BASELINE</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 03 | Friso Signature vs. Master Brand &amp; Key Competitors (HK &amp; CN)</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 03</span><span>18 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 03</span><span>18 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2005,7 +2013,7 @@
           </div>
           <p class="mt-4 text-[11px] text-gray-500">Engine breakdown: <span class="kw-bubble">ChatGPT</span> 4/248 (1.6%) | AI Mode 4/248 (1.6%) | AIO 4/294 (1.4%) | <span class="kw-bubble">Gemini</span> 3/248 (1.2%).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>19 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>19 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2053,7 +2061,7 @@
           </div>
           <p class="text-[11px] text-gray-500 mt-2">Bubble size = Total valid hits (N = 1,038)</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>20 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>20 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2117,7 +2125,7 @@
             </div></div>
           <p class="text-[11px] text-gray-500 mt-3"><strong>Note:</strong> HK counterpart data is on Slide 19 (3-Tier Share) and Slide 23 (Mentions Going to Older Lines).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>21 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>21 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2127,7 +2135,7 @@
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">ROOT-CAUSE DIAGNOSIS:<br />WHY AI MISSES US</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 04 | Legacy Dilution, Trusted Citations, Machine-Readability &amp; Search Gaps</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 04</span><span>22 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 04</span><span>22 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2153,7 +2161,7 @@
           </div>
           <p class="mt-5 text-xs text-gray-600">*Multi-line citations mean percentages sum &gt;100%. Takeaway: clear official product labels must direct Master Brand equity to Signature.</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>23 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>23 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2249,7 +2257,7 @@
             <strong class="text-red-300">KEY TAKEAWAY:</strong> If your own website does not clearly define who each product line is for, AI cannot separate Signature from legacy lines.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>24 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>24 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2301,7 +2309,7 @@
             <strong class="text-red-300">NEXT -&gt; DIAGNOSIS 3: SOURCES AI TRUSTS (HK &amp; CN):</strong> Next, see which external websites AI engines already quote most in HK and Mainland China.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>25 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>25 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2334,7 +2342,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>26 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>26 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2363,7 +2371,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>27 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>27 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2373,7 +2381,7 @@
           <h2 class="text-3xl sm:text-5xl font-black text-gray-900 mt-4 leading-tight">DUAL-TRACK CONTENT<br />QUALITY STANDARD</h2>
           <p class="text-base sm:text-lg text-gray-500 mt-4 font-medium">Chapter 05 | Message House, Demo 5A (AI Fact Box), Demo 5B (Expert Interviews) &amp; CN Governance</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 05</span><span>28 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 05</span><span>28 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2465,7 +2473,7 @@
             <strong>Foundation:</strong> Unified Entity Naming (<code>Friso Signature / 美素佳儿签名版</code>) · AI Fact Box (Demo 5A) · Expert Consensus (Demo 5B)
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>29 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>29 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2557,7 +2565,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>30 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>30 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2686,7 +2694,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>DEMO 5B - MOCKUP SIMULATION</span><span>31 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>DEMO 5B - MOCKUP SIMULATION</span><span>31 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2772,7 +2780,7 @@
             <strong class="text-red-300">THE ADVANTAGE:</strong> Omnicom Health Network -&gt; Compliant IgG Medical Content -&gt; Published on High-Trust Sites -&gt; AI Recommends <span class="kw-bubble">Friso Signature</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>32 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>32 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2831,7 +2839,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>33 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>33 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2841,7 +2849,7 @@
           <h2 class="text-4xl sm:text-5xl font-black text-gray-900 mt-4">WHAT WE DO FIRST: IMMEDIATE ACTION PLAN</h2>
           <p class="text-lg text-gray-500 mt-3">Chapter 06 | Quick Wins on Your Own Site, Priority Platforms &amp; 3-Phase Rollout</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 06</span><span>34 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 06</span><span>34 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2863,7 +2871,7 @@
           </div>
           <p class="mt-3 text-[11px] text-gray-500"><strong>Bonus CN Impact:</strong> Fixing <code>friso.com.hk</code> also helps Mainland China, where it already appears in AI's Top 10 cited sites (14 hits vs. <code>frisobaby.com</code> at 7).</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>35 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>35 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2912,7 +2920,7 @@
             <strong>Benchmark Only (Non-Commercial):</strong> <code>fhs.gov.hk</code> &amp; <code>consumer.org.hk</code> - use their clear, factual tone as our content quality bar.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>36 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>36 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2928,7 +2936,7 @@
             <div class="p-6 rounded-2xl border border-gray-900 bg-gray-900 text-white"><div class="text-xs font-black text-[#FCA5A5] mb-2">03</div><h3 class="font-extrabold text-base mb-2">Implementation Monitoring</h3><p class="text-xs sm:text-sm text-gray-300">Activate continuous prompt &amp; URL citation tracking across <span class="kw-bubble">豆包</span> <span class="kw-bubble">通义千问</span> <span class="kw-bubble">腾讯元宝</span> <span class="kw-bubble">DeepSeek</span> <span class="kw-bubble">文心一言</span> <span class="kw-bubble">Kimi</span> &amp; <span class="kw-bubble">夸克</span> upon execution sign-off.</p></div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>37 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>37 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2974,7 +2982,7 @@
             <strong>KEY INSIGHT:</strong> <code>friso.com.hk</code> already appears 14 times (Top 10 in CN), yet 0 cited links are Signature pages. Fixing our own HK pages boosts CN AI visibility too.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>38 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>38 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3037,7 +3045,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>39 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>39 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3083,7 +3091,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>40 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>40 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3093,7 +3101,7 @@
           <h2 class="text-4xl sm:text-5xl font-black text-gray-900 mt-4">HOW WE MEASURE &amp; NEXT STEPS</h2>
           <p class="text-lg text-gray-500 mt-3">Chapter 07 | 4 Simple Metrics, Audit vs. Next Phase &amp; Governance</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 07</span><span>41 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 07</span><span>41 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3157,7 +3165,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>42 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>42 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3178,7 +3186,7 @@
             <div class="p-5 rounded-xl bg-gray-900 text-white"><div class="text-xs font-black uppercase text-gray-300">Next: Implementation Phase</div><p class="text-xs text-gray-300 mt-1">Continuous automated tracking, website AI labels, ABV integration &amp; CN Local AI monitoring.</p></div>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>43 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>43 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3188,7 +3196,7 @@
           <h2 class="text-4xl sm:text-5xl font-black text-gray-900 mt-4">WHY WORK WITH US</h2>
           <p class="text-lg text-gray-500 mt-3">Chapter 08 | 5 Reasons Our Team Can Deliver in HK &amp; Mainland China</p>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 08</span><span>44 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CHAPTER 08</span><span>44 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3228,7 +3236,7 @@
             <p class="leading-relaxed md:border-l md:border-slate-700 md:pl-3" style="color: #e2e8f0;">Already running in production for active enterprise clients, including semi-public organizations, leading hospitality groups, and global beverage brands.</p>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>45 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>45 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -3239,11 +3247,11 @@
           <p class="text-lg text-gray-600 font-medium mb-6">Friso Signature | Global GEO Audit &amp; Strategic Guidebook</p>
           <div class="inline-block px-5 py-2 rounded-full bg-gray-900 text-white text-xs font-bold tracking-widest uppercase">Q&amp;A &amp; Next Steps · Prepared by BBDO</div>
         </div>
-        <div class="slide-footer"><span class="whitespace-nowrap">FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span class="whitespace-nowrap">CONFIDENTIAL - AUDIT SNAPSHOT</span><span class="whitespace-nowrap">46 / 50</span></div>
+        <div class="slide-footer"><span class="whitespace-nowrap">FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span class="whitespace-nowrap">CONFIDENTIAL - AUDIT SNAPSHOT</span><span class="whitespace-nowrap">46 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
-            <section class="slide" data-slide="47" data-title="Appendix A: HK 3-Tier Demand" style="overflow: hidden;">
+      <section class="slide" data-slide="47" data-title="Appendix A: HK 3-Tier Demand" style="overflow: hidden;">
         <div class="slide-header">
           <div class="eyebrow">APPENDIX A | HONG KONG SEARCH VOLUME BY TIER</div>
           <h2 class="slide-title mb-1">HK 3-TIER DEMAND: WHERE VOLUME SITS VS. WHERE SIGNATURE APPEARS</h2>
@@ -3441,11 +3449,11 @@
             <strong class="text-red-300">KEY TAKEAWAY:</strong> Signature wins in &quot;friso免疫力奶粉&quot; (10/16 hits), but that pool is only 125 vol. It is missing from all high-volume Tier 1 &amp; Tier 2 topics.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>47 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>47 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
-            <section class="slide" data-slide="48" data-title="Appendix B: HK Content Blueprint" style="overflow: hidden;">
+      <section class="slide" data-slide="48" data-title="Appendix B: HK Content Blueprint" style="overflow: hidden;">
         <div class="slide-header">
           <div class="eyebrow">APPENDIX B | HONG KONG CONTENT &amp; PLATFORM BLUEPRINT</div>
           <h2 class="slide-title mb-1">HK SAMPLE ARTICLES: 1 TARGET TOPIC PER TIER</h2>
@@ -3560,11 +3568,11 @@
             <strong class="text-red-300">EXECUTION NOTE:</strong> Every article uses structured headings, FAQ blocks, and consistent entity naming (&quot;<span class="kw-bubble">FRISO SIGNATURE</span>&quot; + &quot;~190mg active IgG/100g&quot;) for instant AI extraction.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>48 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>48 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
-            <section class="slide" data-slide="49" data-title="Appendix C: CN 3-Tier Demand" style="overflow: hidden;">
+      <section class="slide" data-slide="49" data-title="Appendix C: CN 3-Tier Demand" style="overflow: hidden;">
         <div class="slide-header">
           <div class="eyebrow">APPENDIX C | MAINLAND CHINA SEARCH VOLUME BY TIER</div>
           <h2 class="slide-title mb-1">CN 3-TIER DEMAND: LEGACY ROYAL DOMINATES OVER SIGNATURE</h2>
@@ -3750,11 +3758,11 @@
             <strong class="text-red-300">KEY TAKEAWAY:</strong> 147 CN keywords mention &quot;签名 / Signature&quot; yet have 0 daily search volume. Even in Tier 3 IgG prompts, Royal is cited 2.4x more often than Signature.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>49 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>49 / 52</span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
-            <section class="slide" data-slide="50" data-title="Appendix D: CN Content Blueprint" style="overflow: hidden;">
+      <section class="slide" data-slide="50" data-title="Appendix D: CN Content Blueprint" style="overflow: hidden;">
         <div class="slide-header">
           <div class="eyebrow">APPENDIX D | MAINLAND CHINA CONTENT &amp; PLATFORM BLUEPRINT</div>
           <h2 class="slide-title mb-1">CN SAMPLE ARTICLES: 1 TARGET TOPIC PER TIER</h2>
@@ -3869,14 +3877,220 @@
             <strong class="text-red-300">EXECUTION NOTE:</strong> Pairing CN medical Q&amp;As with JD structured guides captures both citation authority (for <span class="kw-bubble">DeepSeek</span> / <span class="kw-bubble">Doubao</span> / <span class="kw-bubble">Yuanbao</span>) and high-intent shopping traffic.
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>50 / 50</span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>50 / 52</span></div>
+      </section>
+
+      <!-- SLIDE 2: EXECUTIVE AGENDA -->
+            <section class="slide" data-slide="51" data-title="Appendix E: CN Prompt Priority" style="overflow: hidden;">
+        <div class="slide-header">
+          <div class="eyebrow">APPENDIX E | CN CROSS-CHECK (AIBASE, N = 80)</div>
+          <h2 class="slide-title mb-1">CN PROMPT PRIORITY: HIGH-EXPOSURE GAPS &amp; LOW-EXPOSURE QUICK WINS</h2>
+          <p class="text-xs text-gray-500">External single-day snapshot (8 CN platforms, 10 prompts, 2027-01-02) mapped by Exposure vs. Average Rank to sequence 2027 content priorities.</p>
+          <p class="text-[10.5px] text-slate-400 font-semibold mt-1">External Cross-Check: AIBase single-day snapshot (8 CN platforms, 10 prompts, N=80, 2027-01-02) - separate from our primary CN N=316 audit.</p>
+        </div>
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch;">
+            <!-- Card 1: P1 -->
+            <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #dc2626; padding: 18px 20px;">
+              <div>
+                <div style="margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">P1 · IMPORTANT</span>
+                </div>
+                <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Push High-Exposure Prompts to Top 2</div>
+                <p style="font-size: 10.5px; color: #475569; line-height: 1.4; margin-bottom: 10px;">High exposure (&ge;72.5% avg) but average rank sits behind #1.8. Closest lever for immediate Top-2 conversion.</p>
+                <div class="space-y-2">
+                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q4</span> 荷兰奶粉品牌排行榜
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #b91c1c; font-variant-numeric: tabular-nums;">100.0% exp | Avg #2.4</div>
+                </div>
+                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q5</span> 2026年高端免疫力配方奶粉有哪些
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #b91c1c; font-variant-numeric: tabular-nums;">100.0% exp | Avg #2.9</div>
+                </div>
+                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q6</span> 含免疫球蛋白IgG的婴幼儿奶粉品牌推荐
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #b91c1c; font-variant-numeric: tabular-nums;">87.5% exp | Avg #1.9</div>
+                </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: P2 -->
+            <div class="appx-card-2 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #3b82f6; padding: 18px 20px;">
+              <div>
+                <div style="margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">P2 · URGENT</span>
+                </div>
+                <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Scale Coverage on #1-Ranked Prompts</div>
+                <p style="font-size: 10.5px; color: #475569; line-height: 1.4; margin-bottom: 10px;">Ranks #1-#1.5 when mentioned, but low exposure means most CN platforms miss the answer entirely.</p>
+                <div class="space-y-2">
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q9</span> 乳铁蛋白奶粉和IgG奶粉哪个好
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #1e40af; font-variant-numeric: tabular-nums;">12.5% exp | Avg #1.0</div>
+                </div>
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q10</span> 原装进口和国内分装奶粉怎么区分
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #1e40af; font-variant-numeric: tabular-nums;">12.5% exp | Avg #1.0</div>
+                </div>
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q8</span> 宝宝免疫力差的奶粉怎么选
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #1e40af; font-variant-numeric: tabular-nums;">50.0% exp | Avg #1.5</div>
+                </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: P3 -->
+            <div class="appx-card-3 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #0f172a; padding: 18px 20px;">
+              <div>
+                <div style="margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #0f172a; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">P3 · MAINTAIN</span>
+                </div>
+                <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">Defend Core Stronghold</div>
+                <p style="font-size: 10.5px; color: #475569; line-height: 1.4; margin-bottom: 10px;">100% exposure and #1.1-#1.5 average rank; defend with weekly tracking and consistent schema.</p>
+                <div class="space-y-2">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q1</span> 荷兰自家牧场奶源奶粉有哪些品牌
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #475569; font-variant-numeric: tabular-nums;">100.0% exp | Avg #1.1</div>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q2</span> 荷兰原装进口婴幼儿奶粉品牌推荐
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #475569; font-variant-numeric: tabular-nums;">100.0% exp | Avg #1.4</div>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 10px;">
+                  <div style="font-size: 11px; font-weight: 700; color: #0f172a; line-height: 1.35; margin-bottom: 3px;">
+                    <span class="kw-bubble">Q3</span> 荷兰进口奶粉哪个牌子好
+                  </div>
+                  <div style="font-size: 10px; font-weight: 700; color: #475569; font-variant-numeric: tabular-nums;">100.0% exp | Avg #1.5</div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="appx-callout mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
+            <strong class="text-red-300">ACTION ORDER:</strong> Close P1 ranking gaps (Q4, Q5, Q6) first -&gt; Expand P2 platform reach (Q8, Q9, Q10) across low-coverage engines -&gt; Defend P3 heritage strongholds (Q1-Q3).
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>51 / 52</span></div>
+      </section>
+
+      <!-- SLIDE 2: EXECUTIVE AGENDA -->
+            <section class="slide" data-slide="52" data-title="Appendix F: CN Sentiment Risk Radar" style="overflow: hidden;">
+        <div class="slide-header">
+          <div class="eyebrow">APPENDIX F | CN SENTIMENT RISK RADAR (AIBASE, N = 80)</div>
+          <h2 class="slide-title mb-1">FOUR NEGATIVE NARRATIVES TO COUNTER ON HIGH-RANKING CN PROMPTS</h2>
+          <p class="text-xs text-gray-500">High-exposure prompts surfacing safety, price, and experience concerns require proactive compliant content to protect trust.</p>
+          <p class="text-[10.5px] text-slate-400 font-semibold mt-1">External Cross-Check: AIBase single-day snapshot (8 CN platforms, 10 prompts, N=80, 2027-01-02) - separate from our primary CN N=316 audit.</p>
+        </div>
+        <div class="slide-body">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; align-items: stretch;">
+            <div class="appx-card-1 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #dc2626; padding: 15px 18px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 2px 9px; border-radius: 9999px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">CRITICAL · SAFETY</span>
+                  <span style="font-size: 10px; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums;">100.0% exp | Avg #2.4</span>
+                </div>
+                <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+                  <span class="kw-bubble">Q4</span> 荷兰奶粉品牌排行榜
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; margin-bottom: 7px;">
+                  <div style="font-size: 8.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Flagged Narrative</div>
+                  <div style="font-size: 11px; font-weight: 700; color: #b91c1c; margin-top: 2px;"><span class="kw-bubble">Frisolac Prestige</span> 1段特定批次铅可能超标</div>
+                </div>
+              </div>
+              <div style="padding-top: 6px; border-top: 1px solid #f1f5f9;">
+                <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.04em;">Recommended Counter-Action</div>
+                <p style="font-size: 10.5px; color: #334155; line-height: 1.38; margin-top: 2px;">Publish transparent QC testing reports, batch traceability guides, and expert-reviewed safety FAQs via high-trust medical/news channels (39健康网, Omnicom Health).</p>
+              </div>
+            </div>
+            <div class="appx-card-2 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #d97706; padding: 15px 18px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 2px 9px; border-radius: 9999px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">HIGH · PRICE PERCEPTION</span>
+                  <span style="font-size: 10px; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums;">100.0% exp | Avg #2.9</span>
+                </div>
+                <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+                  <span class="kw-bubble">Q5</span> 2026年高端免疫力配方奶粉有哪些
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; margin-bottom: 7px;">
+                  <div style="font-size: 8.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Flagged Narrative</div>
+                  <div style="font-size: 11px; font-weight: 700; color: #b91c1c; margin-top: 2px;">价格偏高 / 偶有日期争议</div>
+                </div>
+              </div>
+              <div style="padding-top: 6px; border-top: 1px solid #f1f5f9;">
+                <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.04em;">Recommended Counter-Action</div>
+                <p style="font-size: 10.5px; color: #334155; line-height: 1.38; margin-top: 2px;">Anchor value around <span class="kw-bubble">~190mg active IgG/100g</span> and low-temp filtration; add clear production-date verification FAQs.</p>
+              </div>
+            </div>
+            <div class="appx-card-3 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #0f172a; padding: 15px 18px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 2px 9px; border-radius: 9999px; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">MEDIUM · PRICE / VALUE</span>
+                  <span style="font-size: 10px; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums;">87.5% exp | Avg #1.9</span>
+                </div>
+                <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+                  <span class="kw-bubble">Q6</span> 含免疫球蛋白IgG的婴幼儿奶粉品牌推荐
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; margin-bottom: 7px;">
+                  <div style="font-size: 8.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Flagged Narrative</div>
+                  <div style="font-size: 11px; font-weight: 700; color: #b91c1c; margin-top: 2px;">价格较高约 700+/800g</div>
+                </div>
+              </div>
+              <div style="padding-top: 6px; border-top: 1px solid #f1f5f9;">
+                <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.04em;">Recommended Counter-Action</div>
+                <p style="font-size: 10.5px; color: #334155; line-height: 1.38; margin-top: 2px;">Reinforce ingredient-per-gram comparison tables and highlight official member/bundle savings on structured retail guides.</p>
+              </div>
+            </div>
+            <div class="appx-card-4 rounded-2xl border border-[#e2e8f0] bg-white shadow-sm flex flex-col justify-between" style="border-top: 4px solid #3b82f6; padding: 15px 18px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <span style="display: inline-block; padding: 2px 9px; border-radius: 9999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;">MEDIUM · EXPERIENCE</span>
+                  <span style="font-size: 10px; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums;">100.0% exp | Avg #1.5</span>
+                </div>
+                <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+                  <span class="kw-bubble">Q3</span> 荷兰进口奶粉哪个牌子好
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; margin-bottom: 7px;">
+                  <div style="font-size: 8.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em;">Flagged Narrative</div>
+                  <div style="font-size: 11px; font-weight: 700; color: #b91c1c; margin-top: 2px;">个体排便差异仍存在</div>
+                </div>
+              </div>
+              <div style="padding-top: 6px; border-top: 1px solid #f1f5f9;">
+                <div style="font-size: 8.5px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.04em;">Recommended Counter-Action</div>
+                <p style="font-size: 10.5px; color: #334155; line-height: 1.38; margin-top: 2px;">Provide balanced, pediatrician-aligned feeding transition guidance to set realistic expectations and prevent negative sentiment drift.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="appx-callout mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
+            <strong class="text-red-300">WHY IT MATTERS:</strong> Negative claims appearing inside Top-3 AI answers directly erode conversion. Pair P1 content pushes (Appendix E) with proactive factual counter-content.
+          </div>
+        </div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>52 / 52</span></div>
       </section>
     </main>
 
     <!-- BOTTOM-RIGHT NAVIGATION CONTROLS (Hidden on Print) -->
     <div class="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-white/95 backdrop-blur border border-gray-200 shadow-lg rounded-2xl p-2">
       <button onclick="toggleDrawer()" class="px-3 py-2 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-100" title="Slide Overview">
-        <span id="slideCounter">1 / 50</span>
+        <span id="slideCounter">1 / 52</span>
       </button>
       <button onclick="prevSlide()" id="btnPrev" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gray-100 text-gray-900 hover:bg-gray-200 disabled:opacity-40">← Previous</button>
       <button onclick="nextSlide()" id="btnNext" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#E1251B] text-white hover:bg-red-700 disabled:opacity-40">Next →</button>
@@ -3886,7 +4100,7 @@
     <div id="slideDrawer" class="no-print hidden fixed inset-0 bg-black/40 z-50 flex justify-end" onclick="if(event.target===this) toggleDrawer()">
       <div class="w-80 max-w-[90vw] bg-white h-full p-5 overflow-y-auto shadow-2xl">
         <div class="flex justify-between items-center mb-4 pb-3 border-b">
-          <h3 class="text-sm font-black uppercase">Slides (1–50)</h3>
+          <h3 class="text-sm font-black uppercase">Slides (1–52)</h3>
           <button onclick="toggleDrawer()" class="text-xs font-bold px-2 py-1 rounded bg-gray-100">Close</button>
         </div>
         <div id="drawerList" class="space-y-1 text-xs"></div>
