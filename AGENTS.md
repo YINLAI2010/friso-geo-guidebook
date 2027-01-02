@@ -40,7 +40,8 @@ This file is the single source of truth for building, reviewing, and updating HT
 3. **Image & Asset Check:** Confirm zero full-resolution external third-party product/logo hotlinks remain in `index.html`; verify new assets are compressed and committed inside `assets/`.
 4. **Pagination & Navigation:** Confirm sequential slide footers (`N / total`) and bottom-right navigation total match the actual `<section>` count.
 5. **Cross-Reference & Proofread:** Verify Table of Contents (Slide 2), chapter eyebrow labels, and cross-slide references remain accurate after any slide reordering, and check for duplicate words/typos.
-6. **Clean Commit & Push:** Stage only relevant files (`index.html`, `assets/`, `AGENTS.md`), commit with a descriptive message, push to `main`, and report the new commit hash.
+6. **Auth Gate Handler Check:** If `#auth-gate` exists in `index.html`, verify both `AUTH_HASH` and `function verifyAuthGate` are present in `<script>`.
+7. **Clean Commit & Push:** Stage only relevant files (`index.html`, `assets/`, `AGENTS.md`), commit with a descriptive message, push to `main`, and report the new commit hash.
 
 ## Default Presentation & Layout Standards (All Future HTML Decks)
 
@@ -63,6 +64,7 @@ This file is the single source of truth for building, reviewing, and updating HT
   - Protect confidential proposals with a minimalist full-screen `#auth-gate` overlay using SHA-256 hash verification via `crypto.subtle.digest` (never store plaintext password in JS).
   - Default password: **`bbdo2027`** (unless specified otherwise per client).
   - Store unlock state in `sessionStorage` and hide `#auth-gate` under `@media print` (`display: none !important;`).
+  - Ensure the JS handler (`function verifyAuthGate` and `AUTH_HASH`) is injected alongside the `#auth-gate` HTML; when automating insertion, guard on `function verifyAuthGate` (not bare `verifyAuthGate`, which already matches `onsubmit="return verifyAuthGate(event);"`).
 - **Inline Keyword Bubbles (`.kw-bubble`):**
   - **English AI Engine Equivalents & Product Pairs:** Always include both Chinese and English names for AI platforms (e.g., `Google AI`, `Doubao`, `Qwen`, `Yuanbao`, `Ernie`, `Quark` alongside their Chinese names), as well as core HK-CN product naming pairs (`FRISO SIGNATURE™`, `Friso Signature`, `美素佳儿签名版`, `美素佳兒簽名版`) and key brand/intent chips inside table `CORE INTENT / SAMPLE PROMPTS` columns (e.g., `Wyeth`, `ILLUMA`, `Mead Johnson`, `Friso Gold`, `Friso Prestige`, `IgG`, `HMO`, `Watsons`, `Mannings`, `HKTVmall`).
   - **Punctuation Spacing:** Avoid awkward gaps before commas or periods immediately following a `.kw-bubble` pill.
