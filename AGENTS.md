@@ -41,3 +41,25 @@ This file is the single source of truth for building, reviewing, and updating HT
 4. **Pagination & Navigation:** Confirm sequential slide footers (`N / total`) and bottom-right navigation total match the actual `<section>` count.
 5. **Cross-Reference & Proofread:** Verify Table of Contents (Slide 2), chapter eyebrow labels, and cross-slide references remain accurate after any slide reordering, and check for duplicate words/typos.
 6. **Clean Commit & Push:** Stage only relevant files (`index.html`, `assets/`, `AGENTS.md`), commit with a descriptive message, push to `main`, and report the new commit hash.
+
+## Default Presentation & Layout Standards (All Future HTML Decks)
+
+- **Pinned Header & Footer (3-Row Flex Layout):**
+  - Every content slide (excluding Cover, section dividers, and Thank You) uses `display: flex; flex-direction: column; justify-content: space-between;`.
+  - `.slide-header` (eyebrow + headline + optional subhead/controls) and `.slide-footer` (`flex: 0 0 auto;`) are pinned to the top and bottom with consistent alignment.
+- **Centered Body (~70% Viewport Proportion):**
+  - `.slide-body` (`flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center;`) keeps all main content vertically and horizontally centered in the open canvas between header and footer.
+  - Target main content width/height footprint at roughly **70% of the viewport** so slides maintain generous breathing room and executive scannability.
+- **Default Minimalist Animations (Print-Safe):**
+  - Every slide includes subtle staggered entrance animations on `.slide-body` children (`opacity: 0 -> 1`, `translateY(14px) -> 0`, `0.45s cubic-bezier(0.22, 1, 0.36, 1)`, `60ms-90ms` stagger capped under `0.6s`).
+  - Progress bars animate `width: 0% -> target%`; cards get subtle hover lift (`translateY(-2px)`).
+  - Include `backface-visibility: hidden; -webkit-backface-visibility: hidden;` for macOS Safari stability.
+  - Mandatory `@media print` override: force `animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important;` so static PDF exports capture final states cleanly.
+- **macOS & 4K Display Support:**
+  - Prevent macOS trackpad bounce (`overscroll-behavior: none;`), avoid `scroll-snap-type: y mandatory`, and throttle custom `wheel` listeners (~600-800ms lock, ignore `Math.abs(deltaY) < 30`).
+  - Use `100dvh` with `100vh` fallback.
+  - Include `@media screen` proportional scaling for **2K (`min-width: 2200px`)** and **4K (`min-width: 3000px`)** displays so content fills the 16:9 frame crisply without affecting standard laptops or `@media print`.
+- **Default Client-Side Password Gate:**
+  - Protect confidential proposals with a minimalist full-screen `#auth-gate` overlay using SHA-256 hash verification via `crypto.subtle.digest` (never store plaintext password in JS).
+  - Default password: **`bbdo2027`** (unless specified otherwise per client).
+  - Store unlock state in `sessionStorage` and hide `#auth-gate` under `@media print` (`display: none !important;`).
