@@ -25,10 +25,12 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      height: 100%;
       background-color: #FFFFFF;
       color: var(--charcoal);
       font-family: 'Outfit', 'PingFang HK', 'PingFang TC', 'PingFang SC', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
       overscroll-behavior: none;
       overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
@@ -44,8 +46,9 @@
     /* Slide System */
     .deck-viewport {
       width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
       overscroll-behavior-y: none;
       display: flex;
       flex-direction: column;
@@ -55,10 +58,13 @@
     .slide {
       display: none;
       flex: 1;
+      min-height: 0;
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
       padding: 16px 32px 64px;
+      overflow: hidden;
+      overflow-x: hidden;
       flex-direction: column;
       justify-content: space-between;
       animation: slideFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
@@ -84,10 +90,13 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: safe center;
       align-items: center;
       width: 100%;
       min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-gutter: stable;
     }
     .slide-body > * {
       width: clamp(min(100%, 960px), 70vw, 1280px);
@@ -407,9 +416,9 @@
     /* Print CSS for clean PDF export */
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
-      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; overflow: visible !important; }
       .no-print, #auth-gate { display: none !important; }
-      .deck-viewport { display: block !important; min-height: auto !important; }
+      .deck-viewport { display: block !important; height: auto !important; min-height: auto !important; overflow: visible !important; }
       .slide {
         display: flex !important;
         flex-direction: column !important;
@@ -795,7 +804,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1753 · ead7e81</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1756 · 495bfee</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
