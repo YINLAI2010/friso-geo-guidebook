@@ -427,6 +427,25 @@
       section[data-slide="31"] img { width: 100% !important; height: auto !important; }
       section[data-slide="31"] #botSchemaPane { max-height: 112mm !important; font-size: 9px !important; }
     }
+
+    /* 2K / QHD & 4K / UHD Responsive Scaling (Screen Only - Never Affects Print/PDF) */
+    @media screen and (min-width: 2200px) {
+      .slide {
+        zoom: 1.35;
+      }
+      .no-print.fixed.bottom-5.right-5 {
+        zoom: 1.25;
+      }
+    }
+
+    @media screen and (min-width: 3000px) {
+      .slide {
+        zoom: 1.85;
+      }
+      .no-print.fixed.bottom-5.right-5 {
+        zoom: 1.65;
+      }
+    }
   </style>
 </head>
 <body>
@@ -466,7 +485,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1333 · 8fbd70f</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1342 · 4e39c07</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
