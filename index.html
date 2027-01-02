@@ -686,6 +686,43 @@
         display: none !important;
       }
     }
+
+    /* Inline AI Platform Entity Bubbles */
+    .kw-bubble {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 1px 2px;
+      border-radius: 999px;
+      font-size: 0.88em;
+      font-weight: 600;
+      line-height: 1.45;
+      vertical-align: baseline;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    [style*="background:#0f172a"] .kw-bubble,
+    [style*="background: #0f172a"] .kw-bubble,
+    [style*="background:#000000"] .kw-bubble,
+    [style*="background: #000000"] .kw-bubble,
+    .bg-\[\#0f172a\] .kw-bubble,
+    .bg-\[\#131314\] .kw-bubble,
+    .bg-gray-900 .kw-bubble,
+    .bg-gray-800 .kw-bubble,
+    .card-dark .kw-bubble,
+    .callout-bar .kw-bubble,
+    .dark-card .kw-bubble {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    @media print {
+      .kw-bubble {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 <body>
@@ -750,7 +787,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1400 · ed56508</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1402 · 0a88c60</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -912,11 +949,11 @@
               <div class="px-3.5 font-extrabold text-sm text-gray-900">3. AI Engines Tested ↓</div>
               <div class="px-3.5">
                 <div class="text-xl font-black text-gray-900">4 Global Engines</div>
-                <div class="text-[11px] text-gray-500">ChatGPT, AI Mode, AIO, Gemini</div>
+                <div class="text-[11px] text-gray-500"><span class="kw-bubble">ChatGPT</span>, AI Mode, AIO, <span class="kw-bubble">Gemini</span></div>
               </div>
               <div class="px-3.5">
                 <div class="text-xl font-black text-gray-900">7-9 AI Platforms</div>
-                <div class="text-[11px] text-gray-600">Doubao, Qwen, Yuanbao, DeepSeek, Ernie, Kimi, Quark</div>
+                <div class="text-[11px] text-gray-600">Doubao, Qwen, Yuanbao, <span class="kw-bubble">DeepSeek</span>, Ernie, <span class="kw-bubble">Kimi</span>, Quark</div>
               </div>
             </div>
             <!-- Stage 4 -->
@@ -1073,7 +1110,7 @@
                 </div>
               </div>
               <div id="s6BottomResultSerp" class="mt-4 pt-2.5 border-t border-gray-100 text-xs font-bold text-gray-600">Result: Parents click across 5+ links to compare specs.</div>
-              <div id="s6BottomResultAio" class="hidden mt-4 pt-2.5 border-t border-indigo-100 text-xs font-bold text-[#1e40af]">Result: Even without opening ChatGPT, Google automatically serves AI Overview first.</div>
+              <div id="s6BottomResultAio" class="hidden mt-4 pt-2.5 border-t border-indigo-100 text-xs font-bold text-[#1e40af]">Result: Even without opening <span class="kw-bubble">ChatGPT</span>, Google automatically serves AI Overview first.</div>
             </div>
 
             <!-- Right: Dark Mode Gemini Chatbox Mockup (Animated Loop) -->
@@ -1092,10 +1129,10 @@
                         </linearGradient>
                       </defs>
                     </svg>
-                    <span class="text-xs font-bold tracking-wide text-[#E3E3E3]">Gemini</span>
+                    <span class="text-xs font-bold tracking-wide text-[#E3E3E3]"><span class="kw-bubble">Gemini</span></span>
                     <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#282A2C] text-[#9AA0A6] font-semibold">Direct AI Answer</span>
                   </div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#F28B82]">ChatGPT / 豆包</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#F28B82]"><span class="kw-bubble">ChatGPT</span> / <span class="kw-bubble">豆包</span></span>
                 </div>
 
                 <!-- User Prompt Bubble (Right-aligned) -->
@@ -1156,7 +1193,7 @@
               </div>
             </div></div>
           <p class="mt-5 text-xs text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200">
-            <strong>Why Dual-Market?</strong> HK relies on Global AI engines (Google AI, ChatGPT, Gemini), while CN operates an isolated ecosystem (豆包, DeepSeek, 腾讯元宝) with distinct citation rules - requiring tailored local strategies.
+            <strong>Why Dual-Market?</strong> HK relies on Global AI engines (Google AI, <span class="kw-bubble">ChatGPT</span> <span class="kw-bubble">Gemini</span>), while CN operates an isolated ecosystem (<span class="kw-bubble">豆包</span> <span class="kw-bubble">DeepSeek</span> <span class="kw-bubble">腾讯元宝</span>) with distinct citation rules - requiring tailored local strategies.
           </p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>6 / 50</span></div>
@@ -1556,7 +1593,7 @@
                 <div class="text-3xl font-black text-[#E1251B]" data-countup="208">~208</div>
                 <div class="text-xs font-semibold text-gray-700 mt-1">Total 1,038 valid responses across 5 batches</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
-                  <div><strong>4 Global Engines:</strong> ChatGPT, AI Mode, AIO, Gemini</div>
+                  <div><strong>4 Global Engines:</strong> <span class="kw-bubble">ChatGPT</span>, AI Mode, AIO, <span class="kw-bubble">Gemini</span></div>
                   <div class="text-gray-600">Tier 3 (N = 28) serves as Audit baseline; expand unbranded USP prompts in Implementation.</div>
                 </div>
               </div>
@@ -1628,7 +1665,7 @@
                 <div class="text-3xl font-black text-[#E1251B]" data-countup="316">316</div>
                 <div class="text-xs font-semibold text-gray-700 mt-1">Single-round snapshot · ~5,307 sources / 576 real URLs</div>
                 <div class="mt-3 p-3 rounded-lg bg-white border border-red-200 text-[11px] text-gray-800 space-y-1">
-                  <div><strong>7-9 AI Platforms:</strong> Doubao, Qwen, Yuanbao, DeepSeek, Ernie, Kimi, Quark</div>
+                  <div><strong>7-9 AI Platforms:</strong> Doubao, Qwen, Yuanbao, <span class="kw-bubble">DeepSeek</span>, Ernie, <span class="kw-bubble">Kimi</span>, Quark</div>
                   <div class="text-gray-600">100% raw-text audit (zero black-box composite scores).</div>
                 </div>
               </div>
@@ -1712,7 +1749,7 @@
                 <div class="flex items-center gap-3"><span class="w-32 shrink-0 font-semibold text-gray-600">HiPP</span><div class="flex-1 bg-gray-200/70 rounded-full h-4 overflow-hidden"><div class="h-full bg-gray-400 rounded-full" style="width: 24.5%"></div></div><span class="w-24 text-right font-semibold text-gray-600">5.4% (56)</span></div>
                 <div class="flex items-center gap-3 pt-1"><span class="w-32 shrink-0 font-black text-[#dc2626]">Friso Signature</span><div class="flex-1 bg-red-100 rounded-full h-4 overflow-hidden"><div class="h-full bg-[#dc2626] rounded-full" style="width: 6.4%"></div></div><span class="w-24 text-right font-black text-[#dc2626]">1.4% (15)</span></div>
               </div>
-              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-500">Engines: ChatGPT, Google AI Mode, AIO, Gemini.</div>
+              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-500">Engines: <span class="kw-bubble">ChatGPT</span> <span class="kw-bubble">Google AI Mode</span>, AIO, <span class="kw-bubble">Gemini</span>.</div>
             </div>
 
             <!-- Right Column (35%): Dark Insight Card -->
@@ -1754,7 +1791,7 @@
                 <div class="flex items-center gap-3"><span class="w-32 shrink-0 font-semibold text-slate-600">Friso</span><div class="flex-1 bg-gray-200/70 rounded-full h-3.5 overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width: 11.5%"></div></div><span class="w-24 text-right font-semibold text-slate-600">6.0% (19)</span></div>
                 <div class="flex items-center gap-3 pt-0.5"><span class="w-32 shrink-0 font-black text-[#dc2626]">Friso Signature</span><div class="flex-1 bg-red-100 rounded-full h-3.5 overflow-hidden"><div class="h-full bg-[#dc2626] rounded-full" style="width: 2%"></div></div><span class="w-24 text-right font-black text-[#dc2626]">0.6% (2)</span></div>
               </div>
-              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-500">Platforms: Doubao, Qwen, Yuanbao, DeepSeek, Ernie, Kimi, Quark. Built-in composite scores discarded.</div>
+              <div class="mt-4 pt-3 border-t border-gray-200 text-[11px] text-gray-500">Platforms: Doubao, Qwen, Yuanbao, <span class="kw-bubble">DeepSeek</span>, Ernie, <span class="kw-bubble">Kimi</span>, Quark. Built-in composite scores discarded.</div>
             </div>
 
             <!-- Right Column (35%): Dark Insight Card -->
@@ -1837,7 +1874,7 @@
           </div>
           <div class="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 border-l-4 border-l-[#E1251B] text-xs text-gray-800 leading-relaxed">
             <span class="px-2 py-0.5 rounded bg-[#E1251B] text-white text-[10px] font-black uppercase mr-2">TA to Watch</span>
-            <strong>Authority-Driven Parents:</strong> Although they do not always search by brand, AI answers heavily cite <strong>fhs.gov.hk</strong> (~530K traffic / 730 ChatGPT citations), <strong>nih.gov</strong> (~13K traffic / 429 citations), and <strong>eugenebaby.com</strong> - making them the most direct audience to intercept via Demo 5B expert interviews.
+            <strong>Authority-Driven Parents:</strong> Although they do not always search by brand, AI answers heavily cite <strong>fhs.gov.hk</strong> (~530K traffic / 730 <span class="kw-bubble">ChatGPT</span> citations), <strong>nih.gov</strong> (~13K traffic / 429 citations), and <strong>eugenebaby.com</strong> - making them the most direct audience to intercept via Demo 5B expert interviews.
           </div>
           <p class="mt-2.5 text-[10.5px] text-gray-500"><strong>Note:</strong> Ranks #1-#3 represent mutually exclusive prompt tiers totaling 100.0% (N = 1,038). *Rank #4 measures Friso Master Brand overlap across those tiers; Rank #5 reflects domain citation presence (watsons.com.hk, hktvmall.com, mannings.com.hk).</p>
         </div>
@@ -1966,7 +2003,7 @@
               <div class="border-t border-red-200 pt-2.5 mt-3 text-[10px] font-medium text-red-700">Next: Why does this happen? -&gt; Ch 04 (Mentions Lost to Older Lines) &amp; Ch 05 (How We Fix It)</div>
             </div>
           </div>
-          <p class="mt-4 text-[11px] text-gray-500">Engine breakdown: ChatGPT 4/248 (1.6%) | AI Mode 4/248 (1.6%) | AIO 4/294 (1.4%) | Gemini 3/248 (1.2%).</p>
+          <p class="mt-4 text-[11px] text-gray-500">Engine breakdown: <span class="kw-bubble">ChatGPT</span> 4/248 (1.6%) | AI Mode 4/248 (1.6%) | AIO 4/294 (1.4%) | <span class="kw-bubble">Gemini</span> 3/248 (1.2%).</p>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>19 / 50</span></div>
       </section>
@@ -2046,7 +2083,7 @@
                     <div class="flex items-center justify-between pb-1.5" style="border-bottom: 1px solid #334155;">
                       <div class="flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-teal-400 inline-block"></span>
-                        <span class="text-[10px] font-extrabold" style="color: #f8fafc;">腾讯元宝 · 联网搜索</span>
+                        <span class="text-[10px] font-extrabold" style="color: #f8fafc;"><span class="kw-bubble">腾讯元宝</span> · 联网搜索</span>
                       </div>
                       <span class="text-[9px] font-semibold" style="color: #94a3b8;">Illustrative UI</span>
                     </div>
@@ -2063,7 +2100,7 @@
                     <div class="flex items-center justify-between pb-1.5" style="border-bottom: 1px solid #334155;">
                       <div class="flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
-                        <span class="text-[10px] font-extrabold" style="color: #f8fafc;">豆包 · 深度思考</span>
+                        <span class="text-[10px] font-extrabold" style="color: #f8fafc;"><span class="kw-bubble">豆包</span> · 深度思考</span>
                       </div>
                       <span class="text-[9px] font-semibold" style="color: #94a3b8;">Illustrative UI</span>
                     </div>
@@ -2290,10 +2327,10 @@
             </div>
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col justify-center space-y-4">
               <div class="text-xs font-extrabold uppercase text-gray-500">Traffic vs. AI Citation Density</div>
-              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=fhs.gov.hk&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>fhs.gov.hk</span></div><div class="text-xs text-gray-600">~530K traffic | 730 ChatGPT citations</div></div>
-              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=nih.gov&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>nih.gov</span></div><div class="text-xs text-gray-600">~13K traffic | 429 ChatGPT citations</div></div>
-              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-blue-700" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=eugenebaby.com&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>eugenebaby.com</span></div><div class="text-xs text-gray-600">~287K traffic | Gemini Top 5</div></div>
-              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-gray-600" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=mannings.com.hk&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>mannings.com.hk</span></div><div class="text-xs text-gray-600">28.72M traffic | Lower ChatGPT rate</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=fhs.gov.hk&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>fhs.gov.hk</span></div><div class="text-xs text-gray-600">~530K traffic | 730 <span class="kw-bubble">ChatGPT</span> citations</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-[#E1251B]" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=nih.gov&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>nih.gov</span></div><div class="text-xs text-gray-600">~13K traffic | 429 <span class="kw-bubble">ChatGPT</span> citations</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-blue-700" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=eugenebaby.com&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>eugenebaby.com</span></div><div class="text-xs text-gray-600">~287K traffic | <span class="kw-bubble">Gemini</span> Top 5</div></div>
+              <div class="p-4 rounded-xl bg-white border"><div class="font-bold text-gray-600" style="display: flex; align-items: center; gap: 10px;"><img src="https://www.google.com/s2/favicons?domain=mannings.com.hk&amp;sz=64" alt="" style="width: 24px; height: 24px; border-radius: 6px; object-fit: contain; flex-shrink: 0; background: #ffffff;" onerror="this.style.display='none'"><span>mannings.com.hk</span></div><div class="text-xs text-gray-600">28.72M traffic | Lower <span class="kw-bubble">ChatGPT</span> rate</div></div>
             </div>
           </div>
         </div>
@@ -2756,9 +2793,9 @@
               <p class="text-xs text-gray-600 pt-2">Parents don’t yet search “IgG” directly. Earned expert education (Demo 5B) must build “Natural Active IgG” awareness to intercept immunity demand flowing to 乳铁蛋白.</p>
             </div>
             <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50 space-y-2">
-              <div class="text-xs font-extrabold uppercase text-amber-900">Risk &amp; Controversy Monitoring (DeepSeek)</div>
+              <div class="text-xs font-extrabold uppercase text-amber-900">Risk &amp; Controversy Monitoring (<span class="kw-bubble">DeepSeek</span>)</div>
               <ul class="text-xs text-amber-950 space-y-2 list-disc pl-4 leading-relaxed">
-                <li>DeepSeek surfaces Macau inspection reports on HK-version 皇家美素力1段 lead levels (non-general-trade status).</li>
+                <li><span class="kw-bubble">DeepSeek</span> surfaces Macau inspection reports on HK-version 皇家美素力1段 lead levels (non-general-trade status).</li>
                 <li>Occasional AI caveats regarding 香兰素 / 棕榈油.</li>
                 <li><strong>Narrative Defense:</strong> Reinforce <strong>TrackEasy traceability</strong> (2,475 anti-counterfeit queries / 271 vol) &amp; zero added 蔗糖 / 香兰素 in Demo 5A/5B.</li>
               </ul>
@@ -2778,7 +2815,7 @@
               <div class="rounded-xl border border-gray-200 border-t-4 border-t-amber-500 bg-white p-3.5 shadow-sm flex flex-col justify-between gap-1.5">
                 <div>
                   <div class="text-[10px] font-black uppercase text-amber-700 tracking-wider">02 | PRE-EMPT SAFETY &amp; FAKE QUERIES</div>
-                  <div class="text-[10.5px] font-bold text-gray-500 mt-0.5">Gap: DeepSeek Macau report &amp; 2,475 防伪 queries</div>
+                  <div class="text-[10.5px] font-bold text-gray-500 mt-0.5">Gap: <span class="kw-bubble">DeepSeek</span> Macau report &amp; 2,475 防伪 queries</div>
                   <p class="text-gray-800 leading-snug mt-1.5 font-medium">“100% 荷兰自家牧场鲜奶 · 零添加蔗糖/香兰素 · TrackEasy 一罐一码溯源直查批次。”</p>
                 </div>
                 <div class="pt-1.5 border-t border-gray-100 text-[10px] text-gray-600"><strong>Where:</strong> jd.com (<code>dir.jd.com/guide</code>), friso.com.hk</div>
@@ -2844,7 +2881,7 @@
                   <div class="p-4 rounded-xl bg-white border border-gray-200">
                     <div class="flex justify-between items-center mb-1">
                       <strong class="text-sm text-gray-900">eugenebaby.com</strong>
-                      <span class="px-2 py-0.5 rounded bg-red-50 text-[#E1251B] text-[10px] font-black">Gemini Top 5</span>
+                      <span class="px-2 py-0.5 rounded bg-red-50 text-[#E1251B] text-[10px] font-black"><span class="kw-bubble">Gemini</span> Top 5</span>
                     </div>
                     <p class="text-gray-600 leading-relaxed">Best for pediatric expert columns &amp; parent immunity guides.</p>
                   </div>
@@ -2888,7 +2925,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">01</div><h3 class="font-extrabold text-base mb-2">Clear Product Separation</h3><p class="text-xs sm:text-sm text-gray-600">Separate Friso Signature (美素佳儿签名版) from 皇家美素佳儿, 源悦 &amp; 金装 on cross-border stores and structured retail guides so CN AI stops crediting only 皇家美素佳儿.</p></div>
             <div class="p-6 rounded-2xl border border-gray-200 bg-gray-50"><div class="text-xs font-black text-[#E1251B] mb-2">02</div><h3 class="font-extrabold text-base mb-2">100% Real AI Answers</h3><p class="text-xs sm:text-sm text-gray-600">Discard all black-box composite scores; govern strictly by raw answer retrieval, mention share, and verified citation rate (14.93-18.39 sources/response).</p></div>
-            <div class="p-6 rounded-2xl border border-gray-900 bg-gray-900 text-white"><div class="text-xs font-black text-[#FCA5A5] mb-2">03</div><h3 class="font-extrabold text-base mb-2">Implementation Monitoring</h3><p class="text-xs sm:text-sm text-gray-300">Activate continuous prompt &amp; URL citation tracking across 豆包, 通义千问, 腾讯元宝, DeepSeek, 文心一言, Kimi &amp; 夸克 upon execution sign-off.</p></div>
+            <div class="p-6 rounded-2xl border border-gray-900 bg-gray-900 text-white"><div class="text-xs font-black text-[#FCA5A5] mb-2">03</div><h3 class="font-extrabold text-base mb-2">Implementation Monitoring</h3><p class="text-xs sm:text-sm text-gray-300">Activate continuous prompt &amp; URL citation tracking across <span class="kw-bubble">豆包</span> <span class="kw-bubble">通义千问</span> <span class="kw-bubble">腾讯元宝</span> <span class="kw-bubble">DeepSeek</span> <span class="kw-bubble">文心一言</span> <span class="kw-bubble">Kimi</span> &amp; <span class="kw-bubble">夸克</span> upon execution sign-off.</p></div>
           </div>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>37 / 50</span></div>
@@ -3180,7 +3217,7 @@
             <div class="p-3.5 rounded-2xl border border-gray-200 bg-white border-t-4 border-t-[#2563eb]">
               <div class="text-xl font-black text-[#2563eb] mb-1">04</div>
               <h3 class="text-base font-extrabold text-gray-900 mb-1">Working Together Across HK &amp; CN</h3>
-              <p class="text-gray-600 leading-relaxed">Seamless governance across Global/HK (Google AI, ChatGPT, Gemini, Perplexity, Claude) and Mainland China (豆包, DeepSeek, 腾讯元宝, Kimi, 文心一言) with unified KPI tracking.</p>
+              <p class="text-gray-600 leading-relaxed">Seamless governance across Global/HK (Google AI, <span class="kw-bubble">ChatGPT</span> <span class="kw-bubble">Gemini</span>, Perplexity, Claude) and Mainland China (<span class="kw-bubble">豆包</span> <span class="kw-bubble">DeepSeek</span> <span class="kw-bubble">腾讯元宝</span> <span class="kw-bubble">Kimi</span> <span class="kw-bubble">文心一言</span>) with unified KPI tracking.</p>
             </div>
           </div>
           <div class="mt-3 bg-[#0f172a] text-white flex flex-col md:flex-row md:items-center gap-3 text-xs shadow-sm" style="padding: 16px 24px; border-radius: 12px;">
@@ -3829,7 +3866,7 @@
             </div>
           </div>
           <div class="mt-3 text-xs" style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 11px 16px;">
-            <strong class="text-red-300">EXECUTION NOTE:</strong> Pairing CN medical Q&amp;As with JD structured guides captures both citation authority (for DeepSeek / Doubao / Yuanbao) and high-intent shopping traffic.
+            <strong class="text-red-300">EXECUTION NOTE:</strong> Pairing CN medical Q&amp;As with JD structured guides captures both citation authority (for <span class="kw-bubble">DeepSeek</span> / Doubao / Yuanbao) and high-intent shopping traffic.
           </div>
         </div>
         <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span>50 / 50</span></div>
