@@ -658,6 +658,34 @@
         transform: none !important;
       }
     }
+
+    /* Omnicom Health (Slide 32) Data Streaming Connector Animation */
+    @keyframes omniDashFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -22; }
+    }
+    @keyframes omniHubPulse {
+      0%, 100% { box-shadow: 0 12px 26px rgba(15,23,42,0.18), 0 0 0 0 rgba(220,38,38,0.18); }
+      50% { box-shadow: 0 12px 28px rgba(15,23,42,0.22), 0 0 18px 2px rgba(220,38,38,0.38); }
+    }
+    .omni-flow-line {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      animation: omniDashFlow 1.8s linear infinite;
+    }
+    .omni-hub-glow {
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      animation: omniHubPulse 3.5s ease-in-out infinite;
+    }
+    @media print {
+      .omni-flow-line, .omni-hub-glow {
+        animation: none !important;
+      }
+      .omni-pulse-dot {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -722,7 +750,7 @@
             <span class="px-3.5 py-1.5 rounded-full bg-gray-100 text-gray-900 text-xs font-bold tracking-wider uppercase">Prepared by BBDO</span>
           </div>
         </div>
-        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1356 · 638a578</span><span>1 / 46</span></span></div>
+        <div class="slide-footer"><span>FRISO SIGNATURE | GEO SOLUTION (HK+CN)  |  BBDO</span><span>CONFIDENTIAL - AUDIT SNAPSHOT - FOR DISCUSSION ONLY</span><span class="inline-flex items-center gap-2.5"><span style="font-size: 9px; opacity: 0.45; font-family: monospace; color: #64748b;">build 2027.01.02-1400 · ed56508</span><span>1 / 46</span></span></div>
       </section>
 
       <!-- SLIDE 2: EXECUTIVE AGENDA -->
@@ -2638,20 +2666,32 @@
         </div>
         <div class="slide-body">
           <div style="position: relative; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; overflow: hidden;">
-            <!-- Connector Lines SVG -->
+            <!-- Connector Lines SVG (Animated Data Flow) -->
             <svg viewBox="0 0 1000 280" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
-              <!-- Top-Left to Hub -->
-              <line x1="330" y1="74" x2="500" y2="140" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>
+              <!-- 01 Top-Left -> Hub (Inward) -->
+              <path id="omniPath1" d="M330,74 L500,140" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.65" class="omni-flow-line"/>
               <circle cx="330" cy="74" r="4.5" fill="#dc2626"/>
-              <!-- Top-Right to Hub -->
-              <line x1="670" y1="74" x2="500" y2="140" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>
+              <circle class="omni-pulse-dot" r="3.8" fill="#dc2626" opacity="0.95">
+                <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#omniPath1"/></animateMotion>
+              </circle>
+              <!-- 02 Top-Right -> Hub (Inward) -->
+              <path id="omniPath2" d="M670,74 L500,140" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.65" class="omni-flow-line"/>
               <circle cx="670" cy="74" r="4.5" fill="#059669"/>
-              <!-- Bottom-Left to Hub -->
-              <line x1="330" y1="206" x2="500" y2="140" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>
+              <circle class="omni-pulse-dot" r="3.8" fill="#059669" opacity="0.95">
+                <animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite"><mpath href="#omniPath2"/></animateMotion>
+              </circle>
+              <!-- 03 Bottom-Left -> Hub (Inward) -->
+              <path id="omniPath3" d="M330,206 L500,140" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.55" class="omni-flow-line"/>
               <circle cx="330" cy="206" r="4.5" fill="#0f172a"/>
-              <!-- Bottom-Right to Hub -->
-              <line x1="670" y1="206" x2="500" y2="140" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>
+              <circle class="omni-pulse-dot" r="3.8" fill="#0f172a" opacity="0.9">
+                <animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#omniPath3"/></animateMotion>
+              </circle>
+              <!-- 04 Hub -> Bottom-Right (Outward to High-Trust Media) -->
+              <path id="omniPath4" d="M500,140 L670,206" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.7" class="omni-flow-line"/>
               <circle cx="670" cy="206" r="4.5" fill="#dc2626"/>
+              <circle class="omni-pulse-dot" r="3.8" fill="#dc2626" opacity="0.95">
+                <animateMotion dur="2.2s" begin="1.3s" repeatCount="indefinite"><mpath href="#omniPath4"/></animateMotion>
+              </circle>
             </svg>
 
             <div style="display: grid; grid-template-columns: 1fr 236px 1fr; grid-template-rows: 1fr 1fr; gap: 16px 24px; align-items: center; position: relative; z-index: 2;">
@@ -2663,7 +2703,7 @@
               </div>
 
               <!-- Center Dark Hub -->
-              <div style="grid-column: 2; grid-row: 1 / span 2; justify-self: center; align-self: center; width: 224px; background: #000000; color: #ffffff; border: 1.5px solid #dc2626; border-radius: 22px; padding: 20px 16px; text-align: center; box-shadow: 0 12px 26px rgba(15,23,42,0.18);">
+              <div class="omni-hub-glow" style="grid-column: 2; grid-row: 1 / span 2; justify-self: center; align-self: center; width: 224px; background: #000000; color: #ffffff; border: 1.5px solid #dc2626; border-radius: 22px; padding: 20px 16px; text-align: center; box-shadow: 0 12px 26px rgba(15,23,42,0.18);">
                 <img src="assets/omnicom-health-logo.png" alt="Omnicom Health" style="height: 44px; width: auto; object-fit: contain; margin: 0 auto 10px; display: block;" onerror="this.style.display='none'">
                 <div style="font-size: 14px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;">Omnicom Health<br/>Global Network</div>
                 <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 10px; color: #cbd5e1; line-height: 1.35;">Medical Compliance &amp; Specialist Access</div>
